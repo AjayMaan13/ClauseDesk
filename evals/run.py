@@ -335,6 +335,19 @@ def _print(report, questions) -> None:
                         )
 
 
+def build_corpus(conn, embedder, contracts) -> Summary:
+    """Load the eval documents from scratch."""
+    # A fresh vector index and the same chunk ids every run; embedding_cache is kept.
+    conn.execute("TRUNCATE documents, chunks RESTART IDENTITY CASCADE")
+    summary = ingest_path(conn, ROOT / "data" / "policies", embedder, Summary())
+    if summary.failed:
+        raise SystemExit("\n".join(summary.failed))
+    for contract in contracts:
+        ingest_document(conn, contract.document, embedder, summary)
+    conn.execute("ANALYZE documents, chunks")
+    return summary
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="evals/run.py")
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
@@ -365,15 +378,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with connect() as conn:
             conn.autocommit = True
-            # A fresh vector index and the same chunk ids every run; embedding_cache is kept.
-            conn.execute("TRUNCATE documents, chunks RESTART IDENTITY CASCADE")
             cached = CachedEmbedder(conn, embedder)
-            summary = ingest_path(conn, ROOT / "data" / "policies", cached, Summary())
-            if summary.failed:
-                raise SystemExit("\n".join(summary.failed))
-            for contract in contracts:
-                ingest_document(conn, contract.document, cached, summary)
-            conn.execute("ANALYZE documents, chunks")
+            summary = build_corpus(conn, cached, contracts)
             check_gold(conn, questions)
             reranker = None
             if "rerank" in args.methods:

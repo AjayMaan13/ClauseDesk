@@ -117,6 +117,25 @@ cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 
 ---
 
+## Phase 4b: Harder eval data
+
+**Goal:** an eval hard enough to tell the search methods apart.
+
+- [x] Contract questions with CUAD's expert labels as ground truth (56)
+- [x] Exact-term questions: rule ids and product names (32)
+- [x] 200 CUAD contracts instead of 20, and four overlapping policies
+- [x] Re-check the unanswerable questions (two are now answered by the new policies; 12 added)
+- [x] Fixed dev and held-out split; keyword ranking and the "not found" threshold re-checked on dev
+- [ ] Write 10 to 15 questions of your own in `evals/gold/my_questions.jsonl`, then re-run
+
+**Checkpoint:** each question group is reported separately with no role leaks.
+
+*Met on 2026-12-10 (README §9). Reranked recall@5 fell from 0.971 to 0.804 on the harder set and now beats vector search alone (0.644). Contract clauses are the weakest group (0.643). Keyword candidates help exact terms and hurt contract questions, so over all questions they made no useful difference.*
+
+**Be able to explain:** why a held-out split matters, and why keyword search helps one group and hurts another.
+
+---
+
 ## Phase 5: ReAct agent
 
 **Goal:** a correct cited answer, not yet streamed.

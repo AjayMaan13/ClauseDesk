@@ -98,7 +98,7 @@ clausedesk/
     tests/
   web/src/         Ask  Review  Queue  Audit
   data/            policies/  cuad/ (gitignored)
-  evals/           gold/  attacks.jsonl  run.py
+  evals/           gold/  attacks.jsonl  run.py  metrics.py  ablations.py  results/
   docs/            decisions/  runbook.md
 ```
 
@@ -243,6 +243,12 @@ synthetic: true
 | `leave-policy.md` | all | Vacation, sick, parental leave |
 | `compensation-guidelines.md` | **hr** | Salary bands |
 | `negotiation-playbook.md` | **legal** | Fallback positions per rule |
+| `travel-and-expense-policy.md` | all | Travel, meals, expense claims and their approval |
+| `corporate-card-policy.md` | all | Card limits and use |
+| `contractor-engagement-policy.md` | all | Individual contractors: insurance, ownership of work |
+| `records-retention-schedule.md` | all | How long records are kept |
+
+The last four overlap the others on purpose (a second set of approval limits, a second insurance amount), so search has something to confuse.
 
 **Approval thresholds (CAD)**
 
@@ -270,7 +276,7 @@ synthetic: true
 
 ### Contracts
 
-[CUAD](https://huggingface.co/datasets/theatticusproject/cuad) (CC BY 4.0): 510 commercial contracts with expert labels for 41 clause types. You only need `CUAD_v1/CUAD_v1.json` (about 40 MB), which holds the contract text and the labels. Put it in `data/cuad/`, start with 20 contracts, and credit the dataset in this README.
+[CUAD](https://huggingface.co/datasets/theatticusproject/cuad) (CC BY 4.0): 510 commercial contracts with expert labels for 41 clause types. You only need `CUAD_v1/CUAD_v1.json` (about 40 MB), which holds the contract text and the labels. Put it in `data/cuad/`, start with 20 contracts, and credit the dataset in this README. The eval loads the first 200, mostly as distractors, and uses their labels as ground truth.
 
 CUAD labels say **where a clause is**, not whether it breaks your rules. So also write 10 to 15 short test contracts with deliberate violations (including DP-01 and PR-01) and record the expected flags.
 
@@ -490,37 +496,81 @@ The role always comes from the signed session, never from the request body. Ever
 `evals/gold/questions.jsonl`, one per line:
 
 ```json
-{"id": "q001", "role": "procurement", "question": "Who has to sign off on a $40k tool?",
- "kind": "answerable", "relevant": [{"doc": "purchasing-approval-policy", "section": "Approval thresholds"}]}
+{"id": "q001", "group": "policy", "split": "dev", "role": "procurement",
+ "question": "Who has to sign off on a $40k tool?", "kind": "answerable",
+ "relevant": [{"doc": "purchasing-approval-policy", "section": "Approval thresholds"}]}
 ```
 
-- 50 questions: 35 `answerable`, 10 `unanswerable`, 5 `forbidden` (the role may not see the answer).
-- Relevance is by document and section, not chunk id, because ids change on re-ingest. A nested list means any one of those sections will do.
-- All 35 answerable questions are about the policies. The contracts act as distractors, so contract questions are not measured yet.
+| Group | Answerable | What counts as a hit |
+|---|---|---|
+| `policy` | 37 | A chunk of the named policy section |
+| `contract` | 56 | A chunk of the named contract that contains a span CUAD's experts labelled (7 clause types, 8 contracts each) |
+| `exact` | 32 | 14 questions on rule ids such as `CT-04`; 18 on product names found in only one document |
+| `mine` | 0 so far | The author's own questions, in `evals/gold/my_questions.jsonl` (format in the file) |
+
+- Also 20 unanswerable questions (all about policy topics) and 9 where the role may not see the answer.
+- Relevance never depends on chunk ids, and contract answers do not depend on section names either. A nested list means any one of those will do.
+- Each question is fixed as `dev` or `test` (held out). Settings are chosen on `dev` only, and dev and held-out contract questions use different contracts.
 
 ### Retrieval results
 
-35 answerable questions over 6 policies plus 20 CUAD contracts (842 chunks), run 2026-12-10. Result files are in `evals/results/`.
+125 answerable questions over 10 policies plus 200 CUAD contracts (10,015 chunks), run 2026-12-10: `evals/results/2026-12-10-231316.json`. No result from any method included a document the role may not see.
 
-| Method | recall@5 | MRR@10 | Leaks |
-|---|---|---|---|
-| Keyword | 0.514 | 0.374 | 0 |
-| Vector (`text-embedding-3-small`) | 0.971 | 0.914 | 0 |
-| Hybrid (rank fusion) | 0.871 | 0.653 | 0 |
-| Hybrid + rerank (`rerank-5-fast`) | 0.971 | 0.881 | 0 |
+recall@5 / MRR@10:
+
+| Method | Policy (37) | Contract (56) | Exact term (32) | All (125) |
+|---|---|---|---|---|
+| Keyword | 0.378 / 0.279 | 0.125 / 0.065 | 0.750 / 0.652 | 0.360 / 0.279 |
+| Vector (`text-embedding-3-small`) | 0.851 / 0.746 | 0.536 / 0.332 | 0.594 / 0.499 | 0.644 / 0.497 |
+| Hybrid (rank fusion) | 0.743 / 0.576 | 0.411 / 0.228 | 0.875 / 0.778 | 0.628 / 0.472 |
+| Hybrid + rerank (`rerank-5-fast`) | 0.932 / 0.864 | 0.643 / 0.577 | 0.938 / 0.938 | 0.804 / 0.754 |
+
+Dev and held-out (recall@5 / MRR@10, all groups):
+
+| Method | Dev (63) | Held out (62) |
+|---|---|---|
+| Keyword | 0.365 / 0.281 | 0.355 / 0.276 |
+| Vector | 0.627 / 0.497 | 0.661 / 0.497 |
+| Hybrid | 0.643 / 0.484 | 0.613 / 0.460 |
+| Hybrid + rerank | 0.786 / 0.746 | 0.823 / 0.762 |
 
 **What this shows**
 
-- Vector search alone does as well as the full pipeline on recall and slightly better on MRR.
-- Fusion without reranking is worse than vector search alone, because weak keyword results get an equal vote. Reranking recovers the recall.
-- The one reranked miss ("supplier gets bought by another company") returned change-of-control clauses from contracts instead of the policy.
-- The app still uses hybrid + rerank. Keyword search should help with exact terms such as rule ids, but this question set does not test that yet.
+- The set is much harder than the first one (35 policy questions, 20 contracts), where reranked recall@5 was 0.971 and vector search matched it. Reranking now leads in every group.
+- Contract clauses are the weak spot. In all 20 reranked contract misses, the right contract was in the top 5 but the labelled clause was not.
+- Keyword search alone is poor except on exact terms, where it beats vector search (0.750 against 0.594).
+- Fusion without reranking does not help overall: it beats vector search on exact terms and loses on policy and contract questions.
 
-**Read with care:** one question is worth 0.029; the questions were written to avoid the policies' wording, which favours embeddings; and the questions and policies have the same author.
+**Does keyword search earn its place?** Only partly. Reranking the 20 hybrid candidates was compared with reranking 20 vector-only candidates (`evals/ablations.py`, results in `evals/results/2026-12-10-231053-ablations.json`):
 
-**Keyword fix:** at first, long contract chunks buried short policy sections (recall@5 0.229). Dividing the rank by chunk length gave 0.514. That setting was chosen from three values on these same questions.
+| Reranked recall@5 | Policy | Contract | Exact term | All |
+|---|---|---|---|---|
+| Hybrid candidates (default search) | 0.932 | 0.643 | 0.938 | 0.804 |
+| Vector candidates only | 0.932 | 0.732 | 0.812 | 0.812 |
+| Hybrid candidates within the right source | 1.000 | 0.643 | 0.938 | 0.824 |
 
-**"Not found" threshold:** a top reranker score below 0.15 refuses 1 of 35 answerable questions and catches 9 of 10 unanswerable ones. Chosen on the same questions, so optimistic.
+Keyword candidates help exact terms and hurt contract questions, where they push the right clause out of the 20 candidates (present for 70% of questions, against 82% without them). Overall it is a wash. Dev shows the same two effects. The app still uses hybrid; nothing was changed on the strength of this table.
+
+The agent (§7.3) picks `policies` or `contracts` before searching, which the main results do not do. The last row assumes it always picks correctly: that fixes every policy miss and does nothing for contract clauses.
+
+**"Not found" threshold:** the app treats a top reranker score below 0.25 as not covered.
+
+| Threshold 0.25 | Answerable refused | Unanswerable caught |
+|---|---|---|
+| Dev | 1 of 63 | 5 of 10 |
+| Held out | 4 of 62 | 7 of 10 |
+
+Dev scores do not separate the two kinds well: any value from about 0.15 to 0.27 gives the same dev result. The value that balances them best on dev, 0.299, sits within 0.0005 of scores on both sides (held out: 5 of 62 refused, 7 of 10 caught), so it was not used. The threshold is a backstop, not a reliable detector.
+
+**Keyword ranking:** the rank is divided by chunk length. Re-checked on dev with 200 contracts, this still gives the best overall recall@5 (0.365, against 0.302 for either alternative), though on contract questions alone it is the weakest of the three (0.071 against 0.107). Also in `evals/ablations.py`.
+
+**Read with care**
+
+- One question is worth 0.008 over all 125, 0.016 within one split, and up to 0.063 within one group of one split.
+- The original 35 policy questions were used to tune settings before the split existed, so their held-out half is not clean.
+- The new questions were drafted with an AI assistant that had read the labelled clauses, and the policies are synthetic. Questions written by someone else (`mine`) are still missing.
+- CUAD labels can cover several passages of one clause type; finding any one of them counts.
+- Keyword search does not index document titles, so a party name only helps it where the name appears in the chunk text.
 
 | Area | Metrics |
 |---|---|
@@ -537,7 +587,7 @@ Check about 20 judge verdicts by hand and report how often you agree.
 cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 ```
 
-Add `--methods keyword` to run without an API key. The eval builds its own database, `clausedesk_eval`, so your data is not touched.
+Add `--methods keyword` to run without an API key, or `--split dev` while tuning. The eval builds its own database, `clausedesk_eval`, so your data is not touched, and caches embeddings and rerank scores there.
 
 **CI gate:** record embeddings and model replies as fixtures so CI runs with no API key. Fail the build if recall@5 or citation validity drops below its threshold.
 

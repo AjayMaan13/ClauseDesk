@@ -32,7 +32,12 @@ SOURCES = {
 
 
 def keyword(
-    conn, question: str, role: str, limit: int = CANDIDATES, source: str | None = None
+    conn,
+    question: str,
+    role: str,
+    limit: int = CANDIDATES,
+    source: str | None = None,
+    normalization: int = 2,
 ) -> list[Hit]:
     """Postgres full-text search matching any word of the question.
 
@@ -46,13 +51,13 @@ def keyword(
           SELECT replace(plainto_tsquery('english', %(question)s)::text,
                          '&', '|')::tsquery AS tsq
         )
-        SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq, 2) AS score
+        SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq, %(normalization)s) AS score
         {FROM} CROSS JOIN q
         WHERE {ALLOWED} AND {SOURCES[source]} AND c.tsv @@ q.tsq
         ORDER BY score DESC, c.id
         LIMIT %(limit)s
         """,
-        {"question": question, "role": role, "limit": limit},
+        {"question": question, "role": role, "limit": limit, "normalization": normalization},
     ).fetchall()
     return [Hit(*row) for row in rows]
 

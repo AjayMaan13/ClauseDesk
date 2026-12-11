@@ -6,10 +6,12 @@ from app.retrieval.hybrid import Hit, hybrid
 from app.retrieval.rerank import rerank
 
 # If the best reranker score is below this, treat the question as not covered.
-# On the gold set it refuses 1 of 35 answerable questions and catches 9 of 10
-# unanswerable ones. 0.291 caught all 10 but refused 3, with a margin of only 0.004.
+# Chosen on the dev half of the gold set: it refuses 1 of 63 answerable questions
+# and catches 5 of 10 unanswerable ones, as does any value from about 0.15 to 0.27.
+# 0.299 balanced the two better (3 refused, 7 caught) but sat within 0.0005 of
+# dev scores on both sides. Held-out results are in README §9.
 # Applies to reranker scores only, never to the fused fallback.
-NOT_FOUND_BELOW = 0.15
+NOT_FOUND_BELOW = 0.25
 
 
 @dataclass(frozen=True)
