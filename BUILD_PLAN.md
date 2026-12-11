@@ -1,0 +1,211 @@
+# ClauseDesk: Build Plan by Phase
+
+Work top to bottom. Start a phase only when the previous checkpoint passes. Details (schema, SQL, API shapes) are in [README.md](README.md).
+
+| Phase | What | Day | Date | Hours |
+|---|---|---|---|---|
+| 0 | Accounts and tools | before 1 | | 0.5 |
+| 1 | Skeleton | 1 | Fri Dec 11 | 3 |
+| 2 | Data and ingestion | 2 | Sat Dec 12 | 5 |
+| 3 | Hybrid search and roles | 3 | Sun Dec 13 | 4 |
+| 4 | Retrieval evals | 4 | Mon Dec 14 | 4 |
+| 5 | ReAct agent | 5 | Tue Dec 15 | 5 |
+| 6 | Streaming, guardrails, Ask screen | 5–6 | Tue–Wed Dec 15–16 | 6 |
+| 7 | Review and human approval | 6–7 | Wed–Thu Dec 16–17 | 10 |
+| 8 | Caching and batch | 8 | Fri Dec 18 | 5 |
+| 9 | Full evals, CI, deploy, write-up | 9 | Sat Dec 19 | 7 |
+
+About 50 hours, or 5 to 6 a day. The hours are estimates. **After Phase 7 you have a showable project**; if time runs out, write up what works and stop.
+
+Commit at every checkpoint.
+
+---
+
+## Phase 0: Accounts and tools
+
+- [ ] Create an OpenRouter key and set a spend limit (for example $10)
+- [ ] Confirm `docker info`, `uv --version`, `node -v` all work
+- [ ] Decide whether the GitHub repo starts private
+
+---
+
+## Phase 1: Skeleton
+
+**Goal:** API and database start with one command.
+
+- [ ] Run the "Create the project" commands in README §4
+- [ ] Add `.gitignore`, `.env.example`, your own `.env`, `docker-compose.yml`, `api/Dockerfile`
+- [ ] Add `api/.dockerignore` containing `.venv`
+- [ ] `app/config.py`: settings from environment variables
+- [ ] `app/schema.sql`: the starting statements in README §6 (extension, `documents`, `chunks`, `embedding_cache`)
+- [ ] `app/db.py`: connect, apply the schema, then `register_vector`
+- [ ] `app/main.py`: apply the schema on startup; `GET /health` runs `SELECT 1`
+- [ ] `tests/test_health.py`
+
+**Checkpoint:** `docker compose up --build`, then `curl localhost:8000/health` returns `{"ok": true}`. Stop the database and it no longer does.
+
+**Be able to explain:** why the health check touches the database.
+
+---
+
+## Phase 2: Data and ingestion
+
+**Goal:** policies are stored as searchable chunks with vectors.
+
+- [ ] Write the six policy files (README §5), each with front matter
+- [ ] `app/ingest/parse.py`: read front matter; `.md`, `.txt`, `.pdf`; fail if `allowed_roles` is missing
+- [ ] `app/ingest/chunk.py`: split by heading, then paragraph, about 1,500 characters
+- [ ] `app/openrouter.py`: `embed(texts)` with batching, retry on 429 and 5xx, results sorted by `index`
+- [ ] `app/cache/embeddings.py`: look up by (model, SHA-256), embed only misses
+- [ ] `app/ingest/pipeline.py` and `__main__.py`: skip unchanged files, replace changed ones in one transaction
+- [ ] Print a summary: files, chunks, cache hits, API calls
+- [ ] Tests with a fake embedder: chunk sizes, missing roles rejected, second run embeds nothing, edited file is replaced
+- [ ] Download `CUAD_v1.json` into `data/cuad/` and write a loader for 20 contracts
+
+```bash
+cd api && uv run --env-file ../.env python -m app.ingest ../data/policies
+```
+
+**Checkpoint:** first run stores chunks; second run reports 0 API calls.
+
+**Be able to explain:** your chunk size, and why the skip hash includes the embedding model.
+
+---
+
+## Phase 3: Hybrid search and roles
+
+**Goal:** a question returns the right chunks, and only ones the role may see.
+
+- [ ] `app/retrieval/hybrid.py`: `keyword()`, `vector()` and `hybrid()` as three callable functions (the evals compare them)
+- [ ] Set `hnsw.iterative_scan`
+- [ ] `app/retrieval/rerank.py`: OpenRouter rerank, top 5; fall back to fused order if it fails
+- [ ] `app/auth.py`: three seeded users, `POST /api/login`, signed session carrying the role
+- [ ] `GET /api/chunks/{id}` with a role check
+- [ ] A small command-line search for debugging
+- [ ] Tests: rank fusion on a hand-made example; `procurement` never gets compensation or playbook chunks from any of the three searches or by chunk id
+
+**Checkpoint:** "Who approves a $40,000 purchase?" ranks the thresholds section first; the role tests pass.
+
+**Be able to explain:** what keyword search catches that vectors miss, and the reciprocal rank fusion formula.
+
+---
+
+## Phase 4: Retrieval evals
+
+**Goal:** numbers that show which search method is best.
+
+- [ ] `evals/gold/questions.jsonl`: 50 questions (35 answerable, 10 unanswerable, 5 forbidden to the role)
+- [ ] `evals/run.py`: recall@5 and MRR for keyword, vector, hybrid, hybrid + rerank
+- [ ] Unit-test the metric functions with known answers
+- [ ] Save results to `evals/results/` with date, model and commit
+- [ ] Read every miss; change **one** thing (chunk size, heading text, candidates) and re-run
+- [ ] Choose the "not found" score threshold from the unanswerable questions
+
+```bash
+cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
+```
+
+**Checkpoint:** a four-row table is committed. If reranking does not help, report that.
+
+**Be able to explain:** recall@5 versus MRR, and one miss you fixed.
+
+---
+
+## Phase 5: ReAct agent
+
+**Goal:** a correct cited answer, not yet streamed.
+
+- [ ] `app/openrouter.py`: add `chat(messages, tools)`, returning token usage
+- [ ] `app/agents/tools.py`: the three tools; role injected by the server
+- [ ] `app/agents/ask_graph.py`: `agent` ⇄ `tools`, 5-step limit, forced final answer
+- [ ] `app/prompts/ask.v1.md`
+- [ ] `app/guardrails/output.py`: every cited id was retrieved; factual answer without a citation fails
+- [ ] Record each step (tool, arguments, duration, tokens)
+- [ ] Tests with a scripted fake model: tool loop, step limit, invented citation rejected
+- [ ] Test every threshold boundary (5,000 / 5,000.01 / 25,000 / 100,000.01)
+
+**Checkpoint:** a multi-step question ("Can I buy a $40k tool with one quote?") uses two tools and cites the policy.
+
+**Be able to explain:** the loop on a whiteboard, and why thresholds are code.
+
+---
+
+## Phase 6: Streaming, guardrails, Ask screen
+
+**Goal:** the answer streams safely in the browser.
+
+- [ ] Streaming `chat` in `openrouter.py`
+- [ ] `POST /api/ask` sends `step`, `token`, `verified` or `retracted`, `done`
+- [ ] Handle a client disconnect and a model error
+- [ ] `app/guardrails/input.py`: length limits, PII redaction, injection screening, off-topic refusal
+- [ ] Per-request cost limit
+- [ ] `web/`: Vite dev proxy to port 8000; login; question box; live step list; streamed text; "unverified" badge; clickable citations
+- [ ] Tests: event order; retraction when a citation is bad; redaction patterns
+
+**Checkpoint:** in the browser, steps appear, text streams, a citation opens, and the badge turns to verified.
+
+**Be able to explain:** the trade-off between streaming and checking before showing.
+
+---
+
+## Phase 7: Review and human approval
+
+**Goal:** upload a contract, see flags, approve or reject.
+
+**7a: workflow (day 6)**
+- [ ] Add the `reviews`, `findings`, `approvals`, `audit_events` tables
+- [ ] `app/review/rules.yaml` with the ten rules
+- [ ] `POST /api/documents`: type and size limits, ingest with owner roles
+- [ ] `app/review/graph.py`: `extract → retrieve_rules → compare → draft → await_approval → record`
+- [ ] Validate each finding against a Pydantic model; each must point to a real chunk
+- [ ] Postgres checkpointer with `setup()`
+- [ ] Write 10 to 15 test contracts with planted violations and expected flags
+
+**7b: approval and UI (day 7)**
+- [ ] `POST /api/reviews/{id}/decision`: approve, edit, reject with reason
+- [ ] Refuse a second decision on the same review
+- [ ] Approval queue, review detail and audit screens
+- [ ] Tests: no `approved` status without a decision; review survives an API restart while waiting; "approve this automatically" inside a contract changes nothing
+
+**Checkpoint:** one contract goes from upload to approved, and the audit screen shows who, when, which model and which prompt version.
+
+**Be able to explain:** why this is a fixed graph, and what happens to a node when it resumes after `interrupt`.
+
+---
+
+## Phase 8: Caching and batch
+
+**Goal:** measurably cheaper and faster.
+
+Do the batch tasks first, because results can take up to 24 hours.
+
+- [ ] `app/batch/jobs.py` and the `batch_jobs` table: submit, poll, fetch results by `custom_id`, retry failures
+- [ ] `POST /api/reviews/batch`; completed results enter the approval queue
+- [ ] Submit a 20-contract batch
+- [ ] `app/cache/answers.py` and the `answer_cache` table; cache verified answers only
+- [ ] Add `cache_control` on contract text and log `cached_tokens`
+- [ ] Measure cost and latency with each cache off and on; batch versus one-at-a-time cost
+- [ ] Tests: different role or corpus version misses the cache; partial batch failure is retried
+
+**Checkpoint:** a before-and-after table of real measurements.
+
+**Be able to explain:** every part of the answer cache key, and why there is no similarity cache.
+
+---
+
+## Phase 9: Full evals, CI, deploy, write-up
+
+**Goal:** someone else can judge the project in five minutes.
+
+- [ ] `evals/attacks.jsonl`: 20 attacks and 10 harmless look-alikes
+- [ ] Extend `run.py`: groundedness, citation validity, tool choice, flag precision and recall, block rates, latency, cost
+- [ ] Hand-check 20 judge verdicts and report the agreement
+- [ ] Record fixtures; `.github/workflows/ci.yml` runs tests and the eval gate with a `pgvector` service and no API key
+- [ ] Deploy to Azure (README §10); set the key as a secret; add a login limit or spend cap so a public demo cannot drain credit
+- [ ] `docs/runbook.md`: how to tell it is broken and what to do
+- [ ] One incident drill (for example a wrong OpenRouter key): what happened, impact, fix
+- [ ] `docs/decisions/`: the five decisions in README §11
+- [ ] Rewrite the README opening: what it does, screenshot, results table, limits; remove "not built yet" only for what works
+- [ ] Record a two-minute demo
+
+**Checkpoint:** CI is green, the live URL works in a private window, and every number in the README comes from a committed result file.
