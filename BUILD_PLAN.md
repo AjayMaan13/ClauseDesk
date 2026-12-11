@@ -52,21 +52,23 @@ Commit at every checkpoint.
 
 **Goal:** policies are stored as searchable chunks with vectors.
 
-- [ ] Write the six policy files (README §5), each with front matter
-- [ ] `app/ingest/parse.py`: read front matter; `.md`, `.txt`, `.pdf`; fail if `allowed_roles` is missing
-- [ ] `app/ingest/chunk.py`: split by heading, then paragraph, about 1,500 characters
-- [ ] `app/openrouter.py`: `embed(texts)` with batching, retry on 429 and 5xx, results sorted by `index`
-- [ ] `app/cache/embeddings.py`: look up by (model, SHA-256), embed only misses
-- [ ] `app/ingest/pipeline.py` and `__main__.py`: skip unchanged files, replace changed ones in one transaction
-- [ ] Print a summary: files, chunks, cache hits, API calls
-- [ ] Tests with a fake embedder: chunk sizes, missing roles rejected, second run embeds nothing, edited file is replaced
-- [ ] Download `CUAD_v1.json` into `data/cuad/` and write a loader for 20 contracts
+- [x] Write the six policy files (README §5), each with front matter
+- [x] `app/ingest/parse.py`: read front matter; `.md`, `.txt`, `.pdf`; fail if `allowed_roles` is missing
+- [x] `app/ingest/chunk.py`: split by heading, then paragraph, about 1,500 characters
+- [x] `app/openrouter.py`: `embed(texts)` with batching, retry on 429 and 5xx, results sorted by `index`
+- [x] `app/cache/embeddings.py`: look up by (model, SHA-256), embed only misses
+- [x] `app/ingest/pipeline.py` and `__main__.py`: skip unchanged files, replace changed ones in one transaction
+- [x] Print a summary: files, chunks, cache hits, API calls
+- [x] Tests with a fake embedder: chunk sizes, missing roles rejected, second run embeds nothing, edited file is replaced
+- [x] Download `CUAD_v1.json` into `data/cuad/` and write a loader for 20 contracts
 
 ```bash
 cd api && uv run --env-file ../.env python -m app.ingest ../data/policies
 ```
 
 **Checkpoint:** first run stores chunks; second run reports 0 API calls.
+
+*Verified with a fake embedder. Still to do: one run with a real OpenRouter key.*
 
 **Be able to explain:** your chunk size, and why the skip hash includes the embedding model.
 

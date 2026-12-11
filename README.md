@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: skeleton only (Phase 1).** The API, database schema and health check run; no feature below works yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
+> **Status: ingestion built (Phase 2).** Documents can be parsed, chunked, embedded and stored. Search, Ask and Review do not exist yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
 
 ## Contents
 
@@ -87,7 +87,7 @@ clausedesk/
   api/
     app/
       main.py  config.py  db.py  schema.sql  openrouter.py  auth.py
-      ingest/      parse.py  chunk.py  pipeline.py
+      ingest/      parse.py  chunk.py  pipeline.py  cuad.py  __main__.py
       retrieval/   hybrid.py  rerank.py
       agents/      ask_graph.py  tools.py
       review/      graph.py  rules.py  rules.yaml
@@ -330,11 +330,17 @@ The schema above has been run. The search SQL in §7.2 has not; treat it as a st
 
 ### 7.1 Ingestion
 
-1. Parse `.md`, `.txt` and `.pdf` (keep page numbers).
+1. Parse `.md`, `.txt` and `.pdf` (keep page numbers). Metadata comes from front matter, or from a `<name>.pdf.yaml` file beside it.
 2. Split by heading or numbered clause, then by paragraph, at roughly 1,500 characters. Keep the section title with each chunk.
 3. Embed in batches (send an array as `input`).
-4. Skip a file only if `hash(file bytes + chunker version + embedding model)` is unchanged.
-5. Reject a document with no `allowed_roles`. Never default to "everyone".
+4. Skip a file only if `hash(text + metadata + chunker version + embedding model)` is unchanged.
+5. Reject a document with no `allowed_roles`. Never default to "everyone". If a stored file becomes invalid, its stored copy is removed.
+
+Deleting a file does not yet delete its stored copy.
+
+```bash
+cd api && uv run --env-file ../.env python -m app.ingest ../data/policies --cuad ../data/cuad/CUAD_v1.json
+```
 
 ```
 POST https://openrouter.ai/api/v1/embeddings
