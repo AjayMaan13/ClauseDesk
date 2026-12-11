@@ -78,15 +78,17 @@ cd api && uv run --env-file ../.env python -m app.ingest ../data/policies
 
 **Goal:** a question returns the right chunks, and only ones the role may see.
 
-- [ ] `app/retrieval/hybrid.py`: `keyword()`, `vector()` and `hybrid()` as three callable functions (the evals compare them)
-- [ ] Set `hnsw.iterative_scan`
-- [ ] `app/retrieval/rerank.py`: OpenRouter rerank, top 5; fall back to fused order if it fails
-- [ ] `app/auth.py`: three seeded users, `POST /api/login`, signed session carrying the role
-- [ ] `GET /api/chunks/{id}` with a role check
-- [ ] A small command-line search for debugging
-- [ ] Tests: rank fusion on a hand-made example; `procurement` never gets compensation or playbook chunks from any of the three searches or by chunk id
+- [x] `app/retrieval/hybrid.py`: `keyword()`, `vector()` and `hybrid()` as three callable functions (the evals compare them)
+- [x] Set `hnsw.iterative_scan`
+- [x] `app/retrieval/rerank.py`: OpenRouter rerank, top 5; fall back to fused order if it fails
+- [x] `app/auth.py`: three seeded users, `POST /api/login`, signed session carrying the role
+- [x] `GET /api/chunks/{id}` with a role check
+- [x] A small command-line search for debugging
+- [x] Tests: rank fusion on a hand-made example; `procurement` never gets compensation or playbook chunks from any of the three searches or by chunk id
 
 **Checkpoint:** "Who approves a $40,000 purchase?" ranks the thresholds section first; the role tests pass.
+
+*Role tests pass. The ranking part still needs a run with a real OpenRouter key: with keyword search alone the thresholds section ranks 5th.*
 
 **Be able to explain:** what keyword search catches that vectors miss, and the reciprocal rank fusion formula.
 

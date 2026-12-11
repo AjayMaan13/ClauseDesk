@@ -11,6 +11,8 @@ class Settings(BaseSettings):
         "postgresql://clausedesk:clausedesk-local@localhost:5433/clausedesk"
     )
     openrouter_api_key: SecretStr = SecretStr("")
+    session_secret: SecretStr = SecretStr("")
+    demo_password: SecretStr = SecretStr("")
 
 
 settings = Settings()

@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from app.openrouter import OpenRouterEmbedder, OpenRouterError
+from app.openrouter import OpenRouterEmbedder, OpenRouterError, OpenRouterReranker
 
 
 def make(handler, **kwargs):
@@ -69,3 +69,28 @@ def test_missing_key_fails_before_any_request():
 def test_short_response_is_rejected():
     with pytest.raises(OpenRouterError):
         make(lambda request: httpx.Response(200, json={"data": []})).embed(["a"])
+
+
+def reranker(results):
+    def handler(request):
+        assert json.loads(request.content) == {
+            "model": "cohere/rerank-5-fast",
+            "query": "q",
+            "documents": ["a", "b"],
+            "top_n": 2,
+            "provider": {"data_collection": "deny"},
+        }
+        return httpx.Response(200, json={"results": results})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    return OpenRouterReranker("test-key", client=client)
+
+
+def test_rerank_returns_indexes_in_order():
+    assert reranker([{"index": 1}, {"index": 0}]).rerank("q", ["a", "b"], 2) == [1, 0]
+
+
+@pytest.mark.parametrize("results", [[], [{"index": 5}], [{"index": 0}, {"index": 0}], [{}]])
+def test_rerank_rejects_a_bad_response(results):
+    with pytest.raises(OpenRouterError):
+        reranker(results).rerank("q", ["a", "b"], 2)

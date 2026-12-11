@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: ingestion built (Phase 2).** Documents can be parsed, chunked, embedded and stored. Search, Ask and Review do not exist yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
+> **Status: search built (Phase 3).** Ingestion, role-filtered hybrid search with reranking and a demo login exist. Ask and Review do not exist yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
 
 ## Contents
 
@@ -88,7 +88,7 @@ clausedesk/
     app/
       main.py  config.py  db.py  schema.sql  openrouter.py  auth.py
       ingest/      parse.py  chunk.py  pipeline.py  cuad.py  __main__.py
-      retrieval/   hybrid.py  rerank.py
+      retrieval/   hybrid.py  rerank.py  search.py  __main__.py
       agents/      ask_graph.py  tools.py
       review/      graph.py  rules.py  rules.yaml
       prompts/     versioned prompt files
@@ -128,7 +128,7 @@ uv python pin 3.12
 ```
 
 ```bash
-uv add fastapi 'uvicorn[standard]' 'psycopg[binary]' pgvector httpx pydantic-settings pypdf pyyaml python-multipart langgraph langgraph-checkpoint-postgres
+uv add fastapi 'uvicorn[standard]' 'psycopg[binary]' pgvector httpx pydantic-settings pypdf pyyaml python-multipart pyjwt langgraph langgraph-checkpoint-postgres
 ```
 
 ```bash
@@ -163,9 +163,10 @@ data/cuad/
 OPENROUTER_API_KEY=
 DATABASE_URL=postgresql://clausedesk:clausedesk-local@localhost:5433/clausedesk
 SESSION_SECRET=
+DEMO_PASSWORD=
 ```
 
-Copy it to `.env` and fill it in. Never commit `.env`.
+Copy it to `.env` and fill it in. Never commit `.env`. `SESSION_SECRET` needs at least 32 characters. Log in as `priya` (procurement), `harper` (hr) or `lee` (legal) with the demo password.
 
 ### `docker-compose.yml`
 
@@ -324,8 +325,6 @@ Add these when you reach the feature:
 | `batch_jobs` | `provider_batch_id`, `status`, `request_counts` |
 | `audit_events` | `at`, `user_id`, `action`, `detail jsonb` |
 
-The schema above has been run. The search SQL in §7.2 has not; treat it as a starting point.
-
 ## 7. Components
 
 ### 7.1 Ingestion
@@ -353,34 +352,13 @@ Sort the response `data` by `index`. Retry 429 and 5xx with backoff.
 
 ### 7.2 Hybrid search
 
-Filter by role **inside** both queries, merge with reciprocal rank fusion, then rerank.
+Filter by role **inside** both queries, merge with reciprocal rank fusion (`score = sum of 1 / (60 + rank)`), then rerank. The queries are in `api/app/retrieval/hybrid.py`; fusion is a small Python function so it can be unit-tested. If the reranker fails, search returns the fused order and says so.
 
-```sql
-WITH q AS (
-  SELECT replace(plainto_tsquery('english', %(question)s)::text, '&', '|')::tsquery AS tsq
-),
-vec AS (
-  SELECT id, row_number() OVER (ORDER BY distance) AS rank FROM (
-    SELECT c.id, c.embedding <=> %(qvec)s AS distance
-    FROM chunks c JOIN documents d ON d.id = c.document_id
-    WHERE %(role)s = ANY(d.allowed_roles)
-    ORDER BY distance LIMIT 20
-  ) v
-),
-kw AS (
-  SELECT id, row_number() OVER (ORDER BY score DESC) AS rank FROM (
-    SELECT c.id, ts_rank_cd(c.tsv, q.tsq) AS score
-    FROM chunks c
-    JOIN documents d ON d.id = c.document_id
-    CROSS JOIN q
-    WHERE %(role)s = ANY(d.allowed_roles) AND c.tsv @@ q.tsq
-    ORDER BY score DESC LIMIT 20
-  ) k
-)
-SELECT id, sum(1.0 / (60 + rank)) AS score
-FROM (SELECT * FROM vec UNION ALL SELECT * FROM kw) r
-GROUP BY id ORDER BY score DESC LIMIT 20;
+```bash
+cd api && uv run --env-file ../.env python -m app.retrieval "Who approves a $40,000 purchase?" --role procurement
 ```
+
+Add `--mode keyword` (no API key needed), `vector` or `hybrid` to compare.
 
 ```
 POST https://openrouter.ai/api/v1/rerank
@@ -390,7 +368,7 @@ POST https://openrouter.ai/api/v1/rerank
 
 Traps:
 
-- `plainto_tsquery` requires **every** word to match, so full questions often return nothing. The `replace` above changes it to "any word".
+- `plainto_tsquery` requires **every** word to match, so full questions often return nothing. `keyword()` rewrites the query to match "any word".
 - With a `WHERE` filter, an HNSW index can return fewer rows than asked. Run `SET hnsw.iterative_scan = strict_order;` (pgvector 0.8+).
 - `register_vector(conn)` fails until the extension exists.
 
