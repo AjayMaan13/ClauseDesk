@@ -78,8 +78,8 @@ class OpenRouterEmbedder(OpenRouterClient):
 class OpenRouterReranker(OpenRouterClient):
     model = RERANK_MODEL
 
-    def rerank(self, query: str, documents: list[str], top_n: int) -> list[int]:
-        """Indexes into `documents`, most relevant first."""
+    def rerank(self, query: str, documents: list[str], top_n: int) -> list[tuple[int, float]]:
+        """(index into `documents`, relevance score), most relevant first."""
         results = self._post(
             "/rerank",
             {"model": self.model, "query": query, "documents": documents, "top_n": top_n},
@@ -89,4 +89,7 @@ class OpenRouterReranker(OpenRouterClient):
             not isinstance(index, int) or not 0 <= index < len(documents) for index in order
         ):
             raise OpenRouterError("rerank response does not match the request")
-        return order
+        scores = [item.get("relevance_score") for item in results]
+        if not all(isinstance(score, (int, float)) for score in scores):
+            raise OpenRouterError("rerank response has no scores")
+        return list(zip(order, scores))

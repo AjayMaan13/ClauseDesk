@@ -28,6 +28,8 @@ def keyword(conn, question: str, role: str, limit: int = CANDIDATES) -> list[Hit
     """Postgres full-text search matching any word of the question.
 
     plainto_tsquery alone requires every word, so most questions find nothing.
+    The rank is divided by chunk length (normalization 2). Without it, long
+    contract chunks bury short policy sections: see evals/results/.
     """
     rows = conn.execute(
         f"""
@@ -35,7 +37,7 @@ def keyword(conn, question: str, role: str, limit: int = CANDIDATES) -> list[Hit
           SELECT replace(plainto_tsquery('english', %(question)s)::text,
                          '&', '|')::tsquery AS tsq
         )
-        SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq) AS score
+        SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq, 2) AS score
         {FROM} CROSS JOIN q
         WHERE {ALLOWED} AND c.tsv @@ q.tsq
         ORDER BY score DESC, c.id
@@ -48,6 +50,8 @@ def keyword(conn, question: str, role: str, limit: int = CANDIDATES) -> list[Hit
 
 def vector(conn, query_vector, role: str, limit: int = CANDIDATES) -> list[Hit]:
     """Nearest chunks by cosine distance. Score is cosine similarity."""
+    if not isinstance(query_vector, Vector):  # the embedding cache returns Vector
+        query_vector = Vector(query_vector)
     # With a WHERE filter, a plain HNSW scan can return fewer rows than asked.
     conn.execute("SET hnsw.iterative_scan = strict_order")
     rows = conn.execute(
@@ -58,7 +62,7 @@ def vector(conn, query_vector, role: str, limit: int = CANDIDATES) -> list[Hit]:
         ORDER BY c.embedding <=> %(vector)s
         LIMIT %(limit)s
         """,
-        {"vector": Vector(query_vector), "role": role, "limit": limit},
+        {"vector": query_vector, "role": role, "limit": limit},
     ).fetchall()
     return [Hit(*row) for row in rows]
 

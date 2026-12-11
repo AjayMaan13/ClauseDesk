@@ -68,7 +68,7 @@ cd api && uv run --env-file ../.env python -m app.ingest ../data/policies
 
 **Checkpoint:** first run stores chunks; second run reports 0 API calls.
 
-*Verified with a fake embedder. Still to do: one run with a real OpenRouter key.*
+*Met on 2026-12-10 with real embeddings: 842 chunks, then 0 API calls.*
 
 **Be able to explain:** your chunk size, and why the skip hash includes the embedding model.
 
@@ -88,7 +88,7 @@ cd api && uv run --env-file ../.env python -m app.ingest ../data/policies
 
 **Checkpoint:** "Who approves a $40,000 purchase?" ranks the thresholds section first; the role tests pass.
 
-*Role tests pass. The ranking part still needs a run with a real OpenRouter key: with keyword search alone the thresholds section ranks 5th.*
+*Met on 2026-12-10: role tests pass and the thresholds section ranks first with real models.*
 
 **Be able to explain:** what keyword search catches that vectors miss, and the reciprocal rank fusion formula.
 
@@ -98,18 +98,20 @@ cd api && uv run --env-file ../.env python -m app.ingest ../data/policies
 
 **Goal:** numbers that show which search method is best.
 
-- [ ] `evals/gold/questions.jsonl`: 50 questions (35 answerable, 10 unanswerable, 5 forbidden to the role)
-- [ ] `evals/run.py`: recall@5 and MRR for keyword, vector, hybrid, hybrid + rerank
-- [ ] Unit-test the metric functions with known answers
-- [ ] Save results to `evals/results/` with date, model and commit
-- [ ] Read every miss; change **one** thing (chunk size, heading text, candidates) and re-run
-- [ ] Choose the "not found" score threshold from the unanswerable questions
+- [x] `evals/gold/questions.jsonl`: 50 questions (35 answerable, 10 unanswerable, 5 forbidden to the role)
+- [x] `evals/run.py`: recall@5 and MRR for keyword, vector, hybrid, hybrid + rerank
+- [x] Unit-test the metric functions with known answers
+- [x] Save results to `evals/results/` with date, model and commit
+- [x] Read every miss; change **one** thing (chunk size, heading text, candidates) and re-run
+- [x] Choose the "not found" score threshold from the unanswerable questions
 
 ```bash
 cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 ```
 
 **Checkpoint:** a four-row table is committed. If reranking does not help, report that.
+
+*All four rows measured on 2026-12-10 (README §9). Reranking did not beat vector search alone.*
 
 **Be able to explain:** recall@5 versus MRR, and one miss you fixed.
 
@@ -119,6 +121,7 @@ cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 
 **Goal:** a correct cited answer, not yet streamed.
 
+- [ ] Decide whether `search_documents` can search policies and contracts separately (the one reranked miss was contracts crowding out a policy)
 - [ ] `app/openrouter.py`: add `chat(messages, tools)`, returning token usage
 - [ ] `app/agents/tools.py`: the three tools; role injected by the server
 - [ ] `app/agents/ask_graph.py`: `agent` ⇄ `tools`, 5-step limit, forced final answer

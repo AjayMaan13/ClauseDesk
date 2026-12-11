@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from app.cache.embeddings import CachedEmbedder
 from app.ingest.pipeline import ingest_path
 from app.openrouter import OpenRouterError
 from app.retrieval.hybrid import Hit, fuse, get_chunk, hybrid, keyword, vector
@@ -92,12 +93,12 @@ class Reranker:
     def rerank(self, query, documents, top_n):
         if self.order is None:
             raise OpenRouterError("down")
-        return self.order[:top_n]
+        return [(index, 1.0 - place / 10) for place, index in enumerate(self.order[:top_n])]
 
 
 def test_rerank_reorders():
     assert rerank(Reranker([2, 0, 1]), "q", [hit(1), hit(2), hit(3)], 2) == (
-        [hit(3), hit(1)],
+        [hit(3, 1.0), hit(1, 0.9)],
         True,
     )
 
@@ -109,3 +110,10 @@ def test_rerank_failure_keeps_fused_order():
 def test_search_still_works_when_the_reranker_is_down(corpus, embedder):
     result = search(corpus, "vacation days", "procurement", embedder, Reranker())
     assert len(result.hits) == 5 and not result.reranked
+
+
+def test_search_works_through_the_embedding_cache(corpus, embedder):
+    """The app embeds questions through the cache, which returns Vector objects."""
+    cached = CachedEmbedder(corpus, embedder)
+    for _ in ("miss", "hit"):
+        assert search(corpus, "vacation days", "hr", cached, Reranker()).hits

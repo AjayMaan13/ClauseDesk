@@ -87,10 +87,11 @@ def reranker(results):
 
 
 def test_rerank_returns_indexes_in_order():
-    assert reranker([{"index": 1}, {"index": 0}]).rerank("q", ["a", "b"], 2) == [1, 0]
+    results = [{"index": 1, "relevance_score": 0.9}, {"index": 0, "relevance_score": 0.2}]
+    assert reranker(results).rerank("q", ["a", "b"], 2) == [(1, 0.9), (0, 0.2)]
 
 
-@pytest.mark.parametrize("results", [[], [{"index": 5}], [{"index": 0}, {"index": 0}], [{}]])
+@pytest.mark.parametrize("results", [[], [{"index": 5}], [{"index": 0}, {"index": 0}], [{}], [{"index": 0}]])
 def test_rerank_rejects_a_bad_response(results):
     with pytest.raises(OpenRouterError):
         reranker(results).rerank("q", ["a", "b"], 2)

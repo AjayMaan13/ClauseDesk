@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: search built (Phase 3).** Ingestion, role-filtered hybrid search with reranking and a demo login exist. Ask and Review do not exist yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
+> **Status: retrieval measured (Phase 4).** Ingestion, role-filtered hybrid search, a demo login and the retrieval eval work. Ask and Review do not exist yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
 
 ## Contents
 
@@ -485,13 +485,37 @@ The role always comes from the signed session, never from the request body. Ever
 `evals/gold/questions.jsonl`, one per line:
 
 ```json
-{"id": "q001", "role": "procurement", "question": "Who signs off on a $40k tool?",
- "answerable": true, "relevant": [{"doc": "purchasing-approval-policy", "section": "Approval thresholds"}]}
+{"id": "q001", "role": "procurement", "question": "Who has to sign off on a $40k tool?",
+ "kind": "answerable", "relevant": [{"doc": "purchasing-approval-policy", "section": "Approval thresholds"}]}
 ```
 
-- Aim for 50: about 35 answerable, 10 unanswerable, 5 that the role may not see.
-- Mark relevance by document and section, not chunk id, because ids change on re-ingest.
-- Word questions differently from the policy text, or keyword search will look better than it is.
+- 50 questions: 35 `answerable`, 10 `unanswerable`, 5 `forbidden` (the role may not see the answer).
+- Relevance is by document and section, not chunk id, because ids change on re-ingest. A nested list means any one of those sections will do.
+- All 35 answerable questions are about the policies. The contracts act as distractors, so contract questions are not measured yet.
+
+### Retrieval results
+
+35 answerable questions over 6 policies plus 20 CUAD contracts (842 chunks), run 2026-12-10. Result files are in `evals/results/`.
+
+| Method | recall@5 | MRR@10 | Leaks |
+|---|---|---|---|
+| Keyword | 0.514 | 0.374 | 0 |
+| Vector (`text-embedding-3-small`) | 0.971 | 0.914 | 0 |
+| Hybrid (rank fusion) | 0.871 | 0.653 | 0 |
+| Hybrid + rerank (`rerank-5-fast`) | 0.971 | 0.881 | 0 |
+
+**What this shows**
+
+- Vector search alone does as well as the full pipeline on recall and slightly better on MRR.
+- Fusion without reranking is worse than vector search alone, because weak keyword results get an equal vote. Reranking recovers the recall.
+- The one reranked miss ("supplier gets bought by another company") returned change-of-control clauses from contracts instead of the policy.
+- The app still uses hybrid + rerank. Keyword search should help with exact terms such as rule ids, but this question set does not test that yet.
+
+**Read with care:** one question is worth 0.029; the questions were written to avoid the policies' wording, which favours embeddings; and the questions and policies have the same author.
+
+**Keyword fix:** at first, long contract chunks buried short policy sections (recall@5 0.229). Dividing the rank by chunk length gave 0.514. That setting was chosen from three values on these same questions.
+
+**"Not found" threshold:** a top reranker score below 0.15 refuses 1 of 35 answerable questions and catches 9 of 10 unanswerable ones. Chosen on the same questions, so optimistic.
 
 | Area | Metrics |
 |---|---|
@@ -507,6 +531,8 @@ Check about 20 judge verdicts by hand and report how often you agree.
 ```bash
 cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 ```
+
+Add `--methods keyword` to run without an API key. The eval builds its own database, `clausedesk_eval`, so your data is not touched.
 
 **CI gate:** record embeddings and model replies as fixtures so CI runs with no API key. Fail the build if recall@5 or citation validity drops below its threshold.
 

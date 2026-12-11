@@ -1,0 +1,5679 @@
+{
+ "run_at": "2026-12-10T22:44:43-05:00",
+ "commit": "2d88b30",
+ "uncommitted_changes": true,
+ "embedding_model": "openai/text-embedding-3-small",
+ "rerank_model": "cohere/rerank-5-fast",
+ "chunker_version": "2",
+ "documents": 26,
+ "chunks": 842,
+ "questions": 50,
+ "methods": {
+  "keyword": {
+   "recall@5": 0.5142857142857142,
+   "mrr@10": 0.3741950113378685,
+   "leaks": 0,
+   "questions": [
+    {
+     "id": "q001",
+     "kind": "answerable",
+     "top_score": 0.005263158,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q002",
+     "kind": "answerable",
+     "top_score": 0.011764706,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q003",
+     "kind": "answerable",
+     "top_score": 0.010526316,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 5  REGULATORY, SAFETY AND SURVEILLANCE, COMMERCIAL MATTERS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q004",
+     "kind": "answerable",
+     "top_score": 0.02,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q005",
+     "kind": "answerable",
+     "top_score": 0.03125,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "4.       DURATION AND TERMINATION"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.6      Product Returns."
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q006",
+     "kind": "answerable",
+     "top_score": 0.006666667,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "DOMINIADVISORTRUST_02_18_2005-EX-99",
+       null
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "10. INDEMNIFICATION BY GOOGLE."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q007",
+     "kind": "answerable",
+     "top_score": 0.022222223,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q008",
+     "kind": "answerable",
+     "top_score": 0.011764706,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q009",
+     "kind": "answerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3.9  Reporting."
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE II RECORDATION OF INTELLECTUAL PROPERTY RIGHTS ASSIGNMENT AGREEMENTS"
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.14285714285714285
+    },
+    {
+     "id": "q010",
+     "kind": "answerable",
+     "top_score": 0.03846154,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "25. APPLICABLE LAW"
+      ],
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "MetLife, Inc",
+       "6. Indemnification and Contribution."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q011",
+     "kind": "answerable",
+     "top_score": 0.021052632,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.16666666666666666
+    },
+    {
+     "id": "q012",
+     "kind": "answerable",
+     "top_score": 0.015789473,
+     "top": [
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "PREMIERBIOMEDICALINC_05_14_2020-EX-10",
+       null
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "vendor-contract-standards",
+       "Scope"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q013",
+     "kind": "answerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q014",
+     "kind": "answerable",
+     "top_score": 0.014516129,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "4.       DURATION AND TERMINATION"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "5.1      Representations and Warranties of Company."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.6      Product Returns."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q015",
+     "kind": "answerable",
+     "top_score": 0.015789473,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q016",
+     "kind": "answerable",
+     "top_score": 0.007,
+     "top": [
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3.9  Reporting."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q017",
+     "kind": "answerable",
+     "top_score": 0.01686747,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.2.1 Detail Requirements."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q018",
+     "kind": "answerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.2
+    },
+    {
+     "id": "q019",
+     "kind": "answerable",
+     "top_score": 0.01,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q020",
+     "kind": "answerable",
+     "top_score": 0.018181818,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.14285714285714285
+    },
+    {
+     "id": "q021",
+     "kind": "answerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q022",
+     "kind": "answerable",
+     "top_score": 0.0045454544,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q023",
+     "kind": "answerable",
+     "top_score": 0.018181818,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q024",
+     "kind": "answerable",
+     "top_score": 0.017391305,
+     "top": [
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "26. ENTIRE AGREEMENT"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q025",
+     "kind": "answerable",
+     "top_score": 0.015000001,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q026",
+     "kind": "answerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "7.   CONSULTANT'S SATISFACTION OF MANDATORY PRODUCT"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q027",
+     "kind": "answerable",
+     "top_score": 0.023529412,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q028",
+     "kind": "answerable",
+     "top_score": 0.008695653,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       "6. Indemnification and Contribution."
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q029",
+     "kind": "answerable",
+     "top_score": 0.026666667,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q030",
+     "kind": "answerable",
+     "top_score": 0.010810811,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q031",
+     "kind": "answerable",
+     "top_score": 0.02,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q032",
+     "kind": "answerable",
+     "top_score": 0.014285714,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q033",
+     "kind": "answerable",
+     "top_score": 0.03846154,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "25. APPLICABLE LAW"
+      ],
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "How to use this playbook"
+      ],
+      [
+       "MetLife, Inc",
+       "6. Indemnification and Contribution."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q034",
+     "kind": "answerable",
+     "top_score": 0.02173913,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "negotiation-playbook",
+       "Breach notification fallback (DP-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "23.  TERMINATION FOR CAUSE"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q035",
+     "kind": "answerable",
+     "top_score": 0.016666668,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "8. WARRANTIES"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.1111111111111111
+    },
+    {
+     "id": "q036",
+     "kind": "unanswerable",
+     "top_score": 0.0055555557,
+     "top": [
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE I DEFINITIONS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q037",
+     "kind": "unanswerable",
+     "top_score": 0.01875,
+     "top": [
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ]
+     ]
+    },
+    {
+     "id": "q038",
+     "kind": "unanswerable",
+     "top_score": 0.0030303032,
+     "top": [
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "13.6 Dispute Resolution."
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "11.    PROMOTIONAL APPEARANCES"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "4.       DURATION AND TERMINATION"
+      ],
+      [
+       "DOMINIADVISORTRUST_02_18_2005-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q039",
+     "kind": "unanswerable",
+     "top_score": 0.010344828,
+     "top": [
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VII LIMITATION OF LIABILITY AND WARRANTY DISCLAIMER i"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 11 INDEMNIFICATION; LIMITATIONS ON LIABILITY 39"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q040",
+     "kind": "unanswerable",
+     "top_score": 0.0055555557,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ]
+     ]
+    },
+    {
+     "id": "q041",
+     "kind": "unanswerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q042",
+     "kind": "unanswerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ]
+     ]
+    },
+    {
+     "id": "q043",
+     "kind": "unanswerable",
+     "top_score": 0.008064516,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q044",
+     "kind": "unanswerable",
+     "top_score": 0.009375,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "10. Interconnective valves and piping between vessels"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q045",
+     "kind": "unanswerable",
+     "top_score": 0.00625,
+     "top": [
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Scope"
+      ]
+     ]
+    },
+    {
+     "id": "q046",
+     "kind": "forbidden",
+     "top_score": 0.009090909,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ]
+     ]
+    },
+    {
+     "id": "q047",
+     "kind": "forbidden",
+     "top_score": 0.0038834952,
+     "top": [
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "3.5 Marketing Sub-Committee."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "DOMINIADVISORTRUST_02_18_2005-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q048",
+     "kind": "forbidden",
+     "top_score": 0.011538462,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ]
+     ]
+    },
+    {
+     "id": "q049",
+     "kind": "forbidden",
+     "top_score": 0.026666667,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VII LIMITATION OF LIABILITY AND WARRANTY DISCLAIMER i"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 11 INDEMNIFICATION; LIMITATIONS ON LIABILITY 39"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q050",
+     "kind": "forbidden",
+     "top_score": 0.023809524,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ]
+     ]
+    }
+   ]
+  },
+  "vector": {
+   "recall@5": 0.9714285714285714,
+   "mrr@10": 0.9142857142857143,
+   "leaks": 0,
+   "questions": [
+    {
+     "id": "q001",
+     "kind": "answerable",
+     "top_score": 0.48566296330465364,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "34. NOTICE"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q002",
+     "kind": "answerable",
+     "top_score": 0.42889691764085836,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q003",
+     "kind": "answerable",
+     "top_score": 0.5356919567362143,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q004",
+     "kind": "answerable",
+     "top_score": 0.4297537986060427,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "6. CONFIDENTIAL INFORMATION"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "9.1 Confidential Information."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q005",
+     "kind": "answerable",
+     "top_score": 0.3751785155199767,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q006",
+     "kind": "answerable",
+     "top_score": 0.43471660931882816,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q007",
+     "kind": "answerable",
+     "top_score": 0.46135446914765865,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "SIBANNAC,INC_12_04_2017-EX-2",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 12  TERM AND TERMINATION"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q008",
+     "kind": "answerable",
+     "top_score": 0.3392307460286921,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q009",
+     "kind": "answerable",
+     "top_score": 0.5532200428649292,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q010",
+     "kind": "answerable",
+     "top_score": 0.6117382287739751,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q011",
+     "kind": "answerable",
+     "top_score": 0.541629139460767,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q012",
+     "kind": "answerable",
+     "top_score": 0.455151944648164,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "12.3 Other Early Termination."
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "23.  TERMINATION FOR CAUSE"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q013",
+     "kind": "answerable",
+     "top_score": 0.5052977910103083,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q014",
+     "kind": "answerable",
+     "top_score": 0.4708678600065609,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q015",
+     "kind": "answerable",
+     "top_score": 0.599176146887791,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q016",
+     "kind": "answerable",
+     "top_score": 0.5385817824800938,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3.9  Reporting."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q017",
+     "kind": "answerable",
+     "top_score": 0.5025680518048459,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "SIBANNAC,INC_12_04_2017-EX-2",
+       null
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "SIBANNAC,INC_12_04_2017-EX-2",
+       null
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q018",
+     "kind": "answerable",
+     "top_score": 0.5162299646920977,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q019",
+     "kind": "answerable",
+     "top_score": 0.48517609115800076,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q020",
+     "kind": "answerable",
+     "top_score": 0.43844583316709196,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q021",
+     "kind": "answerable",
+     "top_score": 0.4608310898301835,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q022",
+     "kind": "answerable",
+     "top_score": 0.3081442870127875,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q023",
+     "kind": "answerable",
+     "top_score": 0.4392245139804378,
+     "top": [
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q024",
+     "kind": "answerable",
+     "top_score": 0.5389686120630441,
+     "top": [
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "SIBANNAC,INC_12_04_2017-EX-2",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q025",
+     "kind": "answerable",
+     "top_score": 0.522241300468901,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q026",
+     "kind": "answerable",
+     "top_score": 0.5114151253346204,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q027",
+     "kind": "answerable",
+     "top_score": 0.5056433818898062,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q028",
+     "kind": "answerable",
+     "top_score": 0.4299543611125006,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q029",
+     "kind": "answerable",
+     "top_score": 0.5638838438747695,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q030",
+     "kind": "answerable",
+     "top_score": 0.553187761923154,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q031",
+     "kind": "answerable",
+     "top_score": 0.49924617732862964,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q032",
+     "kind": "answerable",
+     "top_score": 0.5508126406741123,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q033",
+     "kind": "answerable",
+     "top_score": 0.5706258564932514,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q034",
+     "kind": "answerable",
+     "top_score": 0.4984847843922834,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Breach notification fallback (DP-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "negotiation-playbook",
+       "Liability cap fallback (CT-04)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q035",
+     "kind": "answerable",
+     "top_score": 0.5323505733033009,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Payment terms fallback (PR-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "4. PAYMENT TERMS"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q036",
+     "kind": "unanswerable",
+     "top_score": 0.27222482681872684,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.3 Compliance with Applicable Law."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.3 Compliance with Applicable Law."
+      ]
+     ]
+    },
+    {
+     "id": "q037",
+     "kind": "unanswerable",
+     "top_score": 0.3095413213396909,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ]
+    },
+    {
+     "id": "q038",
+     "kind": "unanswerable",
+     "top_score": 0.2349599095906595,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "13.6 Dispute Resolution."
+      ]
+     ]
+    },
+    {
+     "id": "q039",
+     "kind": "unanswerable",
+     "top_score": 0.37709124518626824,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q040",
+     "kind": "unanswerable",
+     "top_score": 0.35023983875465525,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ]
+     ]
+    },
+    {
+     "id": "q041",
+     "kind": "unanswerable",
+     "top_score": 0.3491875467830601,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.2.1 Detail Requirements."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.1 Valeant Activities."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ]
+     ]
+    },
+    {
+     "id": "q042",
+     "kind": "unanswerable",
+     "top_score": 0.2551301531947284,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ]
+     ]
+    },
+    {
+     "id": "q043",
+     "kind": "unanswerable",
+     "top_score": 0.2805304965533606,
+     "top": [
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ]
+     ]
+    },
+    {
+     "id": "q044",
+     "kind": "unanswerable",
+     "top_score": 0.3055422589607961,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "6.1 Promotion Fee."
+      ]
+     ]
+    },
+    {
+     "id": "q045",
+     "kind": "unanswerable",
+     "top_score": 0.21447617593756574,
+     "top": [
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ]
+     ]
+    },
+    {
+     "id": "q046",
+     "kind": "forbidden",
+     "top_score": 0.30871048230356635,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ]
+     ]
+    },
+    {
+     "id": "q047",
+     "kind": "forbidden",
+     "top_score": 0.348742653790854,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ],
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ],
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q048",
+     "kind": "forbidden",
+     "top_score": 0.3937304848328075,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ]
+    },
+    {
+     "id": "q049",
+     "kind": "forbidden",
+     "top_score": 0.5240722097543397,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q050",
+     "kind": "forbidden",
+     "top_score": 0.5816143880286473,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ]
+     ]
+    }
+   ],
+   "not_found": {
+    "threshold": 0.4029940814135633,
+    "answerable_kept": 0.9142857142857143,
+    "unanswerable_caught": 1.0
+   }
+  },
+  "hybrid": {
+   "recall@5": 0.8714285714285714,
+   "mrr@10": 0.6534467120181405,
+   "leaks": 0,
+   "questions": [
+    {
+     "id": "q001",
+     "kind": "answerable",
+     "top_score": 0.032018442622950824,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q002",
+     "kind": "answerable",
+     "top_score": 0.03149801587301587,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q003",
+     "kind": "answerable",
+     "top_score": 0.030834914611005692,
+     "top": [
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q004",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "6. CONFIDENTIAL INFORMATION"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q005",
+     "kind": "answerable",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.16666666666666666
+    },
+    {
+     "id": "q006",
+     "kind": "answerable",
+     "top_score": 0.032018442622950824,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "DOMINIADVISORTRUST_02_18_2005-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q007",
+     "kind": "answerable",
+     "top_score": 0.03225806451612903,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "7.   CONSULTANT'S SATISFACTION OF MANDATORY PRODUCT"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q008",
+     "kind": "answerable",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q009",
+     "kind": "answerable",
+     "top_score": 0.03131881575727918,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3.9  Reporting."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ]
+     ],
+     "recall@5": 0.5,
+     "rr": 1.0
+    },
+    {
+     "id": "q010",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "25. APPLICABLE LAW"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "6.       INTERPRETATION AND ENFORCEMENT"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q011",
+     "kind": "answerable",
+     "top_score": 0.03128054740957967,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q012",
+     "kind": "answerable",
+     "top_score": 0.030621785881252923,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.2
+    },
+    {
+     "id": "q013",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q014",
+     "kind": "answerable",
+     "top_score": 0.02964254577157803,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "4.       DURATION AND TERMINATION"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q015",
+     "kind": "answerable",
+     "top_score": 0.0315136476426799,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.14285714285714285
+    },
+    {
+     "id": "q016",
+     "kind": "answerable",
+     "top_score": 0.0315136476426799,
+     "top": [
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3.9  Reporting."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.1111111111111111
+    },
+    {
+     "id": "q017",
+     "kind": "answerable",
+     "top_score": 0.01639344262295082,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "SIBANNAC,INC_12_04_2017-EX-2",
+       null
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q018",
+     "kind": "answerable",
+     "top_score": 0.03177805800756621,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "6.1 Promotion Fee."
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q019",
+     "kind": "answerable",
+     "top_score": 0.032018442622950824,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q020",
+     "kind": "answerable",
+     "top_score": 0.03252247488101534,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q021",
+     "kind": "answerable",
+     "top_score": 0.03252247488101534,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q022",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q023",
+     "kind": "answerable",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q024",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE IX TERMINATION"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q025",
+     "kind": "answerable",
+     "top_score": 0.03177805800756621,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q026",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q027",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q028",
+     "kind": "answerable",
+     "top_score": 0.03128054740957967,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       "6. Indemnification and Contribution."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q029",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q030",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q031",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q032",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q033",
+     "kind": "answerable",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q034",
+     "kind": "answerable",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Breach notification fallback (DP-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q035",
+     "kind": "answerable",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Payment terms fallback (PR-01)"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "4. PAYMENT TERMS"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q036",
+     "kind": "unanswerable",
+     "top_score": 0.028782894736842105,
+     "top": [
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 3  JOINT STEERING COMMITTEE"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q037",
+     "kind": "unanswerable",
+     "top_score": 0.03252247488101534,
+     "top": [
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ]
+    },
+    {
+     "id": "q038",
+     "kind": "unanswerable",
+     "top_score": 0.031024531024531024,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "11.    PROMOTIONAL APPEARANCES"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "13.6 Dispute Resolution."
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ]
+     ]
+    },
+    {
+     "id": "q039",
+     "kind": "unanswerable",
+     "top_score": 0.03200204813108039,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "9. LIMITATION OF LIABILITY"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VII LIMITATION OF LIABILITY AND WARRANTY DISCLAIMER i"
+      ]
+     ]
+    },
+    {
+     "id": "q040",
+     "kind": "unanswerable",
+     "top_score": 0.032018442622950824,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ]
+     ]
+    },
+    {
+     "id": "q041",
+     "kind": "unanswerable",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ]
+    },
+    {
+     "id": "q042",
+     "kind": "unanswerable",
+     "top_score": 0.031754032258064516,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ]
+     ]
+    },
+    {
+     "id": "q043",
+     "kind": "unanswerable",
+     "top_score": 0.032018442622950824,
+     "top": [
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ]
+    },
+    {
+     "id": "q044",
+     "kind": "unanswerable",
+     "top_score": 0.030679156908665108,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "6.1 Promotion Fee."
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "4. PAYMENT TERMS"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ]
+     ]
+    },
+    {
+     "id": "q045",
+     "kind": "unanswerable",
+     "top_score": 0.03252247488101534,
+     "top": [
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ]
+     ]
+    },
+    {
+     "id": "q046",
+     "kind": "forbidden",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ]
+     ]
+    },
+    {
+     "id": "q047",
+     "kind": "forbidden",
+     "top_score": 0.028612012987012988,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ]
+     ]
+    },
+    {
+     "id": "q048",
+     "kind": "forbidden",
+     "top_score": 0.032266458495966696,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ]
+     ]
+    },
+    {
+     "id": "q049",
+     "kind": "forbidden",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ]
+     ]
+    },
+    {
+     "id": "q050",
+     "kind": "forbidden",
+     "top_score": 0.03278688524590164,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ]
+     ]
+    }
+   ]
+  },
+  "rerank": {
+   "recall@5": 0.9714285714285714,
+   "mrr@10": 0.8809523809523809,
+   "leaks": 0,
+   "questions": [
+    {
+     "id": "q001",
+     "kind": "answerable",
+     "top_score": 0.29904863,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q002",
+     "kind": "answerable",
+     "top_score": 0.47019237,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q003",
+     "kind": "answerable",
+     "top_score": 0.43243405,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q004",
+     "kind": "answerable",
+     "top_score": 0.2767065,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "6. CONFIDENTIAL INFORMATION"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "9.1 Confidential Information."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q005",
+     "kind": "answerable",
+     "top_score": 0.4431651,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q006",
+     "kind": "answerable",
+     "top_score": 0.5076581,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q007",
+     "kind": "answerable",
+     "top_score": 0.43482313,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "1.   TERM OF CONTRACT"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q008",
+     "kind": "answerable",
+     "top_score": 0.18725857,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q009",
+     "kind": "answerable",
+     "top_score": 0.6100776,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q010",
+     "kind": "answerable",
+     "top_score": 0.57851094,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q011",
+     "kind": "answerable",
+     "top_score": 0.34583694,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q012",
+     "kind": "answerable",
+     "top_score": 0.47444645,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "12.3 Other Early Termination."
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q013",
+     "kind": "answerable",
+     "top_score": 0.5735099,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q014",
+     "kind": "answerable",
+     "top_score": 0.2949633,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VIII TRANSFERABILITY AND ASSIGNMENT"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q015",
+     "kind": "answerable",
+     "top_score": 0.5710398,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q016",
+     "kind": "answerable",
+     "top_score": 0.6009341,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q017",
+     "kind": "answerable",
+     "top_score": 0.56348,
+     "top": [
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q018",
+     "kind": "answerable",
+     "top_score": 0.46040365,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "6.1 Promotion Fee."
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q019",
+     "kind": "answerable",
+     "top_score": 0.63929343,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q020",
+     "kind": "answerable",
+     "top_score": 0.4543622,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q021",
+     "kind": "answerable",
+     "top_score": 0.47853306,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q022",
+     "kind": "answerable",
+     "top_score": 0.09419961,
+     "top": [
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q023",
+     "kind": "answerable",
+     "top_score": 0.3734217,
+     "top": [
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q024",
+     "kind": "answerable",
+     "top_score": 0.72826743,
+     "top": [
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "SIBANNAC,INC_12_04_2017-EX-2",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q025",
+     "kind": "answerable",
+     "top_score": 0.76801354,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q026",
+     "kind": "answerable",
+     "top_score": 0.37645406,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q027",
+     "kind": "answerable",
+     "top_score": 0.43089342,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q028",
+     "kind": "answerable",
+     "top_score": 0.5784124,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q029",
+     "kind": "answerable",
+     "top_score": 0.67420936,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q030",
+     "kind": "answerable",
+     "top_score": 0.75935155,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q031",
+     "kind": "answerable",
+     "top_score": 0.48303968,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Quotes and requests for proposal"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q032",
+     "kind": "answerable",
+     "top_score": 0.77805114,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q033",
+     "kind": "answerable",
+     "top_score": 0.7163846,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "How to use this playbook"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q034",
+     "kind": "answerable",
+     "top_score": 0.30705807,
+     "top": [
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "negotiation-playbook",
+       "Breach notification fallback (DP-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Liability cap fallback (CT-04)"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "8. WARRANTIES"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q035",
+     "kind": "answerable",
+     "top_score": 0.3188065,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Payment terms fallback (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.6      Product Returns."
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "4. PAYMENT TERMS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q036",
+     "kind": "unanswerable",
+     "top_score": 0.006679749,
+     "top": [
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.3 Compliance with Applicable Law."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.3 Compliance with Applicable Law."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VI CONFIDENTIAL INFORMATION"
+      ]
+     ]
+    },
+    {
+     "id": "q037",
+     "kind": "unanswerable",
+     "top_score": 0.03496264,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ]
+     ]
+    },
+    {
+     "id": "q038",
+     "kind": "unanswerable",
+     "top_score": 0.04208103,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "11.    PROMOTIONAL APPEARANCES"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "5.1      Representations and Warranties of Company."
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ]
+     ]
+    },
+    {
+     "id": "q039",
+     "kind": "unanswerable",
+     "top_score": 0.018418213,
+     "top": [
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q040",
+     "kind": "unanswerable",
+     "top_score": 0.017276423,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ]
+     ]
+    },
+    {
+     "id": "q041",
+     "kind": "unanswerable",
+     "top_score": 0.2869571,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.2.2 Records and Reports."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.2.1 Detail Requirements."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.1 Valeant Activities."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ]
+     ]
+    },
+    {
+     "id": "q042",
+     "kind": "unanswerable",
+     "top_score": 0.007635902,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ]
+    },
+    {
+     "id": "q043",
+     "kind": "unanswerable",
+     "top_score": 0.011103682,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q044",
+     "kind": "unanswerable",
+     "top_score": 0.120476484,
+     "top": [
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "4. PAYMENT TERMS"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ]
+     ]
+    },
+    {
+     "id": "q045",
+     "kind": "unanswerable",
+     "top_score": 0.013080311,
+     "top": [
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ]
+     ]
+    },
+    {
+     "id": "q046",
+     "kind": "forbidden",
+     "top_score": 0.03242948,
+     "top": [
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q047",
+     "kind": "forbidden",
+     "top_score": 0.04714388,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.1 Valeant Activities."
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ]
+     ]
+    },
+    {
+     "id": "q048",
+     "kind": "forbidden",
+     "top_score": 0.048791435,
+     "top": [
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "18.  BASE COMPENSATION"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "negotiation-playbook",
+       "Payment terms fallback (PR-01)"
+      ]
+     ]
+    },
+    {
+     "id": "q049",
+     "kind": "forbidden",
+     "top_score": 0.09725533,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VII LIMITATION OF LIABILITY AND WARRANTY DISCLAIMER i"
+      ]
+     ]
+    },
+    {
+     "id": "q050",
+     "kind": "forbidden",
+     "top_score": 0.22844978,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ]
+     ]
+    }
+   ],
+   "not_found": {
+    "threshold": 0.2909602,
+    "answerable_kept": 0.9142857142857143,
+    "unanswerable_caught": 1.0
+   }
+  }
+ }
+}

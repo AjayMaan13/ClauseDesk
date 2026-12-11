@@ -1,0 +1,1388 @@
+{
+ "run_at": "2026-12-10T22:39:36-05:00",
+ "commit": "2d88b30",
+ "uncommitted_changes": true,
+ "embedding_model": null,
+ "rerank_model": null,
+ "chunker_version": "2",
+ "documents": 26,
+ "chunks": 842,
+ "questions": 50,
+ "methods": {
+  "keyword": {
+   "recall@5": 0.22857142857142856,
+   "mrr@10": 0.16984126984126985,
+   "leaks": 0,
+   "questions": [
+    {
+     "id": "q001",
+     "kind": "answerable",
+     "top_score": 0.2,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "28. EXECUTION AND DELIVERY REQUIRED"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q002",
+     "kind": "answerable",
+     "top_score": 1.3000001,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.3 Compliance with Applicable Law."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.1 Valeant Activities."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q003",
+     "kind": "answerable",
+     "top_score": 0.90000004,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 10  REPRESENTATIONS AND WARRANTIES; ADDITIONAL COVENANTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 5  REGULATORY, SAFETY AND SURVEILLANCE, COMMERCIAL MATTERS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q004",
+     "kind": "answerable",
+     "top_score": 1.1,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.1111111111111111
+    },
+    {
+     "id": "q005",
+     "kind": "answerable",
+     "top_score": 1.1,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q006",
+     "kind": "answerable",
+     "top_score": 0.2,
+     "top": [
+      [
+       "DOMINIADVISORTRUST_02_18_2005-EX-99",
+       null
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "10. INDEMNIFICATION BY GOOGLE."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q007",
+     "kind": "answerable",
+     "top_score": 1.6,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "7.   CONSULTANT'S SATISFACTION OF MANDATORY PRODUCT"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q008",
+     "kind": "answerable",
+     "top_score": 1.0,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.       PURCHASE OF PRODUCTS"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q009",
+     "kind": "answerable",
+     "top_score": 0.8,
+     "top": [
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10",
+       null
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE II RECORDATION OF INTELLECTUAL PROPERTY RIGHTS ASSIGNMENT AGREEMENTS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q010",
+     "kind": "answerable",
+     "top_score": 1.4,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "10. Interconnective valves and piping between vessels"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q011",
+     "kind": "answerable",
+     "top_score": 1.2,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q012",
+     "kind": "answerable",
+     "top_score": 0.6,
+     "top": [
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VIII TRANSFERABILITY AND ASSIGNMENT"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q013",
+     "kind": "answerable",
+     "top_score": 0.4,
+     "top": [
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "19.   PERFORMANCE BONUSES AND TOTAL COMPENSATION LIMITATION"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q014",
+     "kind": "answerable",
+     "top_score": 0.90000004,
+     "top": [
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q015",
+     "kind": "answerable",
+     "top_score": 0.90000004,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q016",
+     "kind": "answerable",
+     "top_score": 0.7,
+     "top": [
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 7  AUDIT RIGHTS"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q017",
+     "kind": "answerable",
+     "top_score": 1.7,
+     "top": [
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.2.1 Detail Requirements."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.4.1 Training, Training Materials and Promotional Materials."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q018",
+     "kind": "answerable",
+     "top_score": 0.7,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "6.1 Promotion Fee."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q019",
+     "kind": "answerable",
+     "top_score": 0.4,
+     "top": [
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "ThriventVariableInsuranceAccountB_20190701_N-6_EX-99.D(IV)_11720968_EX-99",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "8. WARRANTIES"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q020",
+     "kind": "answerable",
+     "top_score": 0.4,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.16666666666666666
+    },
+    {
+     "id": "q021",
+     "kind": "answerable",
+     "top_score": 0.2,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q022",
+     "kind": "answerable",
+     "top_score": 0.1,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q023",
+     "kind": "answerable",
+     "top_score": 0.4,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Exceptions"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q024",
+     "kind": "answerable",
+     "top_score": 1.4,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3.5 Exclusivity."
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q025",
+     "kind": "answerable",
+     "top_score": 1.6,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "7.   CONSULTANT'S SATISFACTION OF MANDATORY PRODUCT"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q026",
+     "kind": "answerable",
+     "top_score": 1.2,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "7.   CONSULTANT'S SATISFACTION OF MANDATORY PRODUCT"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "9. LIMITATION OF LIABILITY"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q027",
+     "kind": "answerable",
+     "top_score": 0.4,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q028",
+     "kind": "answerable",
+     "top_score": 1.0,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VI CONFIDENTIAL INFORMATION"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q029",
+     "kind": "answerable",
+     "top_score": 0.6,
+     "top": [
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.16666666666666666
+    },
+    {
+     "id": "q030",
+     "kind": "answerable",
+     "top_score": 0.4,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Salary bands"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q031",
+     "kind": "answerable",
+     "top_score": 0.3,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q032",
+     "kind": "answerable",
+     "top_score": 0.2,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Annual increases"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q033",
+     "kind": "answerable",
+     "top_score": 1.0,
+     "top": [
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "9. LIMITATION OF LIABILITY"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "10. Interconnective valves and piping between vessels"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "8. WARRANTIES"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q034",
+     "kind": "answerable",
+     "top_score": 1.0,
+     "top": [
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "5. TERM AND TERMINATION"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "5.3 Inspections."
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "8. WARRANTIES"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "6.1 Promotion Fee."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q035",
+     "kind": "answerable",
+     "top_score": 0.90000004,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q036",
+     "kind": "unanswerable",
+     "top_score": 0.6,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 1   DEFINITIONS"
+      ],
+      [
+       "IntegrityFunds_20200121_485BPOS_EX-99.E UNDR CONTR_11948727_EX-99",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 3  JOINT STEERING COMMITTEE"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q037",
+     "kind": "unanswerable",
+     "top_score": 0.3,
+     "top": [
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ]
+     ]
+    },
+    {
+     "id": "q038",
+     "kind": "unanswerable",
+     "top_score": 0.3,
+     "top": [
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10",
+       "11.    PROMOTIONAL APPEARANCES"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "4.       DURATION AND TERMINATION"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "DOMINIADVISORTRUST_02_18_2005-EX-99",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q039",
+     "kind": "unanswerable",
+     "top_score": 0.7,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "6.3 Advanced Royalty Payment to PPI."
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q040",
+     "kind": "unanswerable",
+     "top_score": 0.1,
+     "top": [
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Intellectual property (CT-08)"
+      ]
+     ]
+    },
+    {
+     "id": "q041",
+     "kind": "unanswerable",
+     "top_score": 1.7,
+     "top": [
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE VI CONFIDENTIAL INFORMATION"
+      ]
+     ]
+    },
+    {
+     "id": "q042",
+     "kind": "unanswerable",
+     "top_score": 0.2,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ]
+     ]
+    },
+    {
+     "id": "q043",
+     "kind": "unanswerable",
+     "top_score": 1.0,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q044",
+     "kind": "unanswerable",
+     "top_score": 0.6,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "10. Interconnective valves and piping between vessels"
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ],
+      [
+       "PREMIERBIOMEDICALINC_05_14_2020-EX-10",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "MetLife, Inc",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q045",
+     "kind": "unanswerable",
+     "top_score": 0.1,
+     "top": [
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Scope"
+      ]
+     ]
+    },
+    {
+     "id": "q046",
+     "kind": "forbidden",
+     "top_score": 0.5,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "8.1 Ownership of Intellectual Property."
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "4.5 Provisions Related to Field Force Personnel."
+      ]
+     ]
+    },
+    {
+     "id": "q047",
+     "kind": "forbidden",
+     "top_score": 0.4,
+     "top": [
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE XI MISCELLANEOUS"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "3.       PRODUCTS AND WARRANTY"
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "13.6 Dispute Resolution."
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "3.5 Marketing Sub-Committee."
+      ]
+     ]
+    },
+    {
+     "id": "q048",
+     "kind": "forbidden",
+     "top_score": 0.7,
+     "top": [
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "11. GENERAL"
+      ],
+      [
+       "MetLife, Inc",
+       "6. Indemnification and Contribution."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Approval thresholds"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "2. LICENSE GRANTS AND RESTRICTIONS"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "3. DISTRIBUTION AND OTHER OBLIGATIONS"
+      ]
+     ]
+    },
+    {
+     "id": "q049",
+     "kind": "forbidden",
+     "top_score": 1.0,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10",
+       "9. LIMITATION OF LIABILITY"
+      ],
+      [
+       "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10",
+       null
+      ],
+      [
+       "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10",
+       "ARTICLE 11  INDEMNIFICATION; LIMITATIONS ON LIABILITY"
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10",
+       "ARTICLE I DEFINITIONS"
+      ]
+     ]
+    },
+    {
+     "id": "q050",
+     "kind": "forbidden",
+     "top_score": 0.5,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "data-protection-standard",
+       "Breach notification"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}
