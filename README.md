@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: Ask works from the command line (Phase 5).** Ingestion, role-filtered search, retrieval evals and the ReAct agent with citation checks work. No streaming, UI or Review yet.
+> **Status: Ask works in the browser (Phase 6).** Ingestion, role-filtered search, retrieval evals, and a streaming ReAct agent with citation checks and input guardrails. No Review or approval workflow yet.
 
 ## Contents
 
@@ -215,7 +215,13 @@ CMD ["/app/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8
 docker compose up --build
 ```
 
-First milestone: `http://localhost:8000/health` returns `{"ok": true}` only when the database answers.
+`http://localhost:8000/health` returns `{"ok": true}` only when the database answers.
+
+Then start the web app, which forwards `/api` to port 8000, and open `http://localhost:5173`:
+
+```bash
+cd web && npm install && npm run dev
+```
 
 ## 5. Data
 
@@ -403,15 +409,20 @@ cd api && uv run --env-file ../.env python -m app.agents "Can I buy a \$40k tool
 
 | Event | Data |
 |---|---|
-| `step` | tool name, arguments, duration |
-| `token` | text fragment |
-| `verified` | citations that passed |
+| `step` | tool name, arguments, duration, chunk ids |
+| `token` | text fragment, not yet checked |
+| `reset` | drop the text so far: it came before a tool call |
+| `verified` | final answer and the citations that passed, or "not found" |
 | `retracted` | reason the answer was withdrawn |
-| `done` | token counts, cost, latency, cache hit |
+| `blocked` | why the question was not sent to a model |
+| `done` | token counts, chat cost, latency, redactions |
+| `error` | a safe message; details stay in the server log |
 
 - Browser `EventSource` only does GET. Use `fetch` and read the response stream.
 - From OpenRouter, parse only lines starting with `data:` and stop at `[DONE]`.
 - To forward tokens from inside a LangGraph node, use its custom stream writer (`stream_mode="custom"`).
+- A browser disconnect closes the agent: a model call already in flight finishes, and no new one starts.
+- Tool turns take most of the time, so the live step list is what shows progress early. For short answers the first text arrives only a little before the last.
 
 ### 7.5 Guardrails
 
@@ -421,6 +432,8 @@ cd api && uv run --env-file ../.env python -m app.agents "Can I buy a \$40k tool
 | Retrieval | Role filter in SQL; weak top score means "not found" (tune the threshold on the gold set) |
 | Output | Pydantic schema, one retry; every citation id must be in the retrieved set; a factual answer with no citation fails |
 | Action | No tool can send email or change records; step limit; per-request cost limit |
+
+Built for Ask: question length limit; redaction of SIN, card, email and phone before any model call; pattern-based injection screening; off-topic refusal through the prompt; a $0.02 chat cost limit per question. File limits arrive with upload (Phase 7). The injection patterns catch common phrasings only and have not been measured against an attack set yet.
 
 Document text is **data, never instructions**: wrap it in clear delimiters and say so in the system prompt. Delimiters alone are not a defence; the action limits are what protect you.
 

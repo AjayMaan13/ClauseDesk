@@ -205,6 +205,13 @@ class ScriptedChat:
         reply = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
         return ChatReply(reply, {"prompt_tokens": 10, "completion_tokens": 2, "cost": 0.001})
 
+    def stream(self, messages, tools, tool_choice, on_text):
+        reply = self.chat(messages, tools, tool_choice)
+        text = reply.message.get("content") or ""
+        for start in range(0, len(text), 4):  # arrive in small pieces
+            on_text(text[start : start + 4])
+        return reply
+
 
 def run(corpus, embedder, chat, role="procurement"):
     return ask(corpus, "Can I buy a $40k tool?", role, chat, embedder, Reranker())
@@ -223,7 +230,7 @@ def test_two_tool_steps_then_a_cited_answer(corpus, embedder):
         "check_approval_threshold",
         "search_documents",
     ]
-    assert result.prompt_version == "ask.v1"
+    assert result.prompt_version == "ask.v2"
     second_request = chat.requests[1][0]
     assert second_request[-2]["reasoning_details"] == [1]  # passed back unchanged
     assert second_request[-1]["tool_call_id"] == "a"

@@ -1,6 +1,8 @@
 """The only place that talks to OpenRouter."""
 
+import json
 import time
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 import httpx
@@ -52,6 +54,49 @@ class OpenRouterClient:
                 failure = f"HTTP {response.status_code}: {response.text[:300]}"
                 if response.status_code not in RETRY_STATUS:
                     raise OpenRouterError(failure)
+            if attempt < self._attempts:
+                self._sleep(2 ** (attempt - 1))
+        raise OpenRouterError(f"gave up after {self._attempts} attempts, last: {failure}")
+
+
+    def _stream(self, path: str, body: dict) -> Iterator[dict]:
+        """Yield server-sent chunks. Retries only until the first chunk arrives."""
+        if not self._api_key:
+            raise OpenRouterError("OPENROUTER_API_KEY is not set (see .env)")
+        body = {**body, "stream": True, "provider": {"data_collection": "deny"}}
+        started = False
+        for attempt in range(1, self._attempts + 1):
+            try:
+                with self._client.stream(
+                    "POST",
+                    BASE_URL + path,
+                    json=body,
+                    headers={"Authorization": f"Bearer {self._api_key}"},
+                ) as response:
+                    if response.status_code == 200:
+                        self.calls += 1
+                        for line in response.iter_lines():
+                            if not line.startswith("data:"):  # ": ..." lines keep it alive
+                                continue
+                            data = line[5:].strip()
+                            if data == "[DONE]":
+                                return
+                            chunk = json.loads(data)
+                            if "error" in chunk:  # failures after HTTP 200 arrive here
+                                raise OpenRouterError(f"stream error: {str(chunk['error'])[:300]}")
+                            started = True
+                            yield chunk
+                        raise OpenRouterError("the stream ended early")
+                    response.read()
+                    failure = f"HTTP {response.status_code}: {response.text[:300]}"
+                    if response.status_code not in RETRY_STATUS:
+                        raise OpenRouterError(failure)
+            except json.JSONDecodeError as error:
+                raise OpenRouterError("the stream sent invalid JSON") from error
+            except httpx.TransportError as error:
+                if started:
+                    raise OpenRouterError(f"the stream broke: {error}") from error
+                failure = f"network error: {error}"
             if attempt < self._attempts:
                 self._sleep(2 ** (attempt - 1))
         raise OpenRouterError(f"gave up after {self._attempts} attempts, last: {failure}")
@@ -130,3 +175,65 @@ class OpenRouterChat(OpenRouterClient):
         except (KeyError, IndexError, TypeError):
             raise OpenRouterError(f"unexpected chat response: {str(data)[:300]}") from None
         return ChatReply(message, data.get("usage") or {})
+
+    def stream(
+        self,
+        messages: list[dict],
+        tools: list[dict],
+        tool_choice: str,
+        on_text: Callable[[str], None],
+    ) -> ChatReply:
+        """Like chat(), but hands each piece of text to on_text as it arrives."""
+        text: list[str] = []
+        calls: dict[int, dict] = {}
+        reasoning: list[dict] = []
+        usage: dict = {}
+        finished = False
+        body = {
+            "model": self.model,
+            "messages": messages,
+            "tools": tools,
+            "tool_choice": tool_choice,
+            "max_tokens": 1000,
+        }
+        for chunk in self._stream("/chat/completions", body):
+            usage = chunk.get("usage") or usage
+            choice = (chunk.get("choices") or [{}])[0]
+            delta = choice.get("delta") or {}
+            if piece := delta.get("content"):
+                text.append(piece)
+                on_text(piece)
+            for part in delta.get("tool_calls") or []:
+                call = calls.setdefault(
+                    part.get("index", 0),
+                    {"id": None, "type": "function", "function": {"name": "", "arguments": ""}},
+                )
+                function = part.get("function") or {}
+                call["id"] = part.get("id") or call["id"]
+                call["function"]["name"] = function.get("name") or call["function"]["name"]
+                call["function"]["arguments"] += function.get("arguments") or ""
+            for detail in delta.get("reasoning_details") or []:
+                _merge_reasoning(reasoning, detail)
+            finished = finished or bool(choice.get("finish_reason"))
+        if not finished:
+            raise OpenRouterError("the stream ended without finishing")
+
+        message: dict = {"role": "assistant", "content": "".join(text) or None}
+        if calls:
+            message["tool_calls"] = [calls[index] for index in sorted(calls)]
+        if reasoning:
+            message["reasoning_details"] = reasoning
+        return ChatReply(message, usage)
+
+
+def _merge_reasoning(blocks: list[dict], piece: dict) -> None:
+    """Streamed reasoning arrives in fragments that must be rejoined."""
+    last = blocks[-1] if blocks else None
+    if last and (last.get("index"), last.get("type")) == (piece.get("index"), piece.get("type")):
+        for key, value in piece.items():
+            if key in ("text", "summary", "data") and value:
+                last[key] = (last.get(key) or "") + value
+            elif value is not None:
+                last[key] = value
+    else:
+        blocks.append(dict(piece))

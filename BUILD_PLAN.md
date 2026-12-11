@@ -162,15 +162,17 @@ cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 
 **Goal:** the answer streams safely in the browser.
 
-- [ ] Streaming `chat` in `openrouter.py`
-- [ ] `POST /api/ask` sends `step`, `token`, `verified` or `retracted`, `done`
-- [ ] Handle a client disconnect and a model error
-- [ ] `app/guardrails/input.py`: length limits, PII redaction, injection screening, off-topic refusal
-- [ ] Per-request cost limit
-- [ ] `web/`: Vite dev proxy to port 8000; login; question box; live step list; streamed text; "unverified" badge; clickable citations
-- [ ] Tests: event order; retraction when a citation is bad; redaction patterns
+- [x] Streaming `chat` in `openrouter.py`
+- [x] `POST /api/ask` sends `step`, `token`, `verified` or `retracted`, `done`
+- [x] Handle a client disconnect and a model error
+- [x] `app/guardrails/input.py`: length limits, PII redaction, injection screening, off-topic refusal
+- [x] Per-request cost limit
+- [x] `web/`: Vite dev proxy to port 8000; login; question box; live step list; streamed text; "unverified" badge; clickable citations
+- [x] Tests: event order; retraction when a citation is bad; redaction patterns
 
 **Checkpoint:** in the browser, steps appear, text streams, a citation opens, and the badge turns to verified.
+
+*Met on 2026-12-10 in the built-in browser: two steps appeared in turn, text streamed under "Unverified", the badge changed to "Citations verified", and a citation opened.*
 
 **Be able to explain:** the trade-off between streaming and checking before showing.
 
