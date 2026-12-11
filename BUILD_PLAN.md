@@ -121,17 +121,19 @@ cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 
 **Goal:** a correct cited answer, not yet streamed.
 
-- [ ] Decide whether `search_documents` can search policies and contracts separately (the one reranked miss was contracts crowding out a policy)
-- [ ] `app/openrouter.py`: add `chat(messages, tools)`, returning token usage
-- [ ] `app/agents/tools.py`: the three tools; role injected by the server
-- [ ] `app/agents/ask_graph.py`: `agent` ⇄ `tools`, 5-step limit, forced final answer
-- [ ] `app/prompts/ask.v1.md`
-- [ ] `app/guardrails/output.py`: every cited id was retrieved; factual answer without a citation fails
-- [ ] Record each step (tool, arguments, duration, tokens)
-- [ ] Tests with a scripted fake model: tool loop, step limit, invented citation rejected
-- [ ] Test every threshold boundary (5,000 / 5,000.01 / 25,000 / 100,000.01)
+- [x] Decide whether `search_documents` can search policies and contracts separately (decided: yes, the model must pick `policies` or `contracts`)
+- [x] `app/openrouter.py`: add `chat(messages, tools)`, returning token usage
+- [x] `app/agents/tools.py`: the three tools; role injected by the server
+- [x] `app/agents/ask_graph.py`: `agent` ⇄ `tools`, 5-step limit, forced final answer
+- [x] `app/prompts/ask.v1.md`
+- [x] `app/guardrails/output.py`: every cited id was retrieved; factual answer without a citation fails
+- [x] Record each step (tool, arguments, duration, tokens)
+- [x] Tests with a scripted fake model: tool loop, step limit, invented citation rejected
+- [x] Test every threshold boundary (5,000 / 5,000.01 / 25,000 / 100,000.01)
 
 **Checkpoint:** a multi-step question ("Can I buy a $40k tool with one quote?") uses two tools and cites the policy.
+
+*Met on 2026-12-10: the question used the threshold tool and policy search, and cited both sections.*
 
 **Be able to explain:** the loop on a whiteboard, and why thresholds are code.
 

@@ -1,0 +1,38 @@
+# ============================================================================
+#  YOUR QUESTIONS GO IN THIS FILE: 10 to 15, written by you, below the line.
+# ============================================================================
+# One JSON object per line. Lines starting with # are ignored.
+# They are reported as their own group, "mine", and count as held-out: nothing
+# is ever tuned on them. Write them the way you would really ask, and do not
+# look at search results first.
+#
+# Needed:   id        any unique string, such as "m01"
+#           role      "procurement", "hr" or "legal"  (hr cannot see contracts)
+#           question  your words
+#           relevant  what a good result must contain (answerable questions)
+#
+# A policy answer. "doc" is the file name without .md, "section" is its heading:
+#   {"id": "m01", "role": "procurement", "question": "...", "relevant": [{"doc": "leave-policy", "section": "Vacation"}]}
+#
+# Several sections needed:   "relevant": [{...}, {...}]
+# Any one of them will do:   "relevant": [[{...}, {...}]]
+#
+# A contract clause, using CUAD's expert label. "contract" is the CUAD title,
+# "category" is a CUAD category such as "Governing Law" or "Cap On Liability":
+#   {"id": "m02", "role": "legal", "question": "...", "relevant": [{"contract": "<title>", "category": "Governing Law"}]}
+#
+# A passage that mentions a word found in only one document of the corpus:
+#   {"id": "m03", "role": "legal", "question": "...", "relevant": [{"contract": "<title>", "term": "DepoDur"}]}
+#
+# Nothing in the documents answers it:
+#   {"id": "m04", "role": "hr", "question": "...", "kind": "unanswerable"}
+#
+# The role is not allowed to see the answer ("forbidden" is a document name):
+#   {"id": "m05", "role": "procurement", "question": "...", "kind": "forbidden", "forbidden": "compensation-guidelines"}
+#
+# Contract titles in the eval (the first 200 CUAD contracts), from the repo root:
+#   python3 -c "import json; [print(e['title']) for e in json.load(open('data/cuad/CUAD_v1.json'))['data'][:200]]"
+#
+# Check your lines for typos, free and with no API key (from api/):
+#   PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py --methods keyword
+# ---------------------------------- yours below ------------------------------

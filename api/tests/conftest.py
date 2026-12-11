@@ -1,11 +1,12 @@
 import hashlib
+import os
 
 import pytest
 
 from app.config import settings
 from app.db import apply_schema, connect, ensure_database
 
-TEST_DB = "clausedesk_test"
+TEST_DB = os.environ.get("CLAUSEDESK_TEST_DB", "clausedesk_test")
 
 
 class FakeEmbedder:

@@ -72,6 +72,10 @@ def test_shipped_policies_have_the_intended_access():
         "vendor-contract-standards": everyone,
         "data-protection-standard": everyone,
         "leave-policy": everyone,
+        "travel-and-expense-policy": everyone,
+        "corporate-card-policy": everyone,
+        "contractor-engagement-policy": everyone,
+        "records-retention-schedule": everyone,
         "compensation-guidelines": ["hr"],
         "negotiation-playbook": ["legal"],
     }

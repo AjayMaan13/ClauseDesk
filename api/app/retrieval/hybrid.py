@@ -22,9 +22,18 @@ class Hit:
 COLUMNS = "c.id, d.source_path, d.title, c.section, c.page, c.content"
 ALLOWED = "%(role)s = ANY(d.allowed_roles)"
 FROM = "FROM chunks c JOIN documents d ON d.id = c.document_id"
+# Optional narrowing, so long contracts cannot crowd out short policies.
+# Fixed SQL looked up by name: caller input never reaches the query text.
+SOURCES = {
+    None: "TRUE",
+    "policies": "d.doc_type <> 'contract'",
+    "contracts": "d.doc_type = 'contract'",
+}
 
 
-def keyword(conn, question: str, role: str, limit: int = CANDIDATES) -> list[Hit]:
+def keyword(
+    conn, question: str, role: str, limit: int = CANDIDATES, source: str | None = None
+) -> list[Hit]:
     """Postgres full-text search matching any word of the question.
 
     plainto_tsquery alone requires every word, so most questions find nothing.
@@ -39,7 +48,7 @@ def keyword(conn, question: str, role: str, limit: int = CANDIDATES) -> list[Hit
         )
         SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq, 2) AS score
         {FROM} CROSS JOIN q
-        WHERE {ALLOWED} AND c.tsv @@ q.tsq
+        WHERE {ALLOWED} AND {SOURCES[source]} AND c.tsv @@ q.tsq
         ORDER BY score DESC, c.id
         LIMIT %(limit)s
         """,
@@ -48,7 +57,9 @@ def keyword(conn, question: str, role: str, limit: int = CANDIDATES) -> list[Hit
     return [Hit(*row) for row in rows]
 
 
-def vector(conn, query_vector, role: str, limit: int = CANDIDATES) -> list[Hit]:
+def vector(
+    conn, query_vector, role: str, limit: int = CANDIDATES, source: str | None = None
+) -> list[Hit]:
     """Nearest chunks by cosine distance. Score is cosine similarity."""
     if not isinstance(query_vector, Vector):  # the embedding cache returns Vector
         query_vector = Vector(query_vector)
@@ -58,7 +69,7 @@ def vector(conn, query_vector, role: str, limit: int = CANDIDATES) -> list[Hit]:
         f"""
         SELECT {COLUMNS}, 1 - (c.embedding <=> %(vector)s) AS score
         {FROM}
-        WHERE {ALLOWED}
+        WHERE {ALLOWED} AND {SOURCES[source]}
         ORDER BY c.embedding <=> %(vector)s
         LIMIT %(limit)s
         """,
@@ -82,10 +93,17 @@ def fuse(*rankings: list[Hit], limit: int = CANDIDATES) -> list[Hit]:
     return [replace(hits[chunk_id], score=scores[chunk_id]) for chunk_id in ordered[:limit]]
 
 
-def hybrid(conn, question: str, query_vector, role: str, limit: int = CANDIDATES) -> list[Hit]:
+def hybrid(
+    conn,
+    question: str,
+    query_vector,
+    role: str,
+    limit: int = CANDIDATES,
+    source: str | None = None,
+) -> list[Hit]:
     return fuse(
-        keyword(conn, question, role),
-        vector(conn, query_vector, role),
+        keyword(conn, question, role, source=source),
+        vector(conn, query_vector, role, source=source),
         limit=limit,
     )
 

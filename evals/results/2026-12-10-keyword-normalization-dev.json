@@ -1,0 +1,71 @@
+{
+ "what": "ts_rank_cd normalization, dev answerable questions only, keyword search, 200 contracts",
+ "results": {
+  "0": {
+   "policy": {
+    "n": 19,
+    "recall@5": 0.211,
+    "mrr@10": 0.142
+   },
+   "contract": {
+    "n": 28,
+    "recall@5": 0.107,
+    "mrr@10": 0.089
+   },
+   "exact": {
+    "n": 16,
+    "recall@5": 0.75,
+    "mrr@10": 0.715
+   },
+   "all": {
+    "n": 63,
+    "recall@5": 0.302,
+    "mrr@10": 0.264
+   }
+  },
+  "1": {
+   "policy": {
+    "n": 19,
+    "recall@5": 0.211,
+    "mrr@10": 0.133
+   },
+   "contract": {
+    "n": 28,
+    "recall@5": 0.107,
+    "mrr@10": 0.093
+   },
+   "exact": {
+    "n": 16,
+    "recall@5": 0.75,
+    "mrr@10": 0.7
+   },
+   "all": {
+    "n": 63,
+    "recall@5": 0.302,
+    "mrr@10": 0.259
+   }
+  },
+  "2": {
+   "policy": {
+    "n": 19,
+    "recall@5": 0.421,
+    "mrr@10": 0.251
+   },
+   "contract": {
+    "n": 28,
+    "recall@5": 0.071,
+    "mrr@10": 0.041
+   },
+   "exact": {
+    "n": 16,
+    "recall@5": 0.812,
+    "mrr@10": 0.737
+   },
+   "all": {
+    "n": 63,
+    "recall@5": 0.365,
+    "mrr@10": 0.281
+   }
+  }
+ }
+}

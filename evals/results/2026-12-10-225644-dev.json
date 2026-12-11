@@ -1,0 +1,2417 @@
+{
+ "run_at": "2026-12-10T22:56:44-05:00",
+ "commit": "a9b45e4",
+ "uncommitted_changes": true,
+ "embedding_model": null,
+ "rerank_model": null,
+ "chunker_version": "2",
+ "split": "dev",
+ "documents": 210,
+ "chunks": 10015,
+ "questions": 78,
+ "methods": {
+  "keyword": {
+   "leaks": 0,
+   "groups": {
+    "policy": {
+     "dev": {
+      "n": 19,
+      "recall@5": 0.42105263157894735,
+      "mrr@10": 0.25050125313283206
+     },
+     "all": {
+      "n": 19,
+      "recall@5": 0.42105263157894735,
+      "mrr@10": 0.25050125313283206
+     }
+    },
+    "contract": {
+     "dev": {
+      "n": 28,
+      "recall@5": 0.07142857142857142,
+      "mrr@10": 0.040958049886621314
+     },
+     "all": {
+      "n": 28,
+      "recall@5": 0.07142857142857142,
+      "mrr@10": 0.040958049886621314
+     }
+    },
+    "exact": {
+     "dev": {
+      "n": 16,
+      "recall@5": 0.8125,
+      "mrr@10": 0.7369791666666666
+     },
+     "all": {
+      "n": 16,
+      "recall@5": 0.8125,
+      "mrr@10": 0.7369791666666666
+     }
+    },
+    "all": {
+     "dev": {
+      "n": 63,
+      "recall@5": 0.36507936507936506,
+      "mrr@10": 0.2809208868732678
+     },
+     "all": {
+      "n": 63,
+      "recall@5": 0.36507936507936506,
+      "mrr@10": 0.2809208868732678
+     }
+    }
+   },
+   "questions": [
+    {
+     "id": "q001",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.009859155,
+     "top": [
+      [
+       "Sonos, Inc. - Manufacturing Agreement ",
+       "7.2. Component, Tooling and Labor Pricing Provisions."
+      ],
+      [
+       "Sonos, Inc. - Manufacturing Agreement ",
+       "7.2. Component, Tooling and Labor Pricing Provisions."
+      ],
+      [
+       "Sonos, Inc. - Manufacturing Agreement ",
+       "7.2. Component, Tooling and Labor Pricing Provisions."
+      ],
+      [
+       "Sonos, Inc. - Manufacturing Agreement ",
+       "16.0 MISCELLANEOUS."
+      ],
+      [
+       "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
+       "21. MODIFICATION"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q003",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.017857144,
+     "top": [
+      [
+       "USASYNTHETICFUELCORP_10_21_2010-EX-10.10-STRATEGIC ALLIANCE AGREEMENT",
+       null
+      ],
+      [
+       "WESTERN COPPER - NON-COMPETITION AGREEMENT",
+       null
+      ],
+      [
+       "TRANSPHORM,INC_02_14_2020-EX-10.12(1)-JOINT VENTURE AGREEMENT",
+       "2.2 Representations and Warranties of TPH-A and TPH."
+      ],
+      [
+       "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2",
+       "ARTICLE VIII  [MISCELLANEOUS]"
+      ],
+      [
+       "WPPPLC_04_30_2020-EX-4.28-SERVICE AGREEMENT",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q005",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+       "10. PRICES"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "20 DEFINITIONS"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "2.4.     Prices."
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "4.       DURATION AND TERMINATION"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q007",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.02631579,
+     "top": [
+      [
+       "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT",
+       "9.2 Biocept Warranties on Assay."
+      ],
+      [
+       "records-retention-schedule",
+       "Email and chat"
+      ],
+      [
+       "travel-and-expense-policy",
+       "Approving expense claims"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "1.   TERM OF CONTRACT"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q009",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.025,
+     "top": [
+      [
+       "records-retention-schedule",
+       "Legal holds"
+      ],
+      [
+       "FerroglobePlc_20150624_F-4A_EX-10.20_9154746_EX-10.20_Outsourcing Agreement",
+       "1. RECORDINGS"
+      ],
+      [
+       "UpjohnInc_20200121_10-12G_EX-2.6_11948692_EX-2.6_Manufacturing Agreement_ Supply Agreement",
+       "7.2 Term of Facility Addendum."
+      ],
+      [
+       "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+       "10. Term and Termination."
+      ],
+      [
+       "VAPOTHERM, INC. - Manufacturing and Supply Agreement",
+       "ARTICLE 8 INSPECITONS; RECORDS 8"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q011",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.022222223,
+     "top": [
+      [
+       "travel-and-expense-policy",
+       "Meals and daily allowance"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "25.0 SUPPLIER PERSONNEL"
+      ],
+      [
+       "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
+       "5.   DUE DATE"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q013",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.018604651,
+     "top": [
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE IX OTHER AGREEMENTS"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "25.0 SUPPLIER PERSONNEL"
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE IX OTHER AGREEMENTS"
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE X MISCELLANEOUS"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "q015",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.022222223,
+     "top": [
+      [
+       "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+       "4. COVERAGE FOR PERFORMANCE OF THE CONTRACT"
+      ],
+      [
+       "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+       "4. COVERAGE FOR PERFORMANCE OF THE CONTRACT"
+      ],
+      [
+       "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+       "2. COVERAGE FOR ADVANCEMENT"
+      ],
+      [
+       "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "1.       The UTD shall handle both types of sequences."
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q017",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.022222223,
+     "top": [
+      [
+       "Antares Pharma, Inc. - Manufacturing Agreement",
+       "5.1 Product Claims."
+      ],
+      [
+       "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+       null
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "ARTICLE 3 DEVELOPMENT"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Ownership of work"
+      ],
+      [
+       "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "q019",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.017142856,
+     "top": [
+      [
+       "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "1.       The UTD shall handle both types of sequences."
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "25.0 SUPPLIER PERSONNEL"
+      ],
+      [
+       "BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+       "6 Term and Termination."
+      ],
+      [
+       "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "15.      GENERAL"
+      ],
+      [
+       "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q021",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "records-retention-schedule",
+       "Employee files"
+      ],
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "records-retention-schedule",
+       "Scope"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q023",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.018181818,
+     "top": [
+      [
+       "data-protection-standard",
+       "Data classes"
+      ],
+      [
+       "travel-and-expense-policy",
+       "Meals and daily allowance"
+      ],
+      [
+       "data-protection-standard",
+       "Handling Confidential and Restricted data"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Using AI services"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.2
+    },
+    {
+     "id": "q025",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement1",
+       "5. Purchase Option"
+      ],
+      [
+       "records-retention-schedule",
+       "Legal holds"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Splitting purchases"
+      ],
+      [
+       "records-retention-schedule",
+       "Expense and card records"
+      ],
+      [
+       "records-retention-schedule",
+       "Employee files"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q027",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.023529412,
+     "top": [
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Requesting leave"
+      ],
+      [
+       "travel-and-expense-policy",
+       "Meals and daily allowance"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q029",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.026666667,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "BABCOCK_WILCOXENTERPRISES,INC_08_04_2015-EX-10.17-INTELLECTUAL PROPERTY AGREEMENT between THE BABCOCK _ WILCOX COMPANY and BABCOCK _ WILCOX ENTERPRISES, INC.",
+       "ARTICLE I"
+      ],
+      [
+       "leave-policy",
+       "Vacation"
+      ],
+      [
+       "travel-and-expense-policy",
+       "Meals and daily allowance"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q031",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.02,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "records-retention-schedule",
+       "Employee files"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "q033",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.046153847,
+     "top": [
+      [
+       "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+       "13.1 Governing Law"
+      ],
+      [
+       "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
+       "27. GOVERNING LAW"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "17.0 EXPORT LAWS"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "25. APPLICABLE LAW"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.14285714285714285
+    },
+    {
+     "id": "q035",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.017857144,
+     "top": [
+      [
+       "TUNIUCORP_03_06_2014-EX-10-COOPERATION AGREEMENT",
+       "5. Term of Cooperation"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "BIOCEPTINC_08_19_2013-EX-10-COLLABORATION AGREEMENT",
+       "9.2 Biocept Warranties on Assay."
+      ],
+      [
+       "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+       "6. TERM AND TERMINATION"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "q036",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.012658228,
+     "top": [
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE XI"
+      ],
+      [
+       "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "7.       LIMITED SOURCE CODE LICENSE AND PROTECTION"
+      ],
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "22.5. Disabling Code"
+      ],
+      [
+       "UsioInc_20040428_SB-2_EX-10.11_1723988_EX-10.11_Affiliate Agreement 2",
+       "ARTICLE I  [OBLIGATIONS OF AFFILIATES]"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "8.0 SOURCE CODE CUSTODY"
+      ]
+     ]
+    },
+    {
+     "id": "q039",
+     "group": "policy",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.03076923,
+     "top": [
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "2.    The user then supplies their fax number."
+      ],
+      [
+       "records-retention-schedule",
+       "Expense and card records"
+      ],
+      [
+       "corporate-card-policy",
+       "Card limits"
+      ],
+      [
+       "corporate-card-policy",
+       "Who gets a card"
+      ],
+      [
+       "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+       "14.      GENERAL TERMS & CONDITIONS"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "q040",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.00625,
+     "top": [
+      [
+       "contractor-engagement-policy",
+       "Scope"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Access and offboarding"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Purpose"
+      ],
+      [
+       "travel-and-expense-policy",
+       "Scope"
+      ]
+     ]
+    },
+    {
+     "id": "q042",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "leave-policy",
+       "Bereavement leave"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Ownership of work"
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "corporate-card-policy",
+       "Who gets a card"
+      ]
+     ]
+    },
+    {
+     "id": "q044",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.012,
+     "top": [
+      [
+       "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT",
+       "6.4. The Board may pay other distributions at its discretion."
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE XI"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+       "ARTICLE VI"
+      ],
+      [
+       "NUVEEN - REMARKETING AGREEMENT",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q046",
+     "group": "policy",
+     "split": "dev",
+     "kind": "forbidden",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "records-retention-schedule",
+       "Employee files"
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "4. REMUNERATION"
+      ],
+      [
+       "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "19.  NON-SOLICITATION OF EMPLOYEES"
+      ],
+      [
+       "leave-policy",
+       "Parental leave"
+      ],
+      [
+       "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+       "8.9 Additional Agent Merchandise."
+      ]
+     ]
+    },
+    {
+     "id": "q048",
+     "group": "policy",
+     "split": "dev",
+     "kind": "forbidden",
+     "top_score": 0.029411765,
+     "top": [
+      [
+       "travel-and-expense-policy",
+       "Approving expense claims"
+      ],
+      [
+       "ELANDIAINTERNATIONALINC_04_25_2007-EX-10.21-Outsourcing Agreement",
+       "2.0 Contract Reference"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Before work starts"
+      ],
+      [
+       "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q050",
+     "group": "policy",
+     "split": "dev",
+     "kind": "forbidden",
+     "top_score": 0.023809524,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ],
+      [
+       "data-protection-standard",
+       "Vendors that hold company data"
+      ],
+      [
+       "purchasing-approval-policy",
+       "Software and cloud services"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ]
+     ]
+    },
+    {
+     "id": "q051",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+       "20. Notices"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "LIGHTBRIDGECORP_11_23_2015-EX-10.26-STRATEGIC ALLIANCE AGREEMENT",
+       "ARTICLE VI  NOTICE"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+       null
+      ],
+      [
+       "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q053",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "MetLife, Inc. - Remarketing Agreement",
+       "6. Indemnification and Contribution."
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "20 DEFINITIONS"
+      ],
+      [
+       "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+       "6.  Trademark Licenses."
+      ],
+      [
+       "VARIABLESEPARATEACCOUNT_04_30_2014-EX-13.C-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+       null
+      ],
+      [
+       "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q055",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "records-retention-schedule",
+       "Scope"
+      ],
+      [
+       "compensation-guidelines",
+       "Confidentiality"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ]
+     ]
+    },
+    {
+     "id": "q057",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.024137931,
+     "top": [
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "20 DEFINITIONS"
+      ],
+      [
+       "CYBERIANOUTPOSTINC_07_09_1998-EX-10.13-PROMOTION AGREEMENT",
+       "6.  Trademark Licenses."
+      ],
+      [
+       "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT",
+       "6.4. The Board may pay other distributions at its discretion."
+      ],
+      [
+       "MetLife, Inc. - Remarketing Agreement",
+       null
+      ],
+      [
+       "SEPARATEACCOUNTIIOFAGL_05_02_2011-EX-99.(J)(4)-UNCONDITIONAL CAPITAL MAINTENANCE AGREEMENT",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "q059",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "records-retention-schedule",
+       "Employee files"
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE IX OTHER AGREEMENTS"
+      ],
+      [
+       "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+       "12. COMPLAINTS PROCEDURE"
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "4.1 Regulatory Filings and Regulatory Approvals."
+      ],
+      [
+       "BELLICUMPHARMACEUTICALS,INC_05_07_2019-EX-10.1-Supply Agreement",
+       "4.1 Regulatory Responsibility."
+      ]
+     ]
+    },
+    {
+     "id": "q061",
+     "group": "policy",
+     "split": "dev",
+     "kind": "unanswerable",
+     "top_score": 0.03125,
+     "top": [
+      [
+       "SPARKLINGSPRINGWATERHOLDINGSLTD_07_03_2002-EX-10.13-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "11.  FEES"
+      ],
+      [
+       "FerroglobePlc_20150624_F-4A_EX-10.20_9154746_EX-10.20_Outsourcing Agreement",
+       "7.2.1. The invoicing of this amount will be carried out quarterly."
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+       null
+      ],
+      [
+       "GALACTICOMMTECHNOLOGIESINC_11_07_1997-EX-10.46-WEB HOSTING AGREEMENT",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "c001",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "Antares Pharma, Inc. - Manufacturing Agreement",
+       "3.5 Supply Failure."
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "17.0 EXPORT LAWS"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+       "13.1 Governing Law"
+      ],
+      [
+       "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT",
+       "20. LAW."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c003",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.053846154,
+     "top": [
+      [
+       "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+       "13.1 Governing Law"
+      ],
+      [
+       "URSCORPNEW_03_17_2014-EX-99-COOPERATION AGREEMENT",
+       "7. Cooperation."
+      ],
+      [
+       "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
+       "27. GOVERNING LAW"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "25. APPLICABLE LAW"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.1111111111111111
+    },
+    {
+     "id": "c005",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.046153847,
+     "top": [
+      [
+       "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+       "13.1 Governing Law"
+      ],
+      [
+       "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
+       "27. GOVERNING LAW"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "17.0 EXPORT LAWS"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "25. APPLICABLE LAW"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c007",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.03846154,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "17.0 EXPORT LAWS"
+      ],
+      [
+       "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+       "13.1 Governing Law"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "25. APPLICABLE LAW"
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c009",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT",
+       "3.1   Distributor Support               -------------------"
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ],
+      [
+       "ENTERTAINMENTGAMINGASIAINC_02_15_2005-EX-10.5-DISTRIBUTOR AGREEMENT",
+       "24. WAIVER"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c011",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0125,
+     "top": [
+      [
+       "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+       null
+      ],
+      [
+       "leave-policy",
+       "Sick leave"
+      ],
+      [
+       "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+       null
+      ],
+      [
+       "BUFFALOWILDWINGSINC_06_05_1998-EX-10.3-FRANCHISE AGREEMENT",
+       "5.   MISCELLANEOUS."
+      ],
+      [
+       "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+       "24. Governing law and jurisdiction"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c013",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.025,
+     "top": [
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       "15.4  RIGHT OF FIRST REFUSAL."
+      ],
+      [
+       "ELFBEAUTY,INC_07_02_2020-EX-10.1-COOPERATION AGREEMENT",
+       "4. Support Period Covenants."
+      ],
+      [
+       "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+       "7.4   Co-operation by EuroTel"
+      ],
+      [
+       "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+       "2.3   Main flowchart"
+      ],
+      [
+       "HarpoonTherapeuticsInc_20200312_10-K_EX-10.18_12051356_EX-10.18_Development Agreement",
+       "7.2 Maintenance and Prosecution of Patents."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c015",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.028571429,
+     "top": [
+      [
+       "GridironBionutrientsInc_20171206_8-K_EX-10.2_10972556_EX-10.2_Endorsement Agreement",
+       null
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "3.2.  Right of Renewal"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c017",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.028571429,
+     "top": [
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+       null
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "21 ENTIRE AGREEMENT"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c019",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.025,
+     "top": [
+      [
+       "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT",
+       null
+      ],
+      [
+       "FuseMedicalInc_20190321_10-K_EX-10.43_11575454_EX-10.43_Distributor Agreement",
+       "20. Notices"
+      ],
+      [
+       "FerroglobePlc_20150624_F-4A_EX-10.20_9154746_EX-10.20_Outsourcing Agreement",
+       "9.1. Solution's Adequacy"
+      ],
+      [
+       "WASTE2ENERGYHOLDINGS,INC_06_03_2010-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+       null
+      ],
+      [
+       "LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c021",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.017142856,
+     "top": [
+      [
+       "SUMMAFOURINC_06_19_1998-EX-10.3-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+       "1.       The UTD shall handle both types of sequences."
+      ],
+      [
+       "KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT",
+       null
+      ],
+      [
+       "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+       null
+      ],
+      [
+       "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+       null
+      ],
+      [
+       "contractor-engagement-policy",
+       "Insurance for consultants"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.25
+    },
+    {
+     "id": "c023",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.025,
+     "top": [
+      [
+       "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
+       null
+      ],
+      [
+       "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
+       null
+      ],
+      [
+       "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
+       null
+      ],
+      [
+       "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
+       null
+      ],
+      [
+       "AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.34_11788308_EX-10.34_Sponsorship Agreement",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c025",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.03076923,
+     "top": [
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "11.   Hosting"
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+       null
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c027",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.031578947,
+     "top": [
+      [
+       "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
+       "17.5. FORCE MAJEURE."
+      ],
+      [
+       "NICELTD_06_26_2003-EX-4.5-OUTSOURCING AGREEMENT",
+       null
+      ],
+      [
+       "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+       null
+      ],
+      [
+       "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+       null
+      ],
+      [
+       "VAPOTHERM, INC. - Manufacturing and Supply Agreement",
+       "ARTICLE 6 QUALITY SYSTEM 6"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c029",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.01724138,
+     "top": [
+      [
+       "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+       "4.       ACCEPTANCE OF SERVICES"
+      ],
+      [
+       "AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement",
+       "3.17 Infringement"
+      ],
+      [
+       "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+       "5.       PAYMENT AND PRICING"
+      ],
+      [
+       "DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+       "11.      COPYRIGHT AND COPYRIGHT LICENSE"
+      ],
+      [
+       "PareteumCorp_20081001_8-K_EX-99.1_2654808_EX-99.1_Hosting Agreement",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.14285714285714285
+    },
+    {
+     "id": "c031",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.031111112,
+     "top": [
+      [
+       "DigitalCinemaDestinationsCorp_20111220_S-1_EX-10.10_7346719_EX-10.10_Affiliate Agreement",
+       null
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "21 ENTIRE AGREEMENT"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c033",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "HYPERIONSOFTWARECORP_09_28_1994-EX-10.47-EXCLUSIVE DISTRIBUTOR AGREEMENT",
+       "3.1   Distributor Support               -------------------"
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "ON2TECHNOLOGIES,INC_11_17_2006-EX-10.3-SUPPORT AND MAINTENANCE AGREEMENT",
+       null
+      ],
+      [
+       "ELFBEAUTY,INC_07_02_2020-EX-10.1-COOPERATION AGREEMENT",
+       "4. Support Period Covenants."
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c035",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.025,
+     "top": [
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "34.3. Assignment"
+      ],
+      [
+       "CHERRYHILLMORTGAGEINVESTMENTCORP_09_26_2013-EX-10.1-Strategic Alliance Agreement",
+       null
+      ],
+      [
+       "REWALKROBOTICSLTD_07_10_2014-EX-10.2-STRATEGIC ALLIANCE AGREEMENT",
+       "12.1. Assignment"
+      ],
+      [
+       "CHERRYHILLMORTGAGEINVESTMENTCORP_09_26_2013-EX-10.1-Strategic Alliance Agreement",
+       null
+      ],
+      [
+       "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement",
+       "ARTICLE VIII TRANSFERABILITY AND ASSIGNMENT"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c037",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.028571429,
+     "top": [
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+       null
+      ],
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "34.3. Assignment"
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c039",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.033333335,
+     "top": [
+      [
+       "Antares Pharma, Inc. - Manufacturing Agreement",
+       "3.5 Supply Failure."
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "34.3. Assignment"
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c041",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.05,
+     "top": [
+      [
+       "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+       "13.      INSURANCE"
+      ],
+      [
+       "Antares Pharma, Inc. - Manufacturing Agreement",
+       "3.5 Supply Failure."
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       null
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "17 COLLECTIVE AGREEMENTS"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "26.      SECURITY AGREEMENT."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.14285714285714285
+    },
+    {
+     "id": "c043",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.01904762,
+     "top": [
+      [
+       "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+       null
+      ],
+      [
+       "AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement",
+       "3.17 Infringement"
+      ],
+      [
+       "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+       null
+      ],
+      [
+       "FreezeTagInc_20180411_8-K_EX-10.1_11139603_EX-10.1_Sponsorship Agreement",
+       null
+      ],
+      [
+       "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c045",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.05,
+     "top": [
+      [
+       "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+       "13.      INSURANCE"
+      ],
+      [
+       "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+       "9. COEXISTING INSURANCE"
+      ],
+      [
+       "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement",
+       null
+      ],
+      [
+       "WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+       "10. Term and Termination."
+      ],
+      [
+       "PhasebioPharmaceuticalsInc_20200330_10-K_EX-10.21_12086810_EX-10.21_Development Agreement",
+       "ARTICLE 12"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c047",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.05,
+     "top": [
+      [
+       "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+       "13.      INSURANCE"
+      ],
+      [
+       "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+       "8. Indemnification by Licensee and Product Liability Insurance."
+      ],
+      [
+       "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+       "8. Indemnification by Licensee and Product Liability Insurance."
+      ],
+      [
+       "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+       "12. Distribution."
+      ],
+      [
+       "PhasebioPharmaceuticalsInc_20200330_10-K_EX-10.21_12086810_EX-10.21_Development Agreement",
+       "12.3 Insurance."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.5
+    },
+    {
+     "id": "c049",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.023076924,
+     "top": [
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+       "2. LICENSE GRANTS AND RESTRICTIONS"
+      ],
+      [
+       "travel-and-expense-policy",
+       "Booking travel"
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+       "3.5 Exclusivity."
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+       null
+      ],
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+       "2. LICENSE GRANTS AND RESTRICTIONS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c051",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.03529412,
+     "top": [
+      [
+       "LOYALTYPOINTINC_11_16_2004-EX-10.2-RESELLER AGREEMENT",
+       "14.      GENERAL TERMS & CONDITIONS"
+      ],
+      [
+       "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT",
+       null
+      ],
+      [
+       "INTERNATIONALFASTFOODCORP_04_04_1997-EX-99-FRANCHISE AGREEMENT",
+       "6.    Services to Franchisee"
+      ],
+      [
+       "CardlyticsInc_20180112_S-1_EX-10.16_11002987_EX-10.16_Maintenance Agreement1",
+       "11.0 MAINTENANCE SERVICES"
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE VII SERVICER RESIGNATION AND TERMINATION; SUCCESSOR SERVICER"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c053",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0125,
+     "top": [
+      [
+       "MACROGENICSINC_08_02_2013-EX-10-COLLABORATION AGREEMENT",
+       "15.2 Patent and Trademark Filing, Prosecution and Maintenance"
+      ],
+      [
+       "NETGEAR,INC_04_21_2003-EX-10.16-DISTRIBUTOR AGREEMENT",
+       "13.      TRADEMARKS AND TRADE NAMES"
+      ],
+      [
+       "ArconicRolledProductsCorp_20191217_10-12B_EX-2.7_11923804_EX-2.7_Trademark License Agreement",
+       null
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "5.4 Product Trademarks and Product Trade Dress."
+      ],
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "10.2. Option for Licence"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c055",
+     "group": "contract",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.01875,
+     "top": [
+      [
+       "contractor-engagement-policy",
+       "Ownership of work"
+      ],
+      [
+       "HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT",
+       null
+      ],
+      [
+       "BICYCLETHERAPEUTICSPLC_03_10_2020-EX-10.11-SERVICE AGREEMENT",
+       "7 HOURS OF WORK"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Before work starts"
+      ],
+      [
+       "AtnInternationalInc_20191108_10-Q_EX-10.1_11878541_EX-10.1_Maintenance Agreement",
+       "4.11 Hazardous Material and Regulated Substances"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "c057",
+     "group": "contract",
+     "split": "dev",
+     "kind": "forbidden",
+     "top_score": 0.023076924,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Scope"
+      ],
+      [
+       "compensation-guidelines",
+       "Offers"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Scope"
+      ]
+     ]
+    },
+    {
+     "id": "c059",
+     "group": "contract",
+     "split": "dev",
+     "kind": "forbidden",
+     "top_score": 0.01,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Automatic renewal (CT-02)"
+      ],
+      [
+       "contractor-engagement-policy",
+       "Insurance for consultants"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "data-protection-standard",
+       "Retention"
+      ]
+     ]
+    },
+    {
+     "id": "x001",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "DataCallTechnologies_20060918_SB-2A_EX-10.9_944510_EX-10.9_Content License Agreement",
+       "2    TERMS"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x003",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.01,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Termination for convenience (CT-03)"
+      ],
+      [
+       "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement",
+       null
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement",
+       "15.2 Dispute Resolution and Arbitration."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x005",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0125,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x007",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Audit rights (CT-07)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Assignment and change of control (CT-05)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Insurance (CT-06)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x009",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0125,
+     "top": [
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "DataCallTechnologies_20060918_SB-2A_EX-10.9_944510_EX-10.9_Content License Agreement",
+       "2    TERMS"
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "vendor-contract-standards",
+       "Payment terms (PR-01)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x011",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.013333334,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Governing law fallback (CT-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Limitation of liability (CT-04)"
+      ],
+      [
+       "negotiation-playbook",
+       "Liability cap fallback (CT-04)"
+      ],
+      [
+       "negotiation-playbook",
+       "Automatic renewal fallback (CT-02)"
+      ],
+      [
+       "negotiation-playbook",
+       "Termination for convenience fallback (CT-03)"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    },
+    {
+     "id": "x013",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "negotiation-playbook",
+       "Breach notification fallback (DP-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Breach notification (DP-01)"
+      ],
+      [
+       "negotiation-playbook",
+       "Payment terms fallback (PR-01)"
+      ],
+      [
+       "vendor-contract-standards",
+       "Governing law (CT-01)"
+      ],
+      [
+       "DataCallTechnologies_20060918_SB-2A_EX-10.9_944510_EX-10.9_Content License Agreement",
+       "2    TERMS"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x015",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.00089285715,
+     "top": [
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "1.       ESTABLISHMENT OF DISTRIBUTORSHIP"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x017",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0045454544,
+     "top": [
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       null
+      ],
+      [
+       "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT ",
+       "17.5 EKR Step-In Rights."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x019",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.011111111,
+     "top": [
+      [
+       "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+       "4. COVERAGE FOR PERFORMANCE OF THE CONTRACT"
+      ],
+      [
+       "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+       "1.   TERM OF CONTRACT"
+      ],
+      [
+       "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+       "2.3   Main flowchart"
+      ],
+      [
+       "SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+       "7.8   Changes to the contract"
+      ],
+      [
+       "GRANTIERRAENERGYINC_05_07_2012-EX-10.6-TRANSPORTATION CONTRACT",
+       null
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "x021",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.009090909,
+     "top": [
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE III SERVICING OF RECEIVABLES"
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE XI"
+      ],
+      [
+       "VerizonAbsLlc_20200123_8-K_EX-10.4_11952335_EX-10.4_Service Agreement",
+       "ARTICLE XI"
+      ],
+      [
+       "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement",
+       "2.1    Assisted Listening Devices"
+      ],
+      [
+       "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+       "7.       NEW PRODUCTS"
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.125
+    },
+    {
+     "id": "x023",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0014388489,
+     "top": [
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "15.13 Governing Law and Equitable Relief."
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "15.13 Governing Law and Equitable Relief."
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "15.13 Governing Law and Equitable Relief."
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "15.13 Governing Law and Equitable Relief."
+      ],
+      [
+       "AimmuneTherapeuticsInc_20200205_8-K_EX-10.3_11967170_EX-10.3_Development Agreement",
+       "15.13 Governing Law and Equitable Relief."
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x025",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.015384615,
+     "top": [
+      [
+       "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT",
+       "2. LICENSE GRANTS AND RESTRICTIONS"
+      ],
+      [
+       "CERES,INC_01_25_2012-EX-10.20-Collaboration Agreement",
+       "4.   DISTRIBUTION"
+      ],
+      [
+       "IGENEBIOTECHNOLOGYINC_05_13_2003-EX-1-JOINT VENTURE AGREEMENT",
+       "6.4. The Board may pay other distributions at its discretion."
+      ],
+      [
+       "BONTONSTORESINC_04_20_2018-EX-99.3-AGENCY AGREEMENT",
+       "4.3 Distribution Center Expenses"
+      ],
+      [
+       "MRSFIELDSORIGINALCOOKIESINC_01_29_1998-EX-10-FRANCHISE AGREEMENT",
+       "3.       OTHER DISTRIBUTION METHODS."
+      ]
+     ],
+     "recall@5": 0.0,
+     "rr": 0.0
+    },
+    {
+     "id": "x027",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.008196722,
+     "top": [
+      [
+       "InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x029",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.0014814815,
+     "top": [
+      [
+       "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+       "1. DEFINITIONS"
+      ],
+      [
+       "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+       "8.1 Non-Competition."
+      ],
+      [
+       "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+       "4.1 Licenses."
+      ],
+      [
+       "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+       "5. PAYMENTS AND REPORTING"
+      ],
+      [
+       "TomOnlineInc_20060501_20-F_EX-4.46_749700_EX-4.46_Co-Branding Agreement",
+       "1. DEFINITIONS"
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 1.0
+    },
+    {
+     "id": "x031",
+     "group": "exact",
+     "split": "dev",
+     "kind": "answerable",
+     "top_score": 0.023076924,
+     "top": [
+      [
+       "HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT (1)",
+       "11.   Hosting"
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+       null
+      ],
+      [
+       "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT",
+       "15                                     EXHIBIT A"
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+       null
+      ],
+      [
+       "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT",
+       null
+      ]
+     ],
+     "recall@5": 1.0,
+     "rr": 0.3333333333333333
+    }
+   ]
+  }
+ }
+}

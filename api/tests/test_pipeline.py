@@ -89,6 +89,6 @@ def test_failed_embedding_leaves_the_old_version(conn, embedder, tmp_path):
 
 def test_command_line_ingests_the_shipped_policies(conn, embedder, capsys):
     assert main([str(POLICIES)], embedder=embedder) == 0
-    assert "files ingested: 6" in capsys.readouterr().out
+    assert "files ingested: 10" in capsys.readouterr().out
     assert main([str(POLICIES)], embedder=embedder) == 0
-    assert "unchanged: 6" in capsys.readouterr().out
+    assert "unchanged: 10" in capsys.readouterr().out

@@ -18,7 +18,15 @@ class SearchResult:
     reranked: bool
 
 
-def search(conn, question: str, role: str, embedder, reranker, top_n: int = 5) -> SearchResult:
+def search(
+    conn,
+    question: str,
+    role: str,
+    embedder,
+    reranker,
+    top_n: int = 5,
+    source: str | None = None,
+) -> SearchResult:
     (query_vector,) = embedder.embed([question])
-    candidates = hybrid(conn, question, query_vector, role)
+    candidates = hybrid(conn, question, query_vector, role, source=source)
     return SearchResult(*rerank(reranker, question, candidates, top_n))

@@ -1,12 +1,14 @@
 """The only place that talks to OpenRouter."""
 
 import time
+from dataclasses import dataclass
 
 import httpx
 
 BASE_URL = "https://openrouter.ai/api/v1"
 EMBEDDING_MODEL = "openai/text-embedding-3-small"
 RERANK_MODEL = "cohere/rerank-5-fast"
+CHAT_MODEL = "anthropic/claude-haiku-5.5"
 RETRY_STATUS = {429, 500, 502, 503, 504, 529}
 
 
@@ -93,3 +95,38 @@ class OpenRouterReranker(OpenRouterClient):
         if not all(isinstance(score, (int, float)) for score in scores):
             raise OpenRouterError("rerank response has no scores")
         return list(zip(order, scores))
+
+
+@dataclass(frozen=True)
+class ChatReply:
+    message: dict  # as returned, so reasoning_details survive the next turn
+    usage: dict
+
+    @property
+    def tool_calls(self) -> list[dict]:
+        return self.message.get("tool_calls") or []
+
+    @property
+    def text(self) -> str:
+        return (self.message.get("content") or "").strip()
+
+
+class OpenRouterChat(OpenRouterClient):
+    model = CHAT_MODEL
+
+    def chat(self, messages: list[dict], tools: list[dict], tool_choice: str = "auto") -> ChatReply:
+        data = self._post(
+            "/chat/completions",
+            {
+                "model": self.model,
+                "messages": messages,
+                "tools": tools,
+                "tool_choice": tool_choice,
+                "max_tokens": 1000,
+            },
+        )
+        try:
+            message = data["choices"][0]["message"]
+        except (KeyError, IndexError, TypeError):
+            raise OpenRouterError(f"unexpected chat response: {str(data)[:300]}") from None
+        return ChatReply(message, data.get("usage") or {})

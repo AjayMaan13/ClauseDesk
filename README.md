@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: retrieval measured (Phase 4).** Ingestion, role-filtered hybrid search, a demo login and the retrieval eval work. Ask and Review do not exist yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
+> **Status: Ask works from the command line (Phase 5).** Ingestion, role-filtered search, retrieval evals and the ReAct agent with citation checks work. No streaming, UI or Review yet.
 
 ## Contents
 
@@ -89,7 +89,7 @@ clausedesk/
       main.py  config.py  db.py  schema.sql  openrouter.py  auth.py
       ingest/      parse.py  chunk.py  pipeline.py  cuad.py  __main__.py
       retrieval/   hybrid.py  rerank.py  search.py  __main__.py
-      agents/      ask_graph.py  tools.py
+      agents/      ask_graph.py  tools.py  __main__.py
       review/      graph.py  rules.py  rules.yaml
       prompts/     versioned prompt files
       guardrails/  input.py  output.py
@@ -378,13 +378,18 @@ Loop: model reasons, calls a tool, reads the result, repeats. Build it as an exp
 
 | Tool | Returns |
 |---|---|
-| `search_documents(query)` | Top 5 chunks with ids |
+| `search_documents(query, source)` | Top 5 chunks with ids; `source` is `policies` or `contracts`, so long contracts cannot crowd out policies |
 | `get_section(chunk_id)` | The full section around a chunk |
 | `check_approval_threshold(amount_cad)` | Approver and requirements, computed **in code** |
 
 - The server adds the user's role to every tool call. The model never chooses it.
 - At most 5 tool steps, then force an answer with no tools.
 - The answer cites chunk ids such as `[c:42]`. If nothing supports an answer, it returns "not found".
+- Code rejects an answer with no citation, or one citing a chunk that was never retrieved. It does **not** yet check that each sentence is supported.
+
+```bash
+cd api && uv run --env-file ../.env python -m app.agents "Can I buy a \$40k tool with one quote?" --role procurement
+```
 
 ### 7.4 Streaming
 
