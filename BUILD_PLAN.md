@@ -24,8 +24,8 @@ Commit at every checkpoint.
 ## Phase 0: Accounts and tools
 
 - [ ] Create an OpenRouter key and set a spend limit (for example $10)
-- [ ] Confirm `docker info`, `uv --version`, `node -v` all work
-- [ ] Decide whether the GitHub repo starts private
+- [x] Confirm `docker info`, `uv --version`, `node -v` all work
+- [x] Decide whether the GitHub repo starts private (it is public)
 
 ---
 
@@ -33,14 +33,14 @@ Commit at every checkpoint.
 
 **Goal:** API and database start with one command.
 
-- [ ] Run the "Create the project" commands in README §4
-- [ ] Add `.gitignore`, `.env.example`, your own `.env`, `docker-compose.yml`, `api/Dockerfile`
-- [ ] Add `api/.dockerignore` containing `.venv`
-- [ ] `app/config.py`: settings from environment variables
-- [ ] `app/schema.sql`: the starting statements in README §6 (extension, `documents`, `chunks`, `embedding_cache`)
-- [ ] `app/db.py`: connect, apply the schema, then `register_vector`
-- [ ] `app/main.py`: apply the schema on startup; `GET /health` runs `SELECT 1`
-- [ ] `tests/test_health.py`
+- [x] Run the "Create the project" commands in README §4
+- [x] Add `.gitignore`, `.env.example`, your own `.env`, `docker-compose.yml`, `api/Dockerfile`
+- [x] Add `api/.dockerignore` containing `.venv`
+- [x] `app/config.py`: settings from environment variables
+- [x] `app/schema.sql`: the starting statements in README §6 (extension, `documents`, `chunks`, `embedding_cache`)
+- [x] `app/db.py`: connect, apply the schema, then `register_vector`
+- [x] `app/main.py`: apply the schema on startup; `GET /health` runs `SELECT 1`
+- [x] `tests/test_health.py`
 
 **Checkpoint:** `docker compose up --build`, then `curl localhost:8000/health` returns `{"ok": true}`. Stop the database and it no longer does.
 

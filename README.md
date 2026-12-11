@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: not built yet.** This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
+> **Status: skeleton only (Phase 1).** The API, database schema and health check run; no feature below works yet. This file is the build guide. Replace "will" language with real results as each part ships, and publish no number that a script in this repo did not produce.
 
 ## Contents
 
@@ -121,6 +121,10 @@ mkdir -p api/app/prompts api/app/review api/tests data/policies evals/gold docs/
 
 ```bash
 cd api && uv init --bare --name clausedesk-api --python 3.12
+```
+
+```bash
+uv python pin 3.12
 ```
 
 ```bash
@@ -320,7 +324,7 @@ Add these when you reach the feature:
 | `batch_jobs` | `provider_batch_id`, `status`, `request_counts` |
 | `audit_events` | `at`, `user_id`, `action`, `detail jsonb` |
 
-The SQL in this guide has not been run yet. Treat it as a starting point.
+The schema above has been run. The search SQL in §7.2 has not; treat it as a starting point.
 
 ## 7. Components
 
