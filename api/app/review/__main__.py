@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
                 review_id = args.review_id
 
             review = store.get_review(conn, review_id, args.role)
-    except (OpenRouterError, IngestError, service.ReviewStateError) as error:
+    except (OpenRouterError, IngestError, service.ReviewStateError, service.ReviewNotFound) as error:
         print(f"stopped: {error}", file=sys.stderr)
         return 1
 

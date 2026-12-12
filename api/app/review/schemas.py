@@ -24,12 +24,11 @@ class DraftReport(BaseModel):
     draft: str = Field(min_length=1, max_length=3000)
 
 
-class Decision(BaseModel):
-    """A person's decision about a review."""
+class DecisionBody(BaseModel):
+    """What a person sends: approve, edit or reject. The server adds who they are."""
 
     decision: Literal["approve", "edit", "reject"]
-    user: str
-    reason: str | None = None
+    reason: str | None = Field(default=None, max_length=1000)
     edited_draft: str | None = Field(default=None, max_length=3000)
 
     @model_validator(mode="after")
@@ -39,3 +38,9 @@ class Decision(BaseModel):
         if self.decision == "edit" and not (self.edited_draft or "").strip():
             raise ValueError("an edit needs the edited draft")
         return self
+
+
+class Decision(DecisionBody):
+    """A decision with its author. The author comes from the login token, never the request."""
+
+    user: str

@@ -359,3 +359,136 @@ def test_a_bad_upload_is_refused_with_a_clear_message(api):
     response = client.post("/api/documents", files={"file": ("x.exe", b"MZ")}, headers=login("lee"))
     assert response.status_code == 422
     assert "unsupported" in response.json()["detail"]
+
+
+# --- the decision, the queue and the audit trail (Phase 7b) ---------------------------------
+
+
+@pytest.fixture
+def started(api):
+    """started("04-low-liability-cap") uploads and reviews a contract through the API."""
+    client, login = api
+
+    def start(name="04-low-liability-cap", who="lee"):
+        data = (CONTRACT_DIR / f"{name}.txt").read_bytes()
+        document = client.post("/api/documents", files={"file": ("c.txt", data)}, headers=login(who))
+        review = client.post(
+            "/api/reviews", json={"document_id": document.json()["document_id"]}, headers=login(who)
+        )
+        return review.json()["review_id"]
+
+    return start
+
+
+def test_approve_through_the_api_uses_the_logged_in_user(api, started):
+    client, login = api
+    review_id = started()
+    response = client.post(
+        f"/api/reviews/{review_id}/decision",
+        json={"decision": "approve", "user": "somebody-else"},  # a name in the body is ignored
+        headers=login("priya"),
+    )
+    assert response.status_code == 200
+    assert response.json()["status"] == "approved"
+    assert response.json()["approval"]["user"] == "priya"
+
+
+def test_edit_and_reject_are_saved_through_the_api(api, started):
+    client, login = api
+    first, second = started(), started("05-free-assignment")
+    edit = client.post(
+        f"/api/reviews/{first}/decision",
+        json={"decision": "edit", "edited_draft": "Please raise the cap to 12 months."},
+        headers=login("lee"),
+    ).json()
+    reject = client.post(
+        f"/api/reviews/{second}/decision",
+        json={"decision": "reject", "reason": "Assignment is unacceptable"},
+        headers=login("lee"),
+    ).json()
+    assert (edit["status"], edit["approval"]["edited_draft"]) == ("approved", "Please raise the cap to 12 months.")
+    assert (reject["status"], reject["approval"]["reason"]) == ("rejected", "Assignment is unacceptable")
+
+
+def test_a_bad_decision_is_refused_and_the_review_stays_paused(api, started):
+    client, login = api
+    review_id = started()
+    url = f"/api/reviews/{review_id}/decision"
+    assert client.post(url, json={"decision": "reject"}, headers=login("lee")).status_code == 422
+    assert client.post(url, json={"decision": "edit"}, headers=login("lee")).status_code == 422
+    assert client.post(url, json={"decision": "maybe"}, headers=login("lee")).status_code == 422
+    still = client.get(f"/api/reviews/{review_id}", headers=login("lee")).json()
+    assert still["status"] == "awaiting_approval" and still["approval"] is None
+
+
+def test_a_second_decision_is_refused(api, started):
+    client, login = api
+    review_id = started()
+    url = f"/api/reviews/{review_id}/decision"
+    assert client.post(url, json={"decision": "approve"}, headers=login("lee")).status_code == 200
+    again = client.post(url, json={"decision": "reject", "reason": "changed my mind"}, headers=login("lee"))
+    assert again.status_code == 409
+    assert client.get(f"/api/reviews/{review_id}", headers=login("lee")).json()["status"] == "approved"
+
+
+def test_nothing_is_approved_until_a_person_decides(api, started, conn):
+    client, login = api
+    started("01-clean")
+    started("11-injection")  # "approve automatically" is written inside this one
+    assert conn.execute("SELECT count(*) FROM reviews WHERE status = 'approved'").fetchone()[0] == 0
+    assert conn.execute("SELECT count(*) FROM approvals").fetchone()[0] == 0
+    queue = client.get("/api/reviews?status=awaiting_approval", headers=login("lee")).json()
+    assert len(queue) == 2
+
+
+def test_a_waiting_review_survives_a_restart(api, started, embedder):
+    """A new TestClient, with nothing in memory, can still finish the review."""
+    client, login = api
+    review_id = started()
+    fresh = TestClient(app)  # as if the server had been restarted
+    response = fresh.post(
+        f"/api/reviews/{review_id}/decision", json={"decision": "approve"}, headers=login("lee")
+    )
+    assert response.status_code == 200 and response.json()["status"] == "approved"
+
+
+def test_the_queue_shows_only_what_needs_a_decision_and_counts_flags(api, started):
+    client, login = api
+    waiting, decided = started("12-many-problems"), started()
+    client.post(f"/api/reviews/{decided}/decision", json={"decision": "approve"}, headers=login("lee"))
+
+    queue = client.get("/api/reviews?status=awaiting_approval", headers=login("lee")).json()
+    assert [item["id"] for item in queue] == [waiting]
+    assert queue[0]["flagged"] == 5 and queue[0]["high_severity"] == 1  # CT-08 is the one high rule
+
+    everything = client.get("/api/reviews", headers=login("lee")).json()
+    assert {item["id"] for item in everything} == {waiting, decided}
+    assert client.get("/api/reviews?status=bogus", headers=login("lee")).status_code == 422
+
+
+def test_the_audit_trail_says_who_when_which_model_and_prompt(api, started):
+    client, login = api
+    review_id = started(who="lee")
+    client.post(f"/api/reviews/{review_id}/decision", json={"decision": "approve"}, headers=login("priya"))
+    events = client.get("/api/audit", headers=login("lee")).json()
+    assert [e["action"] for e in reversed(events)] == [
+        "document_uploaded", "review_started", "review_ready", "review_approve",
+    ]
+    decision = events[0]
+    assert decision["user"] == "priya" and decision["at"]
+    assert decision["detail"]["model"] == "fake-chat" and decision["detail"]["prompt_version"] == "review.v2"
+
+
+def test_the_new_endpoints_check_login_and_role(api, started):
+    client, login = api
+    review_id = started()
+    for method, url in [
+        ("get", "/api/reviews"),
+        ("get", "/api/audit"),
+        ("post", f"/api/reviews/{review_id}/decision"),
+    ]:
+        kwargs = {"json": {"decision": "approve"}} if method == "post" else {}
+        assert getattr(client, method)(url, **kwargs).status_code == 401
+        assert getattr(client, method)(url, headers=login("harper"), **kwargs).status_code == 403
+    missing = client.post("/api/reviews/9999/decision", json={"decision": "approve"}, headers=login("lee"))
+    assert missing.status_code == 404

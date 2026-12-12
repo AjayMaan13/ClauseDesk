@@ -2,6 +2,8 @@ import logging
 from contextlib import asynccontextmanager
 
 import psycopg
+from typing import Literal
+
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Path, UploadFile
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -16,6 +18,7 @@ from app.guardrails.input import MAX_QUESTION_CHARS
 from app.retrieval.hybrid import get_chunk
 from app.review import service, store
 from app.review.graph import setup_checkpointer
+from app.review.schemas import Decision, DecisionBody
 from app.sse import Models, event_stream, get_models
 
 logger = logging.getLogger("uvicorn.error")
@@ -172,6 +175,17 @@ def start_review(
     return {"review_id": review_id, "status": "processing"}
 
 
+@app.get("/api/reviews")
+def review_queue(
+    status: Literal["processing", "awaiting_approval", "approved", "rejected", "failed"] | None = None,
+    user: auth.User = Depends(auth.current_user),
+):
+    """The approval queue. Use ?status=awaiting_approval for what needs a decision."""
+    require_reviewer(user)
+    with connect() as conn:
+        return store.list_reviews(conn, user.role, status)
+
+
 @app.get("/api/reviews/{review_id}")
 def get_review(
     review_id: int = Path(ge=1, le=2**63 - 1),
@@ -183,3 +197,37 @@ def get_review(
     if review is None:
         raise HTTPException(404, "not found")
     return review
+
+
+@app.post("/api/reviews/{review_id}/decision")
+def decide(
+    body: DecisionBody,
+    review_id: int = Path(ge=1, le=2**63 - 1),
+    user: auth.User = Depends(auth.current_user),
+    models: Models = Depends(get_models),
+):
+    """Approve, edit or reject. The decider is the logged-in user, never a name in the body."""
+    require_reviewer(user)
+    decision = Decision(**body.model_dump(), user=user.name)
+    with connect() as conn:
+        conn.autocommit = True
+        try:
+            service.decide_review(
+                conn, review_id, user.role, decision, models.chat, models.embedder, models.reranker
+            )
+        except service.ReviewNotFound:
+            raise HTTPException(404, "not found") from None
+        except service.ReviewStateError as error:
+            raise HTTPException(409, str(error)) from None
+        return store.get_review(conn, review_id, user.role)
+
+
+# --- audit ----------------------------------------------------------------------
+
+
+@app.get("/api/audit")
+def audit_trail(user: auth.User = Depends(auth.current_user)):
+    """Who did what, when, with which model and prompt version. Newest first."""
+    require_reviewer(user)
+    with connect() as conn:
+        return store.list_audit(conn)

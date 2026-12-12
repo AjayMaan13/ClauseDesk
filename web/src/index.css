@@ -42,3 +42,18 @@ footer { font-size: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
 .badge.working { color: var(--warn); }
 .badge.verified { color: var(--good); }
 .badge.retracted, .badge.blocked, .badge.error { color: var(--bad); }
+
+/* Review screens */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+button.tab { background: none; color: var(--muted); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 14px; }
+button.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+button.danger { background: var(--bad); border-color: var(--bad); }
+.actions.left { justify-content: flex-start; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+tr.flagged td { background: light-dark(#fff6f6, #2a1c1e); }
+.badge.awaiting_approval, .badge.processing, .badge.missing, .badge.unclear, .badge.medium { color: var(--warn); }
+.badge.approved, .badge.ok, .badge.low { color: var(--good); }
+.badge.rejected, .badge.failed, .badge.violation, .badge.high { color: var(--bad); }
+.card > table:first-child { margin-top: 0; }

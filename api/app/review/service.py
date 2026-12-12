@@ -6,6 +6,7 @@ graph.py; the database reads and writes are in store.py.
 
 import logging
 
+import psycopg
 from langgraph.types import Command
 
 from app.review import store
@@ -17,8 +18,12 @@ logger = logging.getLogger("uvicorn.error")
 REVIEW_ROLES = {"legal", "procurement"}  # roles that may review contracts
 
 
+class ReviewNotFound(Exception):
+    """No such review, or this role may not read its contract."""
+
+
 class ReviewStateError(Exception):
-    """The review is not in a state where this is allowed."""
+    """The review is not in a state where this is allowed (for example, already decided)."""
 
 
 def thread_config(review_id: int) -> dict:
@@ -69,9 +74,13 @@ def decide_review(
     """
     review = store.get_review(conn, review_id, role)
     if review is None:
-        raise ReviewStateError("no such review")
+        raise ReviewNotFound("no such review")
     if review["status"] != "awaiting_approval":
         raise ReviewStateError(f"the review is {review['status']}, not awaiting approval")
 
-    with open_graph(ReviewAgent(conn, chat, embedder, reranker)) as graph:
-        graph.invoke(Command(resume=decision.model_dump()), thread_config(review_id))
+    try:
+        with open_graph(ReviewAgent(conn, chat, embedder, reranker)) as graph:
+            graph.invoke(Command(resume=decision.model_dump()), thread_config(review_id))
+    except psycopg.errors.UniqueViolation:
+        # Two people decided at the same moment; the database let only one win.
+        raise ReviewStateError("the review was just decided by someone else") from None

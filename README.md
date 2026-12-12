@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: Ask works in the browser (Phase 6).** Ingestion, role-filtered search, retrieval evals, and a streaming ReAct agent with citation checks and input guardrails. The Review workflow (Phase 7a) runs from the command line and the API up to the pause for approval; the approval screen and decision endpoint are not built yet.
+> **Status: Ask and Review work in the browser (Phases 6 and 7).** Ingestion, role-filtered search, retrieval evals, and a streaming ReAct agent with citation checks and input guardrails. Contract review works end to end (Phase 7): upload, findings, a drafted reply, and a person approves, edits or rejects, with an audit trail. No caching, batch review, CI or deploy yet.
 
 ## Contents
 

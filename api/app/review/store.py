@@ -164,3 +164,47 @@ def get_review(conn, review_id: int, role: str) -> dict | None:
         else None
     )
     return review
+
+
+def list_reviews(conn, role: str, status: str | None = None, limit: int = 100) -> list[dict]:
+    """The approval queue: newest first, only contracts this role may read."""
+    status_filter = "AND r.status = %(status)s" if status else ""
+    rows = conn.execute(
+        f"""
+        SELECT r.id, r.status, r.created_by, r.created_at, d.title,
+               count(f.id) FILTER (WHERE f.flagged),
+               count(f.id) FILTER (WHERE f.flagged AND f.severity = 'high')
+        FROM reviews r
+        JOIN documents d ON d.id = r.document_id
+        LEFT JOIN findings f ON f.review_id = r.id
+        WHERE %(role)s = ANY(d.allowed_roles) {status_filter}
+        GROUP BY r.id, d.title
+        ORDER BY r.id DESC
+        LIMIT %(limit)s
+        """,
+        {"role": role, "status": status, "limit": limit},
+    ).fetchall()
+    return [
+        {
+            "id": r[0],
+            "status": r[1],
+            "created_by": r[2],
+            "created_at": r[3].isoformat(),
+            "title": r[4],
+            "flagged": r[5],
+            "high_severity": r[6],
+        }
+        for r in rows
+    ]
+
+
+def list_audit(conn, limit: int = 200) -> list[dict]:
+    """The audit trail, newest first."""
+    rows = conn.execute(
+        "SELECT id, at, user_id, action, detail FROM audit_events ORDER BY id DESC LIMIT %s",
+        (limit,),
+    ).fetchall()
+    return [
+        {"id": r[0], "at": r[1].isoformat(), "user": r[2], "action": r[3], "detail": r[4]}
+        for r in rows
+    ]
