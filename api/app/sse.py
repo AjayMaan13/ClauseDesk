@@ -1,7 +1,28 @@
-"""Turn one question into server-sent events.
+"""Turn one question into server-sent events (SSE).
 
-step, token and reset arrive while the agent works. Then exactly one of
-verified, retracted or blocked, followed by done. error replaces them on failure.
+SSE is a plain HTTP response that stays open while the server keeps writing
+small text messages, each shaped like:
+
+    event: token
+    data: {"text": "Yes"}
+
+The browser reads them as they arrive, which is how the answer appears live.
+
+The events of one question, in order:
+  step       the agent used a tool (shown as a line in the step list)
+  token      a piece of answer text (shown as "Unverified")
+  reset      the text so far was not the answer, drop it
+  -- then exactly one of: --
+  verified   the answer passed the output check; carries the final text and sources
+  retracted  the answer failed the check; the browser must remove what it showed
+  blocked    the question was refused before any model saw it
+  -- then --
+  done       totals: time, tokens, cost, steps, what was redacted
+If anything breaks, one "error" event replaces all of that.
+
+Why "unverified"? Tokens must stream before the citation check can run (it needs
+the full answer), so the browser shows the text as unverified and then confirms
+or retracts it.
 """
 
 import json
@@ -28,6 +49,8 @@ logger = logging.getLogger("uvicorn.error")
 
 @dataclass(frozen=True)
 class Models:
+    """The three model clients, created once and shared by every request."""
+
     chat: object
     embedder: object
     reranker: object
@@ -40,10 +63,12 @@ def get_models() -> Models:
 
 
 def _frame(event: str, data: dict) -> str:
+    """One SSE message. A blank line ends it."""
     return f"event: {event}\ndata: {json.dumps(data)}\n\n"
 
 
 def _finish(conn, role: str, result: AskResult, started: float) -> Iterator[str]:
+    """The closing events: verified / retracted / blocked, then done."""
     if result.status in ("answered", "not_found"):
         sources = [get_chunk(conn, chunk_id, role) for chunk_id in result.citations]
         yield _frame(
@@ -77,6 +102,7 @@ def _finish(conn, role: str, result: AskResult, started: float) -> Iterator[str]
 
 
 def event_stream(question: str, role: str, models: Models) -> Iterator[str]:
+    """All SSE messages for one question. The role comes from the login token."""
     started = time.perf_counter()
     try:
         with connect() as conn:

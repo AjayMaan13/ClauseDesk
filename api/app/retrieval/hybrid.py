@@ -1,15 +1,36 @@
-"""Keyword, vector and hybrid search. The role filter is inside every query."""
+"""Three ways to search the chunks, and a way to combine them.
+
+  keyword()  finds chunks that contain the question's words   (exact terms)
+  vector()   finds chunks whose meaning is close to the question (paraphrases)
+  hybrid()   runs both and merges the two rankings              (best of both)
+
+ACCESS CONTROL: every query below contains the line
+    %(role)s = ANY(d.allowed_roles)
+so a chunk the user's role may not read is never returned, whichever search ran.
+The filter is in the SQL, not applied afterwards in Python, so a forgotten check
+cannot leak anything. Keep that line in any new query.
+"""
 
 from dataclasses import dataclass, replace
 
 from pgvector import Vector
 
-RRF_K = 60
-CANDIDATES = 20
+RRF_K = 60  # the constant in reciprocal rank fusion, see fuse()
+CANDIDATES = 20  # how many results each search returns by default
+
+# Optional narrowing, so long contracts cannot crowd out short policies.
+# These are fixed strings picked by name; the caller's text never enters the SQL.
+SOURCE_FILTERS = {
+    None: "TRUE",  # everything
+    "policies": "d.doc_type <> 'contract'",
+    "contracts": "d.doc_type = 'contract'",
+}
 
 
 @dataclass(frozen=True)
 class Hit:
+    """One search result. The columns in every query below match these fields."""
+
     chunk_id: int
     source_path: str
     title: str
@@ -17,18 +38,6 @@ class Hit:
     page: int | None
     content: str
     score: float
-
-
-COLUMNS = "c.id, d.source_path, d.title, c.section, c.page, c.content"
-ALLOWED = "%(role)s = ANY(d.allowed_roles)"
-FROM = "FROM chunks c JOIN documents d ON d.id = c.document_id"
-# Optional narrowing, so long contracts cannot crowd out short policies.
-# Fixed SQL looked up by name: caller input never reaches the query text.
-SOURCES = {
-    None: "TRUE",
-    "policies": "d.doc_type <> 'contract'",
-    "contracts": "d.doc_type = 'contract'",
-}
 
 
 def keyword(
@@ -39,21 +48,26 @@ def keyword(
     source: str | None = None,
     normalization: int = 2,
 ) -> list[Hit]:
-    """Postgres full-text search matching any word of the question.
+    """Postgres full-text search: chunks containing ANY word of the question.
 
-    plainto_tsquery alone requires every word, so most questions find nothing.
-    The rank is divided by chunk length (normalization 2). Without it, long
-    contract chunks bury short policy sections: see evals/results/.
+    plainto_tsquery("pay vendor invoice") means "pay AND vendor AND invoice", and
+    few chunks contain every word, so we swap the ANDs for ORs.
+    Normalization 2 divides the score by the chunk's length. Without it, long
+    contract chunks beat short policy sections just by containing more words.
     """
     rows = conn.execute(
         f"""
         WITH q AS (
-          SELECT replace(plainto_tsquery('english', %(question)s)::text,
-                         '&', '|')::tsquery AS tsq
+          SELECT replace(plainto_tsquery('english', %(question)s)::text, '&', '|')::tsquery AS tsq
         )
-        SELECT {COLUMNS}, ts_rank_cd(c.tsv, q.tsq, %(normalization)s) AS score
-        {FROM} CROSS JOIN q
-        WHERE {ALLOWED} AND {SOURCES[source]} AND c.tsv @@ q.tsq
+        SELECT c.id, d.source_path, d.title, c.section, c.page, c.content,
+               ts_rank_cd(c.tsv, q.tsq, %(normalization)s) AS score
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        CROSS JOIN q
+        WHERE %(role)s = ANY(d.allowed_roles)
+          AND {SOURCE_FILTERS[source]}
+          AND c.tsv @@ q.tsq
         ORDER BY score DESC, c.id
         LIMIT %(limit)s
         """,
@@ -65,16 +79,27 @@ def keyword(
 def vector(
     conn, query_vector, role: str, limit: int = CANDIDATES, source: str | None = None
 ) -> list[Hit]:
-    """Nearest chunks by cosine distance. Score is cosine similarity."""
-    if not isinstance(query_vector, Vector):  # the embedding cache returns Vector
+    """The chunks whose embedding is closest to the question's embedding.
+
+    `<=>` is cosine distance (0 = same direction), so 1 - distance is the
+    similarity we report as the score.
+    """
+    if not isinstance(query_vector, Vector):  # the embedding cache already gives a Vector
         query_vector = Vector(query_vector)
-    # With a WHERE filter, a plain HNSW scan can return fewer rows than asked.
+
+    # The index finds nearest neighbours first and filters after, which can leave
+    # fewer rows than asked for. This setting makes it keep scanning until the
+    # filter has produced enough.
     conn.execute("SET hnsw.iterative_scan = strict_order")
+
     rows = conn.execute(
         f"""
-        SELECT {COLUMNS}, 1 - (c.embedding <=> %(vector)s) AS score
-        {FROM}
-        WHERE {ALLOWED} AND {SOURCES[source]}
+        SELECT c.id, d.source_path, d.title, c.section, c.page, c.content,
+               1 - (c.embedding <=> %(vector)s) AS score
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        WHERE %(role)s = ANY(d.allowed_roles)
+          AND {SOURCE_FILTERS[source]}
         ORDER BY c.embedding <=> %(vector)s
         LIMIT %(limit)s
         """,
@@ -84,18 +109,26 @@ def vector(
 
 
 def fuse(*rankings: list[Hit], limit: int = CANDIDATES) -> list[Hit]:
-    """Reciprocal rank fusion: score = sum over lists of 1 / (60 + rank).
+    """Merge rankings with reciprocal rank fusion (RRF).
 
-    Only positions are used, so keyword and cosine scores never need to be comparable.
+    Each chunk gets 1 / (60 + position) from every list it appears in, and the
+    points are added up. Example, keyword list [A, B], vector list [B, C]:
+        A = 1/61                 = 0.0164
+        B = 1/62 + 1/61          = 0.0325   <- in both lists, wins
+        C = 1/62                 = 0.0161
+    Only positions are used, so keyword scores and cosine scores, which are on
+    different scales, never have to be compared.
     """
-    scores: dict[int, float] = {}
-    hits: dict[int, Hit] = {}
+    points: dict[int, float] = {}
+    hit_by_id: dict[int, Hit] = {}
     for ranking in rankings:
-        for rank, hit in enumerate(ranking, start=1):
-            scores[hit.chunk_id] = scores.get(hit.chunk_id, 0.0) + 1 / (RRF_K + rank)
-            hits[hit.chunk_id] = hit
-    ordered = sorted(scores, key=lambda chunk_id: (-scores[chunk_id], chunk_id))
-    return [replace(hits[chunk_id], score=scores[chunk_id]) for chunk_id in ordered[:limit]]
+        for position, hit in enumerate(ranking, start=1):
+            points[hit.chunk_id] = points.get(hit.chunk_id, 0.0) + 1 / (RRF_K + position)
+            hit_by_id[hit.chunk_id] = hit
+
+    # Most points first; the chunk id breaks ties so the order is always the same.
+    best_first = sorted(points, key=lambda chunk_id: (-points[chunk_id], chunk_id))
+    return [replace(hit_by_id[i], score=points[i]) for i in best_first[:limit]]
 
 
 def hybrid(
@@ -106,17 +139,24 @@ def hybrid(
     limit: int = CANDIDATES,
     source: str | None = None,
 ) -> list[Hit]:
-    return fuse(
-        keyword(conn, question, role, source=source),
-        vector(conn, query_vector, role, source=source),
-        limit=limit,
-    )
+    keyword_hits = keyword(conn, question, role, source=source)
+    vector_hits = vector(conn, query_vector, role, source=source)
+    return fuse(keyword_hits, vector_hits, limit=limit)
 
 
 def get_chunk(conn, chunk_id: int, role: str) -> Hit | None:
-    """None both when the chunk does not exist and when the role may not see it."""
+    """Fetch one chunk to show a citation.
+
+    Returns None both when the chunk does not exist and when this role may not
+    read it, so the answer never reveals that a forbidden chunk exists.
+    """
     row = conn.execute(
-        f"SELECT {COLUMNS}, 0.0 {FROM} WHERE c.id = %(id)s AND {ALLOWED}",
+        """
+        SELECT c.id, d.source_path, d.title, c.section, c.page, c.content, 0.0
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        WHERE c.id = %(id)s AND %(role)s = ANY(d.allowed_roles)
+        """,
         {"id": chunk_id, "role": role},
     ).fetchone()
     return Hit(*row) if row else None

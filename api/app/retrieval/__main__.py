@@ -1,4 +1,8 @@
-"""Debug search: python -m app.retrieval "question" --role procurement [--mode keyword]"""
+"""Try the search from the terminal.
+
+    python -m app.retrieval "Who approves a $40,000 purchase?" --role procurement
+    python -m app.retrieval "..." --role hr --mode keyword     (needs no API key)
+"""
 
 import argparse
 import sys
@@ -11,36 +15,37 @@ from app.retrieval.hybrid import hybrid, keyword, vector
 from app.retrieval.search import search
 
 
+def run_search(conn, args, key):
+    """Returns (hits, note)."""
+    if args.mode == "keyword":
+        return keyword(conn, args.question, args.role, args.top), ""
+
+    embedder = CachedEmbedder(conn, OpenRouterEmbedder(key))
+
+    if args.mode == "rerank":
+        result = search(conn, args.question, args.role, embedder, OpenRouterReranker(key), args.top)
+        note = "" if result.reranked else "NOT reranked (see the warning above)"
+        return result.hits, note
+
+    (query_vector,) = embedder.embed([args.question])
+    if args.mode == "vector":
+        return vector(conn, query_vector, args.role, args.top), ""
+    return hybrid(conn, args.question, query_vector, args.role, args.top), ""
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.retrieval")
     parser.add_argument("question")
     parser.add_argument("--role", required=True, choices=["procurement", "hr", "legal"])
-    parser.add_argument(
-        "--mode", default="rerank", choices=["keyword", "vector", "hybrid", "rerank"]
-    )
+    parser.add_argument("--mode", default="rerank", choices=["keyword", "vector", "hybrid", "rerank"])
     parser.add_argument("--top", type=int, default=5)
     args = parser.parse_args(argv)
 
     key = settings.openrouter_api_key.get_secret_value()
-    note = ""
     try:
         with connect() as conn:
-            conn.autocommit = True
-            embedder = CachedEmbedder(conn, OpenRouterEmbedder(key))
-            if args.mode == "keyword":  # works without an API key
-                hits = keyword(conn, args.question, args.role, args.top)
-            elif args.mode == "rerank":
-                result = search(
-                    conn, args.question, args.role, embedder, OpenRouterReranker(key), args.top
-                )
-                hits = result.hits
-                note = "" if result.reranked else "NOT reranked (see the warning above)"
-            else:
-                (query_vector,) = embedder.embed([args.question])
-                if args.mode == "vector":
-                    hits = vector(conn, query_vector, args.role, args.top)
-                else:
-                    hits = hybrid(conn, args.question, query_vector, args.role, args.top)
+            conn.autocommit = True  # so paid-for embeddings are kept
+            hits, note = run_search(conn, args, key)
     except OpenRouterError as error:
         print(f"stopped: {error}", file=sys.stderr)
         return 1

@@ -1,4 +1,12 @@
-// What the screen shows for one question, as events arrive.
+// What the screen shows for one question, and how each server event changes it.
+//
+// apply() is a "reducer": (current answer, event) -> new answer. It never edits
+// the old object, which is how React notices that something changed.
+//
+// The rule that matters: text is shown while streaming but is UNVERIFIED. It only
+// counts once a 'verified' event arrives. 'retracted', 'blocked', 'error', a
+// 'reset', Stop and a lost connection all remove it, so unchecked text is never
+// left on screen.
 import type { ServerEvent } from './sse.ts'
 
 export type Step = {

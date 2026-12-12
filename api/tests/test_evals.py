@@ -12,11 +12,11 @@ from run import (
     GOLD,
     MINE,
     CachedReranker,
-    _not_found,
     check_gold,
     doc_key,
     evaluate,
     load_questions,
+    not_found_report,
     policy_only,
     resolve,
 )
@@ -127,7 +127,7 @@ def test_the_cut_off_is_chosen_on_dev_only():
             ("test", "unanswerable", 0.9),
         ]
     ]
-    found = _not_found(rows)
+    found = not_found_report(rows)
     assert found["threshold"] == pytest.approx(0.5)
     assert found["at_chosen"]["test"] == {"answerable_kept": 0.0, "unanswerable_caught": 0.0}
 

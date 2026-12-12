@@ -25,6 +25,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="ClauseDesk", lifespan=lifespan)
 
 
+# --- health ------------------------------------------------------------------
+
+
 @app.get("/health")
 def health():
     """Healthy only if the database answers."""
@@ -35,6 +38,9 @@ def health():
         logger.exception("health check: database unavailable")
         return JSONResponse({"ok": False}, status_code=503)
     return {"ok": True}
+
+
+# --- login and citations -----------------------------------------------------
 
 
 class Login(BaseModel):
@@ -67,6 +73,9 @@ def chunk(
     }
 
 
+# --- ask: the streaming endpoint ---------------------------------------------
+
+
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=MAX_QUESTION_CHARS)
 
@@ -77,7 +86,10 @@ async def ask(
     user: auth.User = Depends(auth.current_user),
     models: Models = Depends(get_models),
 ):
-    """Stream the agent's work. The role comes from the session, never the body."""
+    """Stream the agent's work as server-sent events (see sse.py).
+
+    The role comes from the login token, never from the request body.
+    """
     events = event_stream(body.question, user.role, models)
 
     async def stream():

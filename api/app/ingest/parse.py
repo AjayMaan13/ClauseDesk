@@ -1,4 +1,9 @@
-"""Turn a file into text pages plus validated access metadata."""
+"""Turn a file into text pages plus validated access metadata.
+
+Every file needs metadata saying who may read it (allowed_roles). For .md and
+.txt files it sits at the top of the file between two "---" lines (front
+matter). PDFs cannot hold that, so it goes in a side file: leave.pdf.yaml.
+"""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -68,23 +73,31 @@ def _sidecar(path: Path) -> str:
     return sidecar.read_text(encoding="utf-8")
 
 
+def _read_pdf(path: Path) -> tuple[Metadata, list[Page]]:
+    metadata = _metadata(_sidecar(path), path.name)
+    pages = [
+        Page(number, page.extract_text() or "")
+        for number, page in enumerate(PdfReader(path).pages, start=1)
+    ]
+    return metadata, pages
+
+
+def _read_text_file(path: Path) -> tuple[Metadata, list[Page]]:
+    text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    front_matter, body = _split_front_matter(text)
+    if front_matter is None:
+        front_matter = _sidecar(path)  # allow a side file here too
+    return _metadata(front_matter, path.name), [Page(None, body)]
+
+
 def parse_file(path: Path, source_path: str) -> ParsedDocument:
+    """Read one file. Raises IngestError if it cannot be stored safely."""
     suffix = path.suffix.lower()
     if suffix not in SUPPORTED:
         raise IngestError(f"{path.name}: unsupported file type")
 
     try:
-        if suffix == ".pdf":
-            metadata = _metadata(_sidecar(path), path.name)
-            pages = [
-                Page(number, page.extract_text() or "")
-                for number, page in enumerate(PdfReader(path).pages, start=1)
-            ]
-        else:
-            text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
-            front, body = _split_front_matter(text)
-            metadata = _metadata(front if front is not None else _sidecar(path), path.name)
-            pages = [Page(None, body)]
+        metadata, pages = _read_pdf(path) if suffix == ".pdf" else _read_text_file(path)
     except (UnicodeDecodeError, PyPdfError) as error:
         raise IngestError(f"{path.name}: cannot read: {error}") from error
 

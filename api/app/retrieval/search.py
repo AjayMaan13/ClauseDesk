@@ -1,23 +1,25 @@
-"""The search the rest of the app uses: hybrid, then rerank."""
+"""The search the rest of the app uses: hybrid search, then rerank.
+
+    question -> embed it -> keyword + vector search -> fuse (top 20)
+             -> reranker picks the best 5
+"""
 
 from dataclasses import dataclass
 
 from app.retrieval.hybrid import Hit, hybrid
 from app.retrieval.rerank import rerank
 
-# If the best reranker score is below this, treat the question as not covered.
-# Chosen on the dev half of the gold set: it refuses 1 of 63 answerable questions
-# and catches 5 of 10 unanswerable ones, as does any value from about 0.15 to 0.27.
-# 0.299 balanced the two better (3 refused, 7 caught) but sat within 0.0005 of
-# dev scores on both sides. Held-out results are in README §9.
-# Applies to reranker scores only, never to the fused fallback.
+# If the reranker's best score is below this, the question is treated as "not
+# in the documents". Picked on the dev half of the gold questions: it wrongly
+# refuses 1 of 63 answerable questions and catches 5 of 10 unanswerable ones.
+# It only makes sense for reranker scores, never for the fused fallback scores.
 NOT_FOUND_BELOW = 0.25
 
 
 @dataclass(frozen=True)
 class SearchResult:
     hits: list[Hit]
-    reranked: bool
+    reranked: bool  # False if the reranker failed and we fell back to fused order
 
 
 def search(
@@ -31,4 +33,5 @@ def search(
 ) -> SearchResult:
     (query_vector,) = embedder.embed([question])
     candidates = hybrid(conn, question, query_vector, role, source=source)
-    return SearchResult(*rerank(reranker, question, candidates, top_n))
+    best, reranked = rerank(reranker, question, candidates, top_n)
+    return SearchResult(best, reranked)

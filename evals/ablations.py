@@ -1,10 +1,18 @@
-"""Side comparisons quoted in README §9. Report only: nothing here changes the app.
+"""Side experiments quoted in README §9. Report only: nothing here changes the app.
 
     cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/ablations.py
 
-1. The keyword ranking's length normalization, on dev questions only.
-2. What the reranker is given: hybrid candidates, vector-only candidates, or
-   hybrid candidates searched within the right source, as the agent can do.
+An "ablation" changes one thing and measures the difference. Two of them:
+
+1. Keyword ranking: divide the score by chunk length (normalization 2), or not?
+   Dev questions only, so the held-out ones stay unseen.
+2. What should the reranker be given to re-order?
+     hybrid               the top 20 from keyword + vector search (what the app does)
+     vector               the top 20 from vector search alone
+     hybrid_right_source  hybrid, but searching only policies or only contracts,
+                          as the agent can do when it chooses where to look
+   "candidate_recall@20" is how often the right chunk is among the 20 at all:
+   the reranker can only put first what it was given.
 """
 
 import json
@@ -45,14 +53,17 @@ VARIANTS = ["hybrid", "vector", "hybrid_right_source"]
 
 
 def _ranked(hits):
+    """Hits in the (document, section, content) shape that metrics.py scores."""
     return [(doc_key(hit.source_path), hit.section, hit.content) for hit in hits]
 
 
 def _mean(rows, name):
+    """Average each number stored under rows[i][name]."""
     return {key: round(sum(r[name][key] for r in rows) / len(rows), 3) for key in rows[0][name]}
 
 
 def _by_group(rows, names, splits):
+    """{group: {split: {n, <name>: averages}}}, like the table run.py prints."""
     table = {}
     for group in [*GROUPS, "all"]:
         for split in splits:
@@ -68,6 +79,7 @@ def _by_group(rows, names, splits):
 
 
 def keyword_normalization(conn, questions):
+    """Experiment 1: keyword search with normalization 0, 1 and 2."""
     rows = []
     for question in (q for q in questions if q["split"] == "dev"):
         row = {"id": question["id"], "group": question["group"], "split": "dev"}
@@ -84,10 +96,12 @@ def keyword_normalization(conn, questions):
 
 
 def reranker_candidates(conn, questions, embedder, reranker):
+    """Experiment 2: the same reranker given three different candidate lists."""
     rows = []
     vectors = embedder.embed([q["question"] for q in questions])
     for question, query_vector in zip(questions, vectors):
         text, role, relevant = question["question"], question["role"], question["relevant"]
+        # Contract questions are answered from contracts, policy questions from policies.
         first = relevant[0][0] if isinstance(relevant[0], list) else relevant[0]
         source = "contracts" if "spans" in first else "policies"
         candidates = {
@@ -110,6 +124,8 @@ def reranker_candidates(conn, questions, embedder, reranker):
                 row["right_contract_in_top5"] = any(d == first["doc"] for d, _, _ in ranked[:5])
         rows.append(row)
 
+    # Of the contract questions the reranked hybrid search missed: how many still
+    # had the RIGHT CONTRACT in the top 5 (right document, wrong clause)?
     missed = [r for r in rows if r["group"] == "contract" and r["hybrid"]["recall@5"] < 1]
     return {
         "summary": _by_group(rows, VARIANTS, [*SPLITS, "all"]),

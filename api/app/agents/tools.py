@@ -1,6 +1,15 @@
 """The three things the Ask agent can do.
 
-The user's role is fixed when the toolbox is built. The model never supplies it.
+  search_documents          find relevant text (hybrid search + rerank)
+  get_section               read a whole section when a result looks cut off
+  check_approval_threshold  who must approve a purchase of this size
+
+Three rules that matter for safety:
+  * The user's role is fixed when the Toolbox is built. The model never supplies
+    it, so it cannot ask for another role's documents.
+  * The approval rule is plain code, not the model's opinion. Models are bad at
+    "is 25,000 above or below the limit?", and a wrong approver is a wrong answer.
+  * No tool can change anything. They only read.
 """
 
 from decimal import Decimal, InvalidOperation
@@ -24,6 +33,7 @@ THRESHOLDS = [  # (upper limit in CAD, approver, requirements)
 
 
 def approval_for(amount_cad) -> dict:
+    """Who approves a purchase of this total value? Decimal avoids float rounding."""
     try:
         amount = Decimal(str(amount_cad))
     except InvalidOperation:
@@ -35,6 +45,8 @@ def approval_for(amount_cad) -> dict:
             return {"approver": approver, "requirements": requirements}
 
 
+# What the model must send for each tool. Anything else is rejected with a
+# message the model can read and correct (see Toolbox.run).
 class SearchArgs(BaseModel):
     query: str = Field(min_length=1, max_length=500)
     source: Literal["policies", "contracts"]
@@ -49,6 +61,7 @@ class ThresholdArgs(BaseModel):
 
 
 def _tool(name: str, description: str, args: type[BaseModel]) -> dict:
+    """Describe a tool to the model in the format the API expects."""
     return {
         "type": "function",
         "function": {
@@ -59,7 +72,7 @@ def _tool(name: str, description: str, args: type[BaseModel]) -> dict:
     }
 
 
-DEFINITIONS = [
+DEFINITIONS = [  # sent to the model on every call
     _tool(
         "search_documents",
         "Search company documents. source is 'policies' for company rules or"
@@ -81,17 +94,23 @@ class Toolbox:
         self._role = role
         self._embedder = embedder
         self._reranker = reranker
-
-    def run(self, name: str, arguments: dict) -> tuple[dict, list[int]]:
-        """Return the result for the model and the chunk ids it may now cite."""
-        tools = {
+        # tool name -> (what its arguments must look like, the method that does it)
+        self._tools = {
             "search_documents": (SearchArgs, self._search),
             "get_section": (SectionArgs, self._section),
             "check_approval_threshold": (ThresholdArgs, self._threshold),
         }
-        if name not in tools:
+
+    def run(self, name: str, arguments: dict) -> tuple[dict, list[int]]:
+        """Run a tool the model asked for.
+
+        Returns (result to show the model, chunk ids the answer may now cite).
+        Mistakes by the model come back as {"error": ...} for it to read, not as
+        exceptions, so it can correct itself.
+        """
+        if name not in self._tools:
             return {"error": f"there is no tool called {name}"}, []
-        schema, function = tools[name]
+        schema, function = self._tools[name]
         try:
             args = schema.model_validate(arguments)
         except ValidationError as error:
@@ -108,6 +127,7 @@ class Toolbox:
             self._reranker,
             source=args.source,
         )
+        # Weak results are hidden from the model, so it cannot build an answer on them.
         weak = found.reranked and found.hits and found.hits[0].score < NOT_FOUND_BELOW
         if weak or not found.hits:
             return {"results": [], "note": "nothing relevant was found"}, []
@@ -121,7 +141,8 @@ class Toolbox:
         hit = get_chunk(self._conn, args.chunk_id, self._role)
         if hit is None:  # missing and forbidden look the same
             return {"error": "no such chunk"}, []
-        # The chunk's whole section, or its neighbours when it has none.
+        # All chunks of the same section, or the neighbours (one before, one
+        # after) when the chunk has no section, in reading order.
         rows = self._conn.execute(
             "SELECT c.id, c.content FROM chunks c, chunks me"
             " WHERE me.id = %s AND c.document_id = me.document_id AND"
@@ -132,6 +153,7 @@ class Toolbox:
         ).fetchall()
         parts, size = [], 0
         for chunk_id, content in rows:
+            # Stop adding once the text gets long, but always keep the chunk that was asked for.
             if size + len(content) > SECTION_LIMIT and chunk_id != args.chunk_id:
                 continue
             parts.append({"chunk_id": chunk_id, "text": content})

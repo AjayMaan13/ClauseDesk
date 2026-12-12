@@ -1,16 +1,32 @@
-"""Split a document by heading, then pack paragraphs into chunks."""
+"""Cut a document into chunks of about 1,500 characters.
+
+Why chunk at all? Search returns chunks, not whole files. A chunk must be small
+enough to be about one thing, and big enough to make sense on its own.
+
+Two steps:
+  1. read_paragraphs(): walk the text line by line and label every paragraph
+     with the heading it sits under and the page it is on.
+  2. pack(): put paragraphs into a chunk until the next one would not fit.
+
+A chunk never contains text from two pages (so every citation has one page
+number), and a new heading starts a new chunk.
+"""
 
 import re
 from dataclasses import dataclass
 
 from app.ingest.parse import Page
 
-# Part of the skip hash: bump it when chunking changes so files are re-ingested.
+# Part of the "has this file changed?" hash. Change it whenever the chunking
+# rules change, so every file is ingested again with the new rules.
 VERSION = "2"
 MAX_CHARS = 1500
 
+# Markdown: "## Approval limits" is a heading.
 MARKDOWN_HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*#*$")
-# Contract headings such as "ARTICLE IV", "12. TERMINATION" or "3.2 Payment Terms"
+
+# Contracts have no markup. Headings look like "ARTICLE IV", "12. TERMINATION"
+# or "3.2 Payment Terms".
 CONTRACT_HEADING = re.compile(
     r"^\s*(?:(?:ARTICLE|SECTION)\s+[0-9IVXL]+\b.{0,80}"
     r"|\d{1,2}(?:\.\d{1,2})*\.?\s+[A-Z][A-Za-z ,&/'-]{2,60}\.?)\s*$"
@@ -19,73 +35,114 @@ CONTRACT_HEADING = re.compile(
 
 @dataclass(frozen=True)
 class Chunk:
-    section: str | None
-    page: int | None
+    section: str | None  # the heading it sits under, shown in citations
+    page: int | None  # None for files that have no pages
     content: str
 
 
-def _split_long(paragraph: str) -> list[str]:
-    """Break an oversized paragraph at a line, sentence or word boundary."""
+@dataclass(frozen=True)
+class Paragraph:
+    section: str | None
+    page: int | None
+    text: str
+    starts_new_chunk: bool  # a heading or a new page came just before it
+
+
+# --- Step 1: label every paragraph ------------------------------------------
+
+
+def read_paragraphs(pages: list[Page], markdown: bool = False) -> list[Paragraph]:
+    heading_pattern = MARKDOWN_HEADING if markdown else CONTRACT_HEADING
+
+    paragraphs: list[Paragraph] = []
+    section: str | None = None  # the heading we are currently under
+    lines: list[str] = []  # lines of the paragraph being read
+    break_before_next = False  # the next paragraph must start a new chunk
+    last_line_was_heading = False
+
+    def finish_paragraph(page_number):
+        """Turn the lines read so far into one Paragraph."""
+        nonlocal break_before_next
+        text = "\n".join(lines).strip()
+        lines.clear()
+        if text:
+            paragraphs.append(Paragraph(section, page_number, text, break_before_next))
+            break_before_next = False
+
+    for page in pages:
+        break_before_next = True  # a chunk never crosses a page
+        for line in page.text.split("\n"):
+            heading = heading_pattern.match(line)
+
+            if heading:
+                finish_paragraph(page.number)
+                # Two headings in a row ("ARTICLE 6" then "6.1 Fees") stay
+                # together; otherwise a heading starts a new chunk.
+                if not last_line_was_heading:
+                    break_before_next = True
+                if markdown:
+                    section = heading.group(1).strip()  # heading text is not body text
+                else:
+                    section = line.strip()
+                    lines.append(line)  # contract headings carry meaning, keep them
+                    last_line_was_heading = True
+            elif not line.strip():
+                finish_paragraph(page.number)  # a blank line ends a paragraph
+            else:
+                lines.append(line)
+                last_line_was_heading = False
+        finish_paragraph(page.number)
+
+    return paragraphs
+
+
+# --- Step 2: pack paragraphs into chunks ------------------------------------
+
+
+def split_long(text: str) -> list[str]:
+    """Break a paragraph longer than MAX_CHARS, preferably at a line end,
+    then a sentence end, then a space."""
     pieces = []
-    while len(paragraph) > MAX_CHARS:
-        window = paragraph[:MAX_CHARS]
+    while len(text) > MAX_CHARS:
+        window = text[:MAX_CHARS]
         for separator in ("\n", ". ", " "):
             cut = window.rfind(separator)
-            if cut > MAX_CHARS // 2:
+            if cut > MAX_CHARS // 2:  # not so early that the piece is tiny
                 cut += len(separator)
                 break
         else:
-            cut = MAX_CHARS
-        pieces.append(paragraph[:cut].strip())
-        paragraph = paragraph[cut:].strip()
-    return [*pieces, paragraph]
+            cut = MAX_CHARS  # no separator at all: cut hard
+        pieces.append(text[:cut].strip())
+        text = text[cut:].strip()
+    return [*pieces, text]
+
+
+def pack(paragraphs: list[Paragraph]) -> list[Chunk]:
+    chunks: list[Chunk] = []
+    waiting: list[Paragraph] = []  # paragraphs for the chunk being built
+
+    def write_chunk(section):
+        if waiting:
+            content = "\n\n".join(p.text for p in waiting)
+            chunks.append(Chunk(section, waiting[0].page, content))
+            waiting.clear()
+
+    for paragraph in paragraphs:
+        if paragraph.starts_new_chunk:
+            write_chunk(waiting[-1].section if waiting else None)
+
+        for piece in split_long(paragraph.text):
+            would_be = "\n\n".join([*(p.text for p in waiting), piece])
+            if waiting and len(would_be) > MAX_CHARS:
+                # The chunk is full. It is labelled with the section of the
+                # paragraph that did not fit (kept as it was, so chunks and
+                # eval results do not change).
+                write_chunk(paragraph.section)
+            waiting.append(Paragraph(paragraph.section, paragraph.page, piece, False))
+
+    write_chunk(waiting[-1].section if waiting else None)
+    return chunks
 
 
 def chunk(pages: list[Page], markdown: bool = False) -> list[Chunk]:
-    heading = MARKDOWN_HEADING if markdown else CONTRACT_HEADING
-    chunks: list[Chunk] = []
-    section: str | None = None
-    buffer: list[str] = []
-    lines: list[str] = []
-    page_number: int | None = None
-    heading_only = False  # a contract heading is waiting for its first body text
-
-    def end_paragraph():
-        paragraph = "\n".join(lines).strip()
-        lines.clear()
-        if not paragraph:
-            return
-        for piece in _split_long(paragraph):
-            if buffer and len("\n\n".join([*buffer, piece])) > MAX_CHARS:
-                end_chunk()
-            buffer.append(piece)
-
-    def end_chunk():
-        if buffer:
-            chunks.append(Chunk(section, page_number, "\n\n".join(buffer)))
-            buffer.clear()
-
-    # Chunks never cross a page, so every citation has one page number.
-    # The section carries over to the next page.
-    for page in pages:
-        page_number = page.number
-        for line in page.text.split("\n"):
-            match = heading.match(line)
-            if match:
-                end_paragraph()
-                # "ARTICLE 6" followed by "6.1 Fees" stays with the text below it.
-                if not heading_only:
-                    end_chunk()
-                section = (match.group(1) if markdown else line).strip()
-                if not markdown:
-                    lines.append(line)  # contract headings often carry meaning
-                    heading_only = True
-            elif not line.strip():
-                end_paragraph()
-            else:
-                lines.append(line)
-                heading_only = False
-        end_paragraph()
-        end_chunk()
-
-    return chunks
+    return pack(read_paragraphs(pages, markdown))

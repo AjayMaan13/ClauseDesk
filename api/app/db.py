@@ -1,3 +1,5 @@
+"""Everything about connecting to Postgres."""
+
 from pathlib import Path
 
 import psycopg
@@ -29,7 +31,11 @@ def apply_schema() -> None:
 
 
 def connect() -> psycopg.Connection:
-    """A connection that understands vector columns. Needs apply_schema() first."""
+    """A connection that can read and write vector columns.
+
+    register_vector() looks up the "vector" type in the database, so the
+    pgvector extension must exist first: call apply_schema() once at startup.
+    """
     conn = _open()
     register_vector(conn)
     return conn

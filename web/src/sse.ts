@@ -2,7 +2,11 @@
 
 export type ServerEvent = { event: string; data: any }
 
-/** Feed it text as it arrives; frames may be split anywhere. */
+/**
+ * Feed it text as it arrives, in pieces of any size (a message can be cut in
+ * the middle). It keeps what is left over until the blank line that ends a
+ * message arrives, then calls onEvent once per complete message.
+ */
 export function createParser(onEvent: (event: ServerEvent) => void) {
   let buffer = ''
   return (chunk: string) => {
