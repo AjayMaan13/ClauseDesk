@@ -235,7 +235,7 @@ Do the batch tasks first, because results can take up to 24 hours.
 
 - [x] `evals/attacks.jsonl`: 20 attacks and 10 harmless look-alikes
 - [x] Extend the evals: groundedness, cited-section check, tool choice, flag precision and recall, block rates, latency, cost (`evals/answers.py` and `evals/attacks.py`, beside the existing `run.py` and `review/run.py`)
-- [ ] Hand-check 20 judge verdicts and report the agreement
+- [x] Hand-check 20 judge verdicts and report the agreement (done twice: 14/20 on the first judge, which was then fixed, and 19/20 on 20 new answers with the second; checked by Claude, not a person, so a human spot-check is still owed)
 - [x] `.github/workflows/ci.yml` runs tests and the eval gate with a `pgvector` service and no API key (no recorded fixtures: the gate reads committed real-model result files instead; see README §9)
 - [x] A login limit and a daily spend cap, so a public demo cannot drain credit; one image holding the API and the web app; `/health/model`
 - [ ] Deploy to Azure (README §10) and set the key as a secret. **Needs the owner's Azure account**; the image, the runbook's first-deploy steps and the health checks are ready

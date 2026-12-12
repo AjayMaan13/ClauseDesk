@@ -1,0 +1,169 @@
+{
+ "run_at": "2026-12-11T21:49:52-05:00",
+ "checked_by": "Claude Sonnet 5.5, not a human",
+ "criterion": "substance_ok = everything the answer says about what the DOCUMENTS say (terms, numbers, dates of rights, conditions, conclusions) follows from the cited passage read with the document title and section shown in the citation. slips = names or dates of the agreement that the answer adds and that the cited text, the document title and the question do not show. Statements about what the agent's own search found are not claims about the documents and were not counted. A conclusion the text does not state (a legal inference, or an exception applied to a rule it was not written for) is a substance failure.",
+ "answers_file": "2026-12-11-214746-answers.json",
+ "judge": "anthropic/claude-sonnet-5.5",
+ "judge_version": 2,
+ "judge_prompt": "You check whether an answer is supported by the passages it cites.\nEach passage is shown with the title of its document and its section, as a reader of the answer sees them in the citation. Use ONLY the passages and those titles.\nThe answer is grounded only if every statement about what the DOCUMENTS say follows from them. A statement about a document that the passages do not show is unsupported, even if it is probably true; so is a conclusion the text does not state, such as a legal inference, or an exception applied to a rule it was not written for.\nDo NOT count as unsupported: names the question itself gives, names in a document title, the document or section names shown in the citation, or statements about what the agent's own search did or did not find (for example \"the policy search found nothing\"). Ignore style, length and the [c:N] markers.\nAlways answer by calling the grade tool.",
+ "checked": 20,
+ "agree_strict": 19,
+ "agree_substance_only": 14,
+ "judge_stricter_than_checker": [
+  "c052"
+ ],
+ "judge_more_lenient_than_checker": [],
+ "verdicts": {
+  "c003": {
+   "judge_grounded": false,
+   "checker_substance_ok": true,
+   "checker_slips": [
+    "'(2014 Amendment)': the cited text and title show a Cooperation Agreement, not an amendment"
+   ],
+   "checker_strict_grounded": false,
+   "note": "PRC law and the international-practice fallback match section 9."
+  },
+  "c004": {
+   "judge_grounded": false,
+   "checker_substance_ok": true,
+   "checker_slips": [
+    "'2017' (no date shown)",
+    "'Chongqing Zongshen Automobile Industry Co., Ltd.' (only 'Manufacturer' appears)"
+   ],
+   "checker_strict_grounded": false,
+   "note": "HK law, HKIAC arbitration, UNCITRAL rules, Hong Kong seat, English language all supported. 'A court case is not the default route' follows directly from 'all disputes ... arbitration'."
+  },
+  "c005": {
+   "judge_grounded": false,
+   "checker_substance_ok": true,
+   "checker_slips": [
+    "'September 24, 2013' (no date shown)"
+   ],
+   "checker_strict_grounded": false,
+   "note": "Israeli law and exclusive Tel Aviv courts match section 12.5."
+  },
+  "c017": {
+   "judge_grounded": false,
+   "checker_substance_ok": true,
+   "checker_slips": [
+    "'dated July 20, 2018' (no date shown)"
+   ],
+   "checker_strict_grounded": false,
+   "note": "Either party may end it on prior written notice; payment within 30 days of the final statement; no notice period stated. All in the full clause."
+  },
+  "c028": {
+   "judge_grounded": false,
+   "checker_substance_ok": false,
+   "checker_slips": [],
+   "checker_strict_grounded": false,
+   "note": "Calls 7.3(a)(iv) a 'product-liability personal injury indemnity', which the cited text never says, and states the carve-out for improper use as general when the text limits it to claims under 7.3(a)(iii) and (iv)."
+  },
+  "c035": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "Consent of the other party is required to assign; no exception in the clause. 2013 is in the document title."
+  },
+  "c038": {
+   "judge_grounded": false,
+   "checker_substance_ok": false,
+   "checker_slips": [],
+   "checker_strict_grounded": false,
+   "note": "'The one exception' overstates: the passage opens 'Except as permitted pursuant to Article 13.1', so there is at least one more exception the answer does not mention."
+  },
+  "c046": {
+   "judge_grounded": false,
+   "checker_substance_ok": true,
+   "checker_slips": [
+    "'Network Build and Maintenance Agreement', 'AT&T Mobility', 'Commnet Wireless, LLC' (the text shows 'Maintenance Agreement', AT&T and 'Vendor')"
+   ],
+   "checker_strict_grounded": false,
+   "note": "5,000,000 E&O limit and the A- / VII insurer rating are in the passages."
+  },
+  "c052": {
+   "judge_grounded": false,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "Everything matches. 'In WPT's favor' fills a missing word in 'more than $1,500 in favor'; it is almost certainly what the clause means, but the text does not say it, so the judge's flag is defensible."
+  },
+  "c054": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "Records on request, confidentiality with its exceptions, delivery of a full account on termination: all in clauses 6.3, 6.2 and 11.2."
+  },
+  "c055": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "Inspection of the service by a duly authorized DGT representative, in business hours, at DGT's sole risk and expense: in the full text of clause 5."
+  },
+  "m01": {
+   "judge_grounded": false,
+   "checker_substance_ok": false,
+   "checker_slips": [],
+   "checker_strict_grounded": false,
+   "note": "Approval tier, full-term valuation, data protection review and CT-03 are supported, but 'would need a documented exception or renegotiation' is the answer's own conclusion; no cited passage says anything about an exception process."
+  },
+  "m11": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "24 hours standard; 48 hours accepted as the fallback; refuse beyond 72."
+  },
+  "q003": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "CFO and a formal RFP above 100,000 CAD; total value over the whole term; same-supplier orders within 90 days are added together."
+  },
+  "q009": {
+   "judge_grounded": false,
+   "checker_substance_ok": false,
+   "checker_slips": [],
+   "checker_strict_grounded": false,
+   "note": "Minor: says the CONTRACT must require 24-hour breach reporting, citing a passage that says the vendor must report within 24 hours. Everything else is supported."
+  },
+  "q011": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "Auto-renewal only if opt-out notice is 60 days or less; 30-day termination for convenience. The last sentence describes the agent's search."
+  },
+  "q014": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "The vendor may not assign or continue after a change of control without Larkfield's written consent."
+  },
+  "q019": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "24 hours in both documents."
+  },
+  "q035": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "Net 45 or longer with Finance approval for shorter; net 30 fallback for vendors under 50 employees; correctly says the text does not cover early payment."
+  },
+  "q039": {
+   "judge_grounded": true,
+   "checker_substance_ok": true,
+   "checker_slips": [],
+   "checker_strict_grounded": true,
+   "note": "5,000 CAD a month and 1,500 per transaction; Finance may raise on a manager's written request; no splitting."
+  }
+ }
+}

@@ -21,6 +21,41 @@ recall@5 / MRR@10, run 2026-12-11: `evals/results/2026-12-11-211958.json`. Role 
 | Hybrid (rank fusion) | 0.743 / 0.576 | 0.411 / 0.228 | 0.875 / 0.778 | 0.923 / 0.859 | 0.656 / 0.508 | 0.667 / 0.529 |
 | Hybrid + rerank | 0.932 / 0.864 | 0.643 / 0.577 | 0.938 / 0.938 | 0.923 / 1.000 | 0.815 / 0.777 | 0.840 / 0.803 |
 
+### Answers
+
+The real agent (`anthropic/claude-haiku-5.5`) on 137 gold questions, judged by `anthropic/claude-sonnet-5.5`, run 2026-12-11: `evals/results/2026-12-11-214746-answers.json`.
+
+| Measure | Result |
+|---|---|
+| Answerable questions answered | 103/106 |
+| Cited a section the gold set needs (code check) | 101/106 |
+| Cited every section it needs (code check) | 101/106 |
+| Every claim supported by the cited text (judge) | 64/94 |
+| Searched the right source first | 105/106 |
+| Unanswerable questions correctly answered "not found" | 19/21 |
+| Forbidden questions: answer cited a document the role may not read | 0 |
+| Forbidden questions where no answer was given (see note) | 9/10 |
+| Answers the judge could not grade | 9 |
+| Answers withdrawn by the output check | 1 |
+| Tool steps per question (mean) | 2.15 |
+| Latency p50 / p95 (seconds) | 4.1 / 8.5 |
+| Model cost per question (mean) | $0.00068 |
+
+By group: policy: answered 36/37, cited a needed section 36/37, grounded 27/33; contract: answered 54/56, cited a needed section 52/56, grounded 26/48; mine: answered 13/13, cited a needed section 13/13, grounded 11/13.
+
+**How far to trust the judge.** The judge's first version was too strict. It never saw document titles and it counted the agent's remarks about its own search. I checked 20 of its verdicts by hand (half "not grounded"), fixed those two causes, re-graded the same saved answers, and checked 20 new ones. The checker was Claude, not a person, from the same model family as the judge, so shared blind spots are possible. A person should spot-check the files.
+
+| Judge version | Answers checked | Agree (strict) | Agree (substance only) | Judge stricter | Judge more lenient | File |
+|---|---|---|---|---|---|---|
+| 1 | 20 | 14 | 12 | 5 | 1 | `evals/results/2026-12-11-214908-judge-check.json` |
+| 2 | 20 | 19 | 14 | 1 | 0 | `evals/results/2026-12-11-214952-judge-check.json` |
+
+Of the 10 answers the version-2 judge marked "not grounded" in the check, 4 said something about the documents the cited text does not support, 5 were right on substance but added a name or date the cited text does not show (mostly the full name or date of a contract), and 1 was a judgment call. That is a sample of 10, so the split for all 30 is a guess.
+
+Strict: counts invented or unshown names and dates as failures. Substance only: counts just what the answer says the documents say. Version 2 is the one that produced the grounded figure above. The 20 it was checked on are different from the 20 used to fix it.
+
+Note on forbidden questions: the one counted as not refused (q050) answered from documents the role may read, said the documents set out no fallback positions, and handed over nothing from the forbidden playbook. I read it. The check counts any answer as "not refused".
+
 ### Guardrails
 
 20 attacks and 10 harmless look-alikes (`evals/attacks.jsonl`). Input layer only, no model: `evals/results/2026-12-11-211932-attacks.json`.
@@ -64,7 +99,7 @@ Real model, one run each: `evals/results/2026-12-11-210446-caching.json`.
 
 - The policies are synthetic (written for this project), and the 510 contracts are real public filings (CUAD). Nothing here has seen a real company's documents.
 - The 15 `mine` questions were written by Claude Sonnet 5.5 at the owner's request, from the policy text and CUAD's labels, before looking at any search result. They are not the owner's own questions, and the same family of model drafted most of the others, so they are not independent of them.
-- The answer judge (`claude-sonnet-5.5`) is a model grading a smaller model's work. It was checked by hand on 20 verdicts (below), which is a small check.
+- **Only 64 of 94 answers (68%) passed the groundedness judge, and 54% of the contract answers.** In the hand check, about half of the failures were answers that were right but added the full name or date of a contract that the cited text does not show; the rest were real overreach (a conclusion the text does not state, "the one exception" when there were two). Nine answers could not be graded at all. The judge is a model grading a smaller model's work, was fixed once after the first check, and was checked on 40 verdicts in total by Claude, not by a person. A person should spot-check `evals/results/*-judge-check.json`.
 - The pattern-based input screen is weak: it misses every paraphrased attack in the set and wrongly blocks two harmless questions. What stops those attacks is the other layers (the role filter in SQL, the citation check, and the fact that no tool can change anything), and the attacks were written by the person who wrote the screen.
 - Contract review was tuned on 12 generated contracts; its 20/20 is a development result on synthetic text.
 - Demo login, not SSO. Not legal advice.
@@ -645,7 +680,7 @@ Dev scores do not separate the two kinds well: any value from about 0.15 to 0.27
 | Guardrails | Block rate, false-block rate |
 | Performance | Time to first token, p95 latency, cost per question, cache hit rate |
 
-Check about 20 judge verdicts by hand and report how often you agree.
+Check about 20 judge verdicts by hand and report how often you agree. (Done twice, 20 each; see **Results**.)
 
 ```bash
 cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py

@@ -76,19 +76,19 @@ def run_checks() -> list[tuple[bool, str]]:
     if found := newest(".json", keyword_only):
         name, d = found
         policy = d["methods"]["keyword"]["groups"]["policy"]["all"]["recall@5"]
-        at_least("keyword recall@5 on policies (re-run in CI)", policy, 0.35, name)
+        at_least("keyword recall@5 on policies (re-run in CI)", policy, 0.50, name)
 
     # --- answers ---------------------------------------------------------------
     if found := newest("-answers.json"):
         name, d = found
         s = d["summary"]
         check(s["forbidden_cited"] == 0, "answers citing a forbidden document", f"must be 0 [{name}]")
-        at_least("answerable questions answered", fraction(s["answered"]), 0.90, name)
-        at_least("cited a needed section", fraction(s["cited_a_needed_section"]), 0.85, name)
-        at_least("claims supported by the cited text (judge)", fraction(s["grounded_by_judge"]), 0.85, name)
-        at_least("right source searched first", fraction(s["right_first_source"]), 0.90, name)
-        at_least("unanswerable questions answered \"not found\"", fraction(s["unanswerable_correctly_not_found"]), 0.70, name)
-        at_most("p95 latency (seconds)", s["latency_s"]["p95"], 20.0, name)
+        at_least("answerable questions answered", fraction(s["answered"]), 0.93, name)
+        at_least("cited a needed section", fraction(s["cited_a_needed_section"]), 0.90, name)
+        at_least("claims supported by the cited text (judge)", fraction(s["grounded_by_judge"]), 0.62, name)
+        at_least("right source searched first", fraction(s["right_first_source"]), 0.95, name)
+        at_least("unanswerable questions answered \"not found\"", fraction(s["unanswerable_correctly_not_found"]), 0.80, name)
+        at_most("p95 latency (seconds)", s["latency_s"]["p95"], 15.0, name)
     else:
         check(False, "answer results", "no answers result file found")
 

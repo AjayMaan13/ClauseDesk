@@ -74,7 +74,8 @@ def answers() -> list[str]:
         ("Searched the right source first", s["right_first_source"]),
         ("Unanswerable questions correctly answered \"not found\"", s["unanswerable_correctly_not_found"]),
         ("Forbidden questions: answer cited a document the role may not read", str(s["forbidden_cited"])),
-        ("Forbidden questions refused (no answer given)", s["forbidden_refused"]),
+        ("Forbidden questions where no answer was given (see note)", s["forbidden_refused"]),
+        ("Answers the judge could not grade", str(s["judge_could_not_grade"])),
         ("Answers withdrawn by the output check", str(s["rejected_by_output_check"])),
         ("Tool steps per question (mean)", str(s["mean_tool_steps"])),
         ("Latency p50 / p95 (seconds)", f"{s['latency_s']['p50']} / {s['latency_s']['p95']}"),
@@ -92,7 +93,46 @@ def answers() -> list[str]:
         "",
         "By group: " + "; ".join(by_group) + ".",
         "",
+        *judge_check_lines(data),
     ]
+
+
+def judge_check_lines(answers_data: dict) -> list[str]:
+    """What a hand check says about the judge, for the answers file above."""
+    checks = []
+    for path in sorted(RESULTS.glob("*-judge-check.json")):
+        checks.append((path, json.loads(path.read_text())))
+    if not checks:
+        return []
+    lines = [
+        "**How far to trust the judge.** The judge's first version was too strict. It never saw document titles and it counted the agent's remarks about its own search. "
+        "I checked 20 of its verdicts by hand (half \"not grounded\"), fixed those two causes, re-graded the same saved answers, and checked 20 new ones. "
+        "The checker was Claude, not a person, from the same model family as the judge, so shared blind spots are possible. A person should spot-check the files.",
+        "",
+        "| Judge version | Answers checked | Agree (strict) | Agree (substance only) | Judge stricter | Judge more lenient | File |", "|---|---|---|---|---|---|---|",
+    ]
+    for name, c in checks:
+        lines.append(
+            f"| {c.get('judge_version', 1)} | {c['checked']} | {c.get('agree_strict', c.get('agree'))} | {c.get('agree_substance_only', 'n/a')} "
+            f"| {len(c['judge_stricter_than_checker'])} | {len(c['judge_more_lenient_than_checker'])} | {cite(name)} |"
+        )
+    latest = checks[-1][1]
+    flagged = [v for v in latest["verdicts"].values() if not v["judge_grounded"]]
+    wrong_substance = [v for v in flagged if not v["checker_substance_ok"]]
+    slips_only = [v for v in flagged if v["checker_substance_ok"] and v["checker_slips"]]
+    lines += [
+        "",
+        f"Of the {len(flagged)} answers the version-2 judge marked \"not grounded\" in the check, {len(wrong_substance)} said something about the documents the cited text does not support, "
+        f"{len(slips_only)} were right on substance but added a name or date the cited text does not show (mostly the full name or date of a contract), and {len(flagged) - len(wrong_substance) - len(slips_only)} was a judgment call. "
+        "That is a sample of 10, so the split for all 30 is a guess.",
+        "",
+        "Strict: counts invented or unshown names and dates as failures. Substance only: counts just what the answer says the documents say. "
+        "Version 2 is the one that produced the grounded figure above. The 20 it was checked on are different from the 20 used to fix it.",
+        "",
+        "Note on forbidden questions: the one counted as not refused (q050) answered from documents the role may read, said the documents set out no fallback positions, and handed over nothing from the forbidden playbook. I read it. The check counts any answer as \"not refused\".",
+        "",
+    ]
+    return lines
 
 
 def guardrails() -> list[str]:

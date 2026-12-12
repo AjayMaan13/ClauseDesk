@@ -50,11 +50,19 @@ RESULTS = HERE / "results"
 JUDGE_MODEL = "anthropic/claude-sonnet-5.5"
 JUDGE_PROMPT = (
     "You check whether an answer is supported by the passages it cites.\n"
-    "Use ONLY the passages shown. The answer is grounded only if every factual statement in it"
-    " follows from them. A statement the passages do not show is unsupported, even if it is"
-    " probably true. Ignore style, length and the [c:N] markers themselves.\n"
+    "Each passage is shown with the title of its document and its section, as a reader of the"
+    " answer sees them in the citation. Use ONLY the passages and those titles.\n"
+    "The answer is grounded only if every statement about what the DOCUMENTS say follows from"
+    " them. A statement about a document that the passages do not show is unsupported, even if"
+    " it is probably true; so is a conclusion the text does not state, such as a legal inference,"
+    " or an exception applied to a rule it was not written for.\n"
+    "Do NOT count as unsupported: names the question itself gives, names in a document title,"
+    " the document or section names shown in the citation, or statements about what the agent's"
+    " own search did or did not find (for example \"the policy search found nothing\"). Ignore"
+    " style, length and the [c:N] markers.\n"
     "Always answer by calling the grade tool."
 )
+JUDGE_VERSION = 2  # 1 = passages without document titles (the first run), 2 = this one
 
 
 class Grade(BaseModel):
@@ -135,7 +143,7 @@ def ask_judge(judge, user: str) -> tuple[Grade | None, float]:
 
 
 def grade(judge, row: dict) -> dict:
-    passages = "\n\n".join(f"[c:{c['id']}] {c['text']}" for c in row["cited"])
+    passages = "\n\n".join(f"[c:{c['id']}] {c['doc']} > {c['section']}\n{c['text']}" for c in row["cited"])
     user = f"Question: {row['question']}\n\nAnswer:\n{row['answer']}\n\nCited passages:\n{passages}"
     result, cost = ask_judge(judge, user)
     if result is None:
@@ -189,15 +197,45 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def regrade(name: str, key: str) -> int:
+    """Run only the judge again on answers already saved. No question is asked a second time.
+
+    Used when the JUDGE changes (its prompt or model), so the agent's answers stay the
+    same and only the grading differs. The new file says which file it came from."""
+    old = json.loads((RESULTS / name).read_text())
+    judge = OpenRouterChat(key, cache_prompts=False)
+    judge.model = JUDGE_MODEL
+    rows = old["rows"]
+    for number, row in enumerate(rows, start=1):
+        for field in ("judged", "grounded", "unsupported_claims", "judge_explanation", "judge_cost_usd"):
+            row.pop(field, None)
+        if row["kind"] == "answerable" and row["status"] == "answered":
+            row.update(grade(judge, row))
+            print(f"{number:>3}/{len(rows)} {row['id']:<5} {'grounded' if row.get('grounded') else 'NOT' if row.get('judged') else 'no grade'}")
+    summary = summarize(rows)
+    print(json.dumps(summary, indent=1))
+    now = datetime.now().astimezone()
+    path = RESULTS / f"{now:%Y-%m-%d-%H%M%S}-answers.json"
+    path.write_text(json.dumps(
+        {**{k: v for k, v in old.items() if k not in ("summary", "rows")}, "regraded_from": name,
+         "judge": JUDGE_MODEL, "judge_version": JUDGE_VERSION, "judge_prompt": JUDGE_PROMPT,
+         "summary": summary, "rows": rows}, indent=1) + "\n")
+    print(f"saved evals/results/{path.name}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="evals/answers.py")
     parser.add_argument("--limit", type=int, help="only the first N questions (a quick try)")
+    parser.add_argument("--regrade", metavar="FILE", help="keep the answers in this result file and only run the judge again")
     args = parser.parse_args(argv)
 
     key = settings.openrouter_api_key.get_secret_value()
     if not key:
         print("OPENROUTER_API_KEY is not set.", file=sys.stderr)
         return 1
+    if args.regrade:
+        return regrade(args.regrade, key)
     chat, reranker = OpenRouterChat(key), OpenRouterReranker(key)
     judge = OpenRouterChat(key, cache_prompts=False)
     judge.model = JUDGE_MODEL
@@ -231,7 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.now().astimezone()
     path = RESULTS / f"{now:%Y-%m-%d-%H%M%S}-answers.json"
     path.write_text(json.dumps(
-        {"run_at": now.isoformat(timespec="seconds"), "model": chat.model, "judge": JUDGE_MODEL, "summary": summary, "rows": rows},
+        {"run_at": now.isoformat(timespec="seconds"), "model": chat.model, "judge": JUDGE_MODEL, "judge_version": JUDGE_VERSION, "judge_prompt": JUDGE_PROMPT, "summary": summary, "rows": rows},
         indent=1,
     ) + "\n")
     print(f"saved evals/results/{path.name}")
