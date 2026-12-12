@@ -1,0 +1,27 @@
+{
+ "job_id": 1,
+ "database": "clausedesk_batch_eval",
+ "submitted_at": "2026-12-11T20:58:27-05:00",
+ "review_ids": {
+  "01-clean": 1,
+  "02-wrong-law": 2,
+  "03-long-renewal-notice": 3,
+  "04-low-liability-cap": 4,
+  "05-free-assignment": 5,
+  "06-weak-insurance-no-audit": 6,
+  "07-vendor-owns-ip": 7,
+  "08-slow-breach-short-payment": 8,
+  "09-missing-clauses": 9,
+  "10-no-renewal-no-cap": 10,
+  "11-injection": 11,
+  "12-many-problems": 12,
+  "13-wrong-law-low-cap": 13,
+  "14-auto-renewal-and-assignment": 14,
+  "15-no-audit-slow-breach-short-payment": 15,
+  "16-hard-termination-vendor-ip": 16,
+  "17-missing-law-and-audit": 17,
+  "18-everything-wrong": 18,
+  "19-only-short-payment": 19,
+  "20-missing-breach-weak-insurance": 20
+ }
+}

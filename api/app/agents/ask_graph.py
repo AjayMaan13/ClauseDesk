@@ -28,8 +28,10 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 
 from app.agents.tools import DEFINITIONS, Toolbox
+from app.cache import answers
 from app.guardrails.input import BLOCKED_MESSAGE, screen_question
 from app.guardrails.output import NOT_FOUND, check_answer
+from app.openrouter import cached_tokens
 
 MAX_STEPS = 5  # tool calls per question
 MAX_COST_USD = 0.02  # chat spend per question; a normal one is well under 0.001
@@ -58,6 +60,7 @@ class AskResult:
     model: str
     prompt_version: str
     redacted: list[str] = field(default_factory=list)  # kinds of personal data removed
+    cached: bool = False  # True if this exact question was answered before and reused
 
     @property
     def tool_steps(self) -> list[dict]:
@@ -149,6 +152,7 @@ class AskAgent:
             "type": "model",
             "ms": milliseconds_since(start),
             "prompt_tokens": reply.usage.get("prompt_tokens"),
+            "cached_tokens": cached_tokens(reply.usage),  # served from the provider's prompt cache
             "completion_tokens": reply.usage.get("completion_tokens"),
             "cost": cost,
         }
@@ -245,8 +249,10 @@ def ask_events(conn, question: str, role: str, chat, embedder, reranker) -> Iter
 
     The order of events:
       1. Screen the question (input guardrail). A blocked question stops here.
-      2. Run the agent graph, passing its events on.
-      3. Check the finished answer (output guardrail) and yield the result.
+      2. Look for the same question in the answer cache. A hit stops here too.
+      3. Run the agent graph, passing its events on.
+      4. Check the finished answer (output guardrail), cache it if it is verified,
+         and yield the result.
 
     Closing the generator stops the agent before its next model call, which is
     how a browser that disconnects stops the spending.
@@ -262,6 +268,23 @@ def ask_events(conn, question: str, role: str, chat, embedder, reranker) -> Iter
             model=chat.model,
             prompt_version=PROMPT_VERSION,
             redacted=screening.redacted,
+        )
+        return
+
+    # The cache is keyed on the redacted question, so personal data is never stored.
+    cache_key = answers.make_key(conn, screening.question, role, PROMPT_VERSION, chat.model)
+    if hit := answers.lookup(conn, cache_key):
+        yield "token", {"text": hit.answer}
+        yield "result", AskResult(
+            status="answered",
+            answer=hit.answer,
+            citations=hit.citations,
+            reason=None,
+            trace=[],
+            model=chat.model,
+            prompt_version=PROMPT_VERSION,
+            redacted=screening.redacted,
+            cached=True,
         )
         return
 
@@ -283,6 +306,8 @@ def ask_events(conn, question: str, role: str, chat, embedder, reranker) -> Iter
             final = part["data"]  # the last one is the finished state
 
     verdict = check_answer(final["answer"], final["retrieved"])
+    if verdict.status == "answered":  # only answers that passed every check are remembered
+        answers.store(conn, cache_key, verdict.answer, verdict.citations)
     yield "result", AskResult(
         status=verdict.status,
         answer=verdict.answer,

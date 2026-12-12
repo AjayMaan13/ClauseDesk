@@ -109,6 +109,7 @@ export default function AnswerCard({ asked, answer, firstText, onOpen }: Props) 
           {answer.done.redacted.length > 0 &&
             `Removed before sending: ${answer.done.redacted.join(', ')}. `}
           {firstText !== null && `First text after ${(firstText / 1000).toFixed(1)} s. `}
+          {answer.done.cached && 'Answered from the cache (the same question was verified before). '}
           {`Total ${(answer.done.ms / 1000).toFixed(1)} s, `}
           {`${plural(answer.done.tool_steps, 'step')}, `}
           {`$${answer.done.chat_cost_usd.toFixed(5)} model cost.`}

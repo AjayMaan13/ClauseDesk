@@ -37,8 +37,11 @@ def create_review(conn, document_id: int, user: str, model: str, prompt_version:
     return review_id
 
 
-def save_results(conn, review_id: int, findings: list[dict], draft: str, cost: float) -> None:
-    """Store what the workflow found and move the review to 'awaiting_approval'."""
+def save_results(conn, review_id: int, findings: list[dict], draft: str, totals: dict) -> None:
+    """Store what the workflow found and move the review to 'awaiting_approval'.
+
+    `totals` is the graph state's running cost and token counts; they go in the audit line.
+    """
     with conn.transaction():
         for f in findings:
             conn.execute(
@@ -68,7 +71,9 @@ def save_results(conn, review_id: int, findings: list[dict], draft: str, cost: f
                 "flagged": sum(f["flagged"] for f in findings),
                 "model": model,
                 "prompt_version": prompt_version,
-                "cost_usd": round(cost, 6),
+                "cost_usd": round(totals["cost"], 6),
+                "prompt_tokens": totals["prompt_tokens"],
+                "cached_tokens": totals["cached_tokens"],
             },
         )
 

@@ -27,17 +27,25 @@ def clean_title(filename: str) -> str:
     return cleaned[:80] or "Uploaded contract"
 
 
-def ingest_upload(conn, filename: str, data: bytes, embedder) -> int:
+def ingest_upload(conn, filename: str, data: bytes, embedder, synthetic: bool = False) -> int:
     """Parse, chunk, embed and store an uploaded contract. Returns its document id.
-    Raises IngestError with a message that is safe to show the user."""
+    Raises IngestError with a message that is safe to show the user.
+
+    synthetic=True marks a made-up contract (our test contracts). Only those, and
+    public ones, may be sent through the batch service."""
     if len(data) > MAX_UPLOAD_BYTES:
         raise IngestError("the file is larger than 5 MB")
 
     title = clean_title(filename)
     metadata = Metadata(
-        title=title, doc_type="contract", department="legal", allowed_roles=CONTRACT_ROLES
+        title=title,
+        doc_type="contract",
+        department="legal",
+        allowed_roles=CONTRACT_ROLES,
+        synthetic=synthetic,
     )
-    source_path = f"uploads/{uuid4().hex}"  # unique, so two uploads never overwrite each other
+    folder = "synthetic" if synthetic else "uploads"
+    source_path = f"{folder}/{uuid4().hex}"  # unique, so two uploads never overwrite each other
     document = parse_upload(filename, data, source_path, metadata)
 
     if len(chunker.chunk(document.pages)) > MAX_CHUNKS:

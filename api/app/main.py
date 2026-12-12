@@ -2,7 +2,7 @@ import logging
 from contextlib import asynccontextmanager
 
 import psycopg
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Path, UploadFile
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import iterate_in_threadpool
 
 from app import auth
+from app.batch import jobs
 from app.cache.embeddings import CachedEmbedder
 from app.db import apply_schema, connect
 from app.ingest.parse import IngestError
@@ -173,6 +174,86 @@ def start_review(
         raise HTTPException(404, "not found")  # missing and forbidden look the same
     background.add_task(run_in_background, review_id, user.role, models)
     return {"review_id": review_id, "status": "processing"}
+
+
+# --- bulk review (batch) -----------------------------------------------------
+
+
+class StartBatch(BaseModel):
+    document_ids: list[Annotated[int, Field(ge=1, le=2**63 - 1)]] = Field(
+        min_length=1, max_length=jobs.MAX_CONTRACTS
+    )
+
+
+def submit_in_background(job_id: int, models: Models) -> None:
+    """Search each contract and send the batch. Opens its own connection: the request is over."""
+    with connect() as conn:
+        conn.autocommit = True
+        embedder = CachedEmbedder(conn, models.embedder)
+        jobs.submit(conn, job_id, models.batch, models.chat, embedder, models.reranker)
+
+
+def refresh_in_background(job_id: int, models: Models) -> None:
+    with connect() as conn:
+        conn.autocommit = True
+        embedder = CachedEmbedder(conn, models.embedder)
+        try:
+            jobs.refresh(conn, job_id, models.batch, models.chat, embedder, models.reranker)
+        except Exception:
+            logger.exception("batch %s: refresh failed", job_id)
+
+
+@app.post("/api/reviews/batch", status_code=202)
+def start_batch(
+    body: StartBatch,
+    background: BackgroundTasks,
+    user: auth.User = Depends(auth.current_user),
+    models: Models = Depends(get_models),
+):
+    """Review many contracts in one go, at about half the price. The answers can take
+    up to 24 hours; finished reviews then wait in the approval queue like any other.
+    Only public or synthetic contracts are accepted."""
+    require_reviewer(user)
+    with connect() as conn:
+        conn.autocommit = True
+        try:
+            job_id, review_ids = jobs.prepare(conn, body.document_ids, user.role, user.name, models.chat)
+        except service.ReviewNotFound:
+            raise HTTPException(404, "not found") from None
+        except jobs.BatchRefused as error:
+            raise HTTPException(422, str(error)) from None
+    background.add_task(submit_in_background, job_id, models)
+    return {"batch_id": job_id, "review_ids": review_ids, "status": "preparing"}
+
+
+@app.get("/api/batches/{batch_id}")
+def get_batch(
+    batch_id: int = Path(ge=1, le=2**63 - 1),
+    user: auth.User = Depends(auth.current_user),
+):
+    require_reviewer(user)
+    with connect() as conn:
+        batch = jobs.describe(conn, batch_id)
+    if batch is None:
+        raise HTTPException(404, "not found")
+    return batch
+
+
+@app.post("/api/batches/{batch_id}/refresh", status_code=202)
+def refresh_batch(
+    background: BackgroundTasks,
+    batch_id: int = Path(ge=1, le=2**63 - 1),
+    user: auth.User = Depends(auth.current_user),
+    models: Models = Depends(get_models),
+):
+    """Ask OpenRouter whether the batch is done and, if so, finish its reviews
+    (in the background; poll GET /api/batches/{id})."""
+    require_reviewer(user)
+    with connect() as conn:
+        if jobs.describe(conn, batch_id) is None:
+            raise HTTPException(404, "not found")
+    background.add_task(refresh_in_background, batch_id, models)
+    return {"batch_id": batch_id}
 
 
 @app.get("/api/reviews")

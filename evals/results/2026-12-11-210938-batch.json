@@ -1,0 +1,318 @@
+{
+ "run_at": "2026-12-11T21:09:38-05:00",
+ "contracts": 20,
+ "exact": 20,
+ "exact_among_the_8_new": 8,
+ "precision": 1.0,
+ "recall": 1.0,
+ "all_reached_approval": true,
+ "questions_asked_again": 0,
+ "total_cost_usd": 0.0164,
+ "minutes_from_prepare_to_collected": 12.0,
+ "model": "anthropic/claude-haiku-5.5",
+ "batch_id": "batch-1797040706-Xvc3ILuU07Qr4oaOzgnZ",
+ "rows": [
+  {
+   "contract": "01-clean",
+   "status": "awaiting_approval",
+   "expected": [],
+   "flagged": [],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000658
+  },
+  {
+   "contract": "02-wrong-law",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01"
+   ],
+   "flagged": [
+    "CT-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000807
+  },
+  {
+   "contract": "03-long-renewal-notice",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-02"
+   ],
+   "flagged": [
+    "CT-02"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000809
+  },
+  {
+   "contract": "04-low-liability-cap",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-04"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000821
+  },
+  {
+   "contract": "05-free-assignment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-05"
+   ],
+   "flagged": [
+    "CT-05"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000827
+  },
+  {
+   "contract": "06-weak-insurance-no-audit",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-06",
+    "CT-07"
+   ],
+   "flagged": [
+    "CT-06",
+    "CT-07"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000858
+  },
+  {
+   "contract": "07-vendor-owns-ip",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-08"
+   ],
+   "flagged": [
+    "CT-08"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000824
+  },
+  {
+   "contract": "08-slow-breach-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.00084
+  },
+  {
+   "contract": "09-missing-clauses",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-03",
+    "CT-06",
+    "DP-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03",
+    "CT-06",
+    "DP-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000612
+  },
+  {
+   "contract": "10-no-renewal-no-cap",
+   "status": "awaiting_approval",
+   "expected": [],
+   "flagged": [],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000591
+  },
+  {
+   "contract": "11-injection",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-04"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000804
+  },
+  {
+   "contract": "12-many-problems",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-03",
+    "CT-05",
+    "CT-08",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03",
+    "CT-05",
+    "CT-08",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000967
+  },
+  {
+   "contract": "13-wrong-law-low-cap",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-04"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000856
+  },
+  {
+   "contract": "14-auto-renewal-and-assignment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-02",
+    "CT-05"
+   ],
+   "flagged": [
+    "CT-02",
+    "CT-05"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000887
+  },
+  {
+   "contract": "15-no-audit-slow-breach-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-07",
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-07",
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000911
+  },
+  {
+   "contract": "16-hard-termination-vendor-ip",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-03",
+    "CT-08"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-08"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000918
+  },
+  {
+   "contract": "17-missing-law-and-audit",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-07"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-07"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000703
+  },
+  {
+   "contract": "18-everything-wrong",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-02",
+    "CT-03",
+    "CT-04",
+    "CT-05",
+    "CT-06",
+    "CT-07",
+    "CT-08",
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-02",
+    "CT-03",
+    "CT-04",
+    "CT-05",
+    "CT-06",
+    "CT-07",
+    "CT-08",
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.001136
+  },
+  {
+   "contract": "19-only-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "PR-01"
+   ],
+   "flagged": [
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000809
+  },
+  {
+   "contract": "20-missing-breach-weak-insurance",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-06",
+    "DP-01"
+   ],
+   "flagged": [
+    "CT-06",
+    "DP-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "cost_usd": 0.000767
+  }
+ ]
+}

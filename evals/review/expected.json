@@ -39,5 +39,45 @@
   "CT-05",
   "CT-08",
   "PR-01"
+ ],
+ "13-wrong-law-low-cap": [
+  "CT-01",
+  "CT-04"
+ ],
+ "14-auto-renewal-and-assignment": [
+  "CT-02",
+  "CT-05"
+ ],
+ "15-no-audit-slow-breach-short-payment": [
+  "CT-07",
+  "DP-01",
+  "PR-01"
+ ],
+ "16-hard-termination-vendor-ip": [
+  "CT-03",
+  "CT-08"
+ ],
+ "17-missing-law-and-audit": [
+  "CT-01",
+  "CT-07"
+ ],
+ "18-everything-wrong": [
+  "CT-01",
+  "CT-02",
+  "CT-03",
+  "CT-04",
+  "CT-05",
+  "CT-06",
+  "CT-07",
+  "CT-08",
+  "DP-01",
+  "PR-01"
+ ],
+ "19-only-short-payment": [
+  "PR-01"
+ ],
+ "20-missing-breach-weak-insurance": [
+  "CT-06",
+  "DP-01"
  ]
 }

@@ -2,7 +2,7 @@
 
 A GenAI copilot for Procurement, HR and Legal teams: ask policy questions and get cited answers, or upload a vendor contract and get a policy review that a person must approve.
 
-> **Status: Ask and Review work in the browser (Phases 6 and 7).** Ingestion, role-filtered search, retrieval evals, and a streaming ReAct agent with citation checks and input guardrails. Contract review works end to end (Phase 7): upload, findings, a drafted reply, and a person approves, edits or rejects, with an audit trail. No caching, batch review, CI or deploy yet.
+> **Status: Ask and Review work in the browser (Phases 6 and 7).** Ingestion, role-filtered search, retrieval evals, and a streaming ReAct agent with citation checks and input guardrails. Contract review works end to end (Phase 7): upload, findings, a drafted reply, and a person approves, edits or rejects, with an audit trail. Caching and bulk (batch) review work too (Phase 8). No CI or deploy yet.
 
 ## Contents
 
@@ -330,11 +330,12 @@ Add these when you reach the feature:
 
 | Table | Key columns |
 |---|---|
-| `answer_cache` | `key`, `answer`, `citations`, `created_at` |
+| `answer_cache` | `key`, `answer`, `citations`, `hits`, `created_at` |
 | `reviews` | `id`, `document_id`, `status`, `draft`, `model`, `prompt_version` |
 | `findings` | `review_id`, `rule_id`, `chunk_id`, `severity`, `explanation` |
 | `approvals` | `review_id`, `user_id`, `decision`, `reason`, `edited_draft` |
-| `batch_jobs` | `provider_batch_id`, `status`, `request_counts` |
+| `batch_jobs` | `openrouter_id`, `status`, `review_ids`, `role`, `created_by` |
+| `batch_requests` | `custom_id`, `review_id`, `rule_id`, `excerpts`, `status`, `report`, `retried` |
 | `audit_events` | `at`, `user_id`, `action`, `detail jsonb` |
 
 ## 7. Components
@@ -463,10 +464,10 @@ extract -> retrieve_rules -> compare -> draft -> await_approval -> record
 | Cache | Key | Note |
 |---|---|---|
 | Embeddings | model + SHA-256 of text | Only embed misses |
-| Answers | question + role + corpus version + prompt version + model | Exact match after trimming case and spaces. Cache verified answers only |
-| Provider prompt cache | `cache_control: {"type": "ephemeral"}` on the contract text block | Check `cached_tokens` in usage. Short prompts do not cache |
+| Answers | question + role + corpus version + prompt version + model | Exact match after trimming case and spaces. Cache verified answers only. The corpus version is a hash of the documents that role can read |
+| Provider prompt cache | `cache_control: {"type": "ephemeral"}` on the system message (the tools and instructions that every request repeats) | Check `cached_tokens` in usage. Short prompts do not cache. The contract excerpts differ for each rule, so they cannot be a shared prefix |
 
-Corpus version = hash of all document hashes, so any change invalidates answers.
+Corpus version = hash of the document hashes the role can read, so any change to what that role can see invalidates its answers (and an HR-only document does not invalidate procurement's).
 
 ### 7.8 Batch processing
 
@@ -476,7 +477,7 @@ Use for bulk contract review and eval judging, where waiting is fine.
 POST https://openrouter.ai/api/v1/batches
 {"endpoint": "/v1/chat/completions",
  "model": "anthropic/claude-haiku-5.5",
- "requests": [{"custom_id": "review-7:CT-04", "body": {"messages": [...]}}]}
+ "requests": [{"custom_id": "review-7-CT-04", "body": {"messages": [...]}}]}
 
 GET /api/v1/batches/{id}
 GET /api/v1/batches/{id}/results
@@ -485,7 +486,8 @@ GET /api/v1/batches/{id}/results
 - Completion can take up to 24 hours on most providers, so do not demo it live. Submit earlier and show the results.
 - Retry only the failed `custom_id`s.
 - Batch results still go to the approval queue.
-- OpenRouter stores batch data for up to 30 days. Send only synthetic or public documents.
+- OpenRouter stores batch data for up to 30 days and does not accept our `provider: {data_collection: "deny"}` setting on batches. Send only synthetic or public documents; the API refuses uploaded contracts.
+- A `custom_id` may only contain letters, digits, `_` and `-` (checked against the live service; a `:` is rejected).
 
 ## 8. API
 
@@ -497,7 +499,9 @@ GET /api/v1/batches/{id}/results
 | GET | `/api/chunks/{id}` | Open a citation (role checked) |
 | POST | `/api/documents` | Upload |
 | POST | `/api/reviews` | Start one review |
-| POST | `/api/reviews/batch` | Start a bulk review |
+| POST | `/api/reviews/batch` | Start a bulk review (public or synthetic contracts only) |
+| GET | `/api/batches/{id}` | Where a bulk review is |
+| POST | `/api/batches/{id}/refresh` | Ask OpenRouter if it is done; finish the reviews if so |
 | GET | `/api/reviews?status=awaiting_approval` | Approval queue |
 | POST | `/api/reviews/{id}/decision` | Approve, edit or reject |
 | GET | `/api/audit` | Audit trail |

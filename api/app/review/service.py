@@ -39,9 +39,23 @@ def start_review(conn, document_id: int, role: str, user: str, chat) -> int | No
     return store.create_review(conn, document_id, user, chat.model, REVIEW_PROMPT_VERSION)
 
 
-def run_review(conn, review_id: int, role: str, chat, embedder, reranker) -> None:
+def run_review(
+    conn,
+    review_id: int,
+    role: str,
+    chat,
+    embedder,
+    reranker,
+    clauses: dict | None = None,
+    reports: dict | None = None,
+    cost: float = 0.0,
+) -> None:
     """Run the graph until it pauses for approval. Never raises: a failure is
-    written to the review ('failed') so it shows up in the queue instead of vanishing."""
+    written to the review ('failed') so it shows up in the queue instead of vanishing.
+
+    clauses, reports and cost are only given for a review that was sent as a batch:
+    the clauses it was shown, the model's answers, and what those answers cost.
+    """
     try:
         (document_id,) = conn.execute(
             "SELECT document_id FROM reviews WHERE id = %s", (review_id,)
@@ -51,13 +65,15 @@ def run_review(conn, review_id: int, role: str, chat, embedder, reranker) -> Non
             "document_id": document_id,
             "role": role,
             "title": "",
-            "clauses": {},
+            "clauses": clauses or {},
             "findings": [],
             "draft": "",
             "decision": {},
-            "cost": 0.0,
+            "cost": cost,
+            "prompt_tokens": 0,
+            "cached_tokens": 0,
         }
-        with open_graph(ReviewAgent(conn, chat, embedder, reranker)) as graph:
+        with open_graph(ReviewAgent(conn, chat, embedder, reranker, reports)) as graph:
             graph.invoke(start, thread_config(review_id))
     except Exception as error:
         logger.exception("review %s failed", review_id)

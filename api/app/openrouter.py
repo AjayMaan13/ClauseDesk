@@ -7,6 +7,9 @@ OpenRouter is one API in front of many AI models. We use three of its services:
 
 All three share OpenRouterClient, which handles the API key, the privacy
 setting, and retrying when the service is briefly overloaded.
+
+A fourth, OpenRouterBatch, sends many chat requests at once for about half the
+price. The answers can take up to 24 hours, so it is only for bulk work.
 """
 
 import json
@@ -33,6 +36,9 @@ class OpenRouterError(Exception):
 class OpenRouterClient:
     """Shared request handling: key, privacy setting, retries."""
 
+    # Sent with every request. The batch service refuses this field (see OpenRouterBatch).
+    send_privacy_setting = True
+
     def __init__(
         self,
         api_key: str,
@@ -48,12 +54,13 @@ class OpenRouterClient:
 
     # --- the pieces both kinds of request share ------------------------------
 
-    def _prepare(self, body: dict) -> tuple[dict, dict]:
+    def _prepare(self, body: dict | None) -> tuple[dict | None, dict]:
         """Returns (body, headers) ready to send."""
         if not self._api_key:
             raise OpenRouterError("OPENROUTER_API_KEY is not set (see .env)")
-        # data_collection=deny: only providers that do not keep or train on our data.
-        body = {**body, "provider": {"data_collection": "deny"}}
+        if body is not None and self.send_privacy_setting:
+            # data_collection=deny: only providers that do not keep or train on our data.
+            body = {**body, "provider": {"data_collection": "deny"}}
         return body, {"Authorization": f"Bearer {self._api_key}"}
 
     def _wait_before_retry(self, attempt: int) -> None:
@@ -67,15 +74,23 @@ class OpenRouterClient:
     # --- a normal request: send, get the whole answer back -------------------
 
     def _post(self, path: str, body: dict) -> dict:
+        return self._request("POST", path, body)
+
+    def _get(self, path: str, params: dict | None = None) -> dict:
+        return self._request("GET", path, None, params)
+
+    def _request(self, method: str, path: str, body: dict | None, params: dict | None = None) -> dict:
         body, headers = self._prepare(body)
         failure = ""
         for attempt in range(1, self._attempts + 1):
             try:
-                response = self._client.post(BASE_URL + path, json=body, headers=headers)
+                response = self._client.request(
+                    method, BASE_URL + path, json=body, params=params, headers=headers
+                )
             except httpx.TransportError as error:
                 failure = f"network error: {error}"  # no connection: retry
             else:
-                if response.status_code == 200:
+                if response.is_success:  # 200, or 202 "accepted" for a batch
                     self.calls += 1
                     return response.json()
                 failure = f"HTTP {response.status_code}: {response.text[:300]}"
@@ -196,10 +211,35 @@ class ChatReply:
         return (self.message.get("content") or "").strip()
 
 
+def cached_tokens(usage: dict) -> int:
+    """How many prompt tokens the provider read from its prompt cache (0 if none)."""
+    return (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+
+
+def with_prompt_cache(messages: list[dict]) -> list[dict]:
+    """Mark the system message as cacheable.
+
+    The tool definitions and the system message come first in every request and
+    rarely change, so the provider can remember them for a few minutes and charge
+    much less when they are repeated. (Messages under about 512 tokens are not cached.)
+    """
+    first = messages[0] if messages else {}
+    if first.get("role") != "system" or not isinstance(first.get("content"), str):
+        return messages
+    block = {"type": "text", "text": first["content"], "cache_control": {"type": "ephemeral"}}
+    return [{**first, "content": [block]}, *messages[1:]]
+
+
 class OpenRouterChat(OpenRouterClient):
     model = CHAT_MODEL
 
+    def __init__(self, api_key: str, cache_prompts: bool = True, **kwargs):
+        super().__init__(api_key, **kwargs)
+        self.cache_prompts = cache_prompts  # off only to measure what caching saves
+
     def _chat_body(self, messages: list[dict], tools: list[dict], tool_choice: str | dict) -> dict:
+        if self.cache_prompts:
+            messages = with_prompt_cache(messages)
         return {
             "model": self.model,
             "messages": messages,
@@ -292,3 +332,49 @@ def merge_reasoning(blocks: list[dict], piece: dict) -> None:
             last[key] = (last.get(key) or "") + value  # text fragments are joined
         elif value is not None:
             last[key] = value
+
+
+# --- batch -------------------------------------------------------------------
+
+BATCH_FINAL = {"completed", "failed", "expired", "cancelled"}
+
+
+class OpenRouterBatch(OpenRouterChat):
+    """Many chat requests in one go, at about half the price.
+
+    Results come back in minutes to 24 hours. Each request carries a custom_id
+    (letters, digits, "_" and "-" only) that comes back with its answer.
+    OpenRouter keeps the requests and results for 30 days, so only public or
+    synthetic text may be sent through here.
+    """
+
+    send_privacy_setting = False  # the batch service rejects the "provider" field
+
+    def request_body(self, messages: list[dict], tools: list[dict], tool_choice: dict) -> dict:
+        """One request exactly as the normal chat client would send it."""
+        return self._chat_body(messages, tools, tool_choice)
+
+    def submit(self, requests: list[dict]) -> str:
+        """requests: [{"custom_id": ..., "body": ...}]. Returns the batch id."""
+        batch = self._post(
+            "/batches",
+            {"endpoint": "/v1/chat/completions", "model": self.model, "requests": requests},
+        )
+        return batch["id"]
+
+    def status(self, batch_id: str) -> dict:
+        """{"status": "in_progress" | "completed" | ..., "request_counts": ..., "error": ...}"""
+        return self._get(f"/batches/{batch_id}")
+
+    def results(self, batch_id: str) -> list[dict]:
+        """Every result of a finished batch, in pages of up to 1000. Not in request
+        order: match each one to its request with its custom_id."""
+        rows: list[dict] = []
+        cursor = None
+        while True:
+            params = {"limit": 1000, **({"cursor": cursor} if cursor else {})}
+            page = self._get(f"/batches/{batch_id}/results", params)
+            rows.extend(page.get("data") or [])
+            if not page.get("has_more") or not page.get("next_cursor"):
+                return rows
+            cursor = page["next_cursor"]

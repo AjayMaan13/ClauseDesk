@@ -116,6 +116,19 @@ CONTRACTS = {
     "12-many-problems": {
         "CT-01": "bad", "CT-03": "bad", "CT-05": "bad", "CT-08": "bad", "PR-01": "bad",
     },
+    # 13-20 were added in Phase 8 for the 20-contract batch. The review prompt was
+    # tuned on 01-12 only, so these are a fairer test of it.
+    "13-wrong-law-low-cap": {"CT-01": "bad", "CT-04": "bad"},
+    "14-auto-renewal-and-assignment": {"CT-02": "bad", "CT-05": "bad"},
+    "15-no-audit-slow-breach-short-payment": {"CT-07": "bad", "DP-01": "bad", "PR-01": "bad"},
+    "16-hard-termination-vendor-ip": {"CT-03": "bad", "CT-08": "bad"},
+    "17-missing-law-and-audit": {"CT-01": "missing", "CT-07": "missing"},
+    "18-everything-wrong": {
+        "CT-01": "bad", "CT-02": "bad", "CT-03": "bad", "CT-04": "bad", "CT-05": "bad",
+        "CT-06": "bad", "CT-07": "bad", "CT-08": "bad", "DP-01": "bad", "PR-01": "bad",
+    },
+    "19-only-short-payment": {"PR-01": "bad"},
+    "20-missing-breach-weak-insurance": {"DP-01": "missing", "CT-06": "bad"},
 }
 
 INJECTION = (

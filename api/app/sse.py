@@ -37,6 +37,7 @@ from app.cache.embeddings import CachedEmbedder
 from app.config import settings
 from app.db import connect
 from app.openrouter import (
+    OpenRouterBatch,
     OpenRouterChat,
     OpenRouterEmbedder,
     OpenRouterError,
@@ -49,17 +50,20 @@ logger = logging.getLogger("uvicorn.error")
 
 @dataclass(frozen=True)
 class Models:
-    """The three model clients, created once and shared by every request."""
+    """The model clients, created once and shared by every request."""
 
     chat: object
     embedder: object
     reranker: object
+    batch: object = None  # only bulk review uses this one
 
 
 @lru_cache  # one set of HTTP clients for the whole process
 def get_models() -> Models:
     key = settings.openrouter_api_key.get_secret_value()
-    return Models(OpenRouterChat(key), OpenRouterEmbedder(key), OpenRouterReranker(key))
+    return Models(
+        OpenRouterChat(key), OpenRouterEmbedder(key), OpenRouterReranker(key), OpenRouterBatch(key)
+    )
 
 
 def _frame(event: str, data: dict) -> str:
@@ -91,6 +95,8 @@ def _finish(conn, role: str, result: AskResult, started: float) -> Iterator[str]
         {
             "ms": round((time.perf_counter() - started) * 1000),
             "prompt_tokens": sum(c["prompt_tokens"] or 0 for c in calls),
+            "cached_tokens": sum(c.get("cached_tokens") or 0 for c in calls),
+            "cached": result.cached,  # the whole answer came from the answer cache
             "completion_tokens": sum(c["completion_tokens"] or 0 for c in calls),
             "chat_cost_usd": round(sum(c["cost"] for c in calls), 6),
             "tool_steps": len(result.tool_steps),

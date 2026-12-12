@@ -22,6 +22,7 @@ export type Done = {
   tool_steps: number
   chat_cost_usd: number
   redacted: string[]
+  cached?: boolean // the whole answer came from the answer cache
 }
 export type Status =
   | 'working'

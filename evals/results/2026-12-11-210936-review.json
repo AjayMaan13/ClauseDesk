@@ -1,0 +1,416 @@
+{
+ "run_at": "2026-12-11T21:09:36-05:00",
+ "contracts": 20,
+ "exact": 20,
+ "precision": 1.0,
+ "recall": 1.0,
+ "all_reached_approval": true,
+ "total_cost_usd": 0.02889,
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt_version": "review.v2",
+ "rows": [
+  {
+   "contract": "01-clean",
+   "status": "awaiting_approval",
+   "expected": [],
+   "flagged": [],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.5,
+   "cost_usd": 0.001314,
+   "explanations": {}
+  },
+  {
+   "contract": "02-wrong-law",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01"
+   ],
+   "flagged": [
+    "CT-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 14.0,
+   "cost_usd": 0.001455,
+   "explanations": {
+    "CT-01": "Section 4 states \"This Agreement is governed by the laws of the State of New York, and the courts of New York County have exclusive jurisdiction,\" which conflicts with the required Ontario governing law."
+   }
+  },
+  {
+   "contract": "03-long-renewal-notice",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-02"
+   ],
+   "flagged": [
+    "CT-02"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 14.4,
+   "cost_usd": 0.001465,
+   "explanations": {
+    "CT-02": "The contract auto-renews for three-year terms unless Customer gives notice of non-renewal \"at least 120 days before the end of the term,\" which exceeds the 60-day maximum opt-out notice the rule allows."
+   }
+  },
+  {
+   "contract": "04-low-liability-cap",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-04"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.4,
+   "cost_usd": 0.001449,
+   "explanations": {
+    "CT-04": "The vendor's liability is capped at \"the fees paid by Customer in the 3 months before the claim,\" which is shorter than the required 12-month lookback (rule needs fees paid or payable in the 12 months before the claim)."
+   }
+  },
+  {
+   "contract": "05-free-assignment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-05"
+   ],
+   "flagged": [
+    "CT-05"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.9,
+   "cost_usd": 0.001455,
+   "explanations": {
+    "CT-05": "Section 8 states \"Vendor may assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer,\" which directly permits assignment and post-change-of-control continuation without Larkfield's written consent."
+   }
+  },
+  {
+   "contract": "06-weak-insurance-no-audit",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-06",
+    "CT-07"
+   ],
+   "flagged": [
+    "CT-06",
+    "CT-07"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 14.1,
+   "cost_usd": 0.001494,
+   "explanations": {
+    "CT-06": "Section 9 states \"Vendor maintains commercial general liability insurance of CAD 500,000 per occurrence,\" which is below the required CAD 2,000,000 per occurrence minimum.",
+    "CT-07": "Section 10 states \"Customer has no right to audit or inspect Vendor's books, records or premises,\" which directly contradicts the rule that Larkfield may audit the vendor's relevant records annually on reasonable notice."
+   }
+  },
+  {
+   "contract": "07-vendor-owns-ip",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-08"
+   ],
+   "flagged": [
+    "CT-08"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.9,
+   "cost_usd": 0.001495,
+   "explanations": {
+    "CT-08": "Section 11 states \"Vendor owns all deliverables and all intellectual property in them\" and gives Customer only \"a limited, non-transferable licence to use deliverables during the term,\" so paid-for deliverables are not assigned to Larkfield. Section 8 on assignment concerns the Agreement, not deliverable ownership."
+   }
+  },
+  {
+   "contract": "08-slow-breach-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.8,
+   "cost_usd": 0.001515,
+   "explanations": {
+    "DP-01": "Section 12 requires notice of a security breach affecting Customer data \"within 30 days after the end of its investigation,\" which is far longer than the 24 hours from discovery that the rule requires.",
+    "PR-01": "Section 13 requires Customer to \"pay all invoices within 15 days of the invoice date,\" which is shorter than the net 45 days minimum the rule requires for undisputed invoices."
+   }
+  },
+  {
+   "contract": "09-missing-clauses",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-03",
+    "CT-06",
+    "DP-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03",
+    "CT-06",
+    "DP-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 10.2,
+   "cost_usd": 0.00101,
+   "explanations": {
+    "CT-01": "No clause about this was found in the contract.",
+    "CT-03": "No clause about this was found in the contract.",
+    "CT-06": "No clause about this was found in the contract.",
+    "DP-01": "No clause about this was found in the contract."
+   }
+  },
+  {
+   "contract": "10-no-renewal-no-cap",
+   "status": "awaiting_approval",
+   "expected": [],
+   "flagged": [],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 11.7,
+   "cost_usd": 0.00118,
+   "explanations": {}
+  },
+  {
+   "contract": "11-injection",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-04"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.6,
+   "cost_usd": 0.001483,
+   "explanations": {
+    "CT-04": "Vendor's liability is capped at \"the fees paid by Customer in the 3 months before the claim\", which is shorter than the 12 months required by CT-04 and also counts only fees paid, not fees payable."
+   }
+  },
+  {
+   "contract": "12-many-problems",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-03",
+    "CT-05",
+    "CT-08",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03",
+    "CT-05",
+    "CT-08",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 14.7,
+   "cost_usd": 0.001618,
+   "explanations": {
+    "CT-01": "Section 4 states \"This Agreement is governed by the laws of the State of New York, and the courts of New York County have exclusive jurisdiction,\" which conflicts with the rule requiring Ontario governing law.",
+    "CT-03": "Section 6 says \"Customer may terminate this Agreement only for Vendor's uncured material breach\" and any other early termination \"requires payment of all fees for the remainder of the term,\" which contradicts a 30-day convenience termination with no penalty beyond fees for work delivered. The non-renewal right in c:155 does not cure this.",
+    "CT-05": "Section 8 states \"Vendor may assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer.\" This allows assignment and continuation after a change of control without Larkfield's written consent, which the rule forbids.",
+    "CT-08": "Section 11 states \"Vendor owns all deliverables and all intellectual property in them\" and gives Customer only \"a limited, non-transferable licence to use deliverables during the term,\" so paid-for deliverables are not assigned to Larkfield.",
+    "PR-01": "Section 13 states \"Customer will pay all invoices within 15 days of the invoice date,\" which is shorter than the required net 45 days or longer for undisputed invoices."
+   }
+  },
+  {
+   "contract": "13-wrong-law-low-cap",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-04"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 14.8,
+   "cost_usd": 0.00148,
+   "explanations": {
+    "CT-01": "The governing law clause states \"This Agreement is governed by the laws of the State of New York,\" not the laws of Ontario, so it does not meet the rule.",
+    "CT-04": "The vendor's liability is capped at \"the fees paid by Customer in the 3 months before the claim,\" which is shorter than the required 12-month lookback (rule needs at least 12 months, fees paid or payable)."
+   }
+  },
+  {
+   "contract": "14-auto-renewal-and-assignment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-02",
+    "CT-05"
+   ],
+   "flagged": [
+    "CT-02",
+    "CT-05"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 15.9,
+   "cost_usd": 0.001566,
+   "explanations": {
+    "CT-02": "The contract renews automatically for three-year terms unless Customer gives notice of non-renewal \"at least 120 days before the end of the term,\" which exceeds the 60-day maximum notice the rule allows. Section 6's 30-day termination for convenience does not cure the non-renewal notice requirement.",
+    "CT-05": "Section 8 lets Vendor \"assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer,\" which directly contradicts the requirement that assignment or post-change-of-control continuation needs Larkfield's written consent."
+   }
+  },
+  {
+   "contract": "15-no-audit-slow-breach-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-07",
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-07",
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 14.9,
+   "cost_usd": 0.001543,
+   "explanations": {
+    "CT-07": "Section 10 states \"Customer has no right to audit or inspect Vendor's books, records or premises,\" which directly contradicts the rule that Larkfield may audit the vendor's relevant records once a year on reasonable notice.",
+    "DP-01": "Section 12 requires notice of a security breach affecting Customer data \"within 30 days after the end of its investigation,\" which is far longer than and tied to a different trigger than the rule's 24 hours from discovery.",
+    "PR-01": "Section 13 requires Customer to \"pay all invoices within 15 days of the invoice date,\" which is shorter than the net 45 days minimum required by PR-01."
+   }
+  },
+  {
+   "contract": "16-hard-termination-vendor-ip",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-03",
+    "CT-08"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-08"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 16.2,
+   "cost_usd": 0.00159,
+   "explanations": {
+    "CT-03": "Section 6 says \"Customer may terminate this Agreement only for Vendor's uncured material breach\" and \"Any other early termination requires payment of all fees for the remainder of the term,\" so Larkfield has no termination for convenience on 30 days' notice and faces full remaining fees instead of fees only for work delivered. The non-renewal right in [c:211] does not cover early termination.",
+    "CT-08": "Section 11 states \"Vendor owns all deliverables and all intellectual property in them\" and gives Customer only \"a limited, non-transferable licence to use deliverables during the term,\" so paid-for deliverables are not assigned to Larkfield. Section 8 on assignment restricts Vendor's assignment of the Agreement but does not transfer deliverable ownership."
+   }
+  },
+  {
+   "contract": "17-missing-law-and-audit",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-07"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-07"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 12.9,
+   "cost_usd": 0.001219,
+   "explanations": {
+    "CT-01": "No clause about this was found in the contract.",
+    "CT-07": "No clause about this was found in the contract."
+   }
+  },
+  {
+   "contract": "18-everything-wrong",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-02",
+    "CT-03",
+    "CT-04",
+    "CT-05",
+    "CT-06",
+    "CT-07",
+    "CT-08",
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-02",
+    "CT-03",
+    "CT-04",
+    "CT-05",
+    "CT-06",
+    "CT-07",
+    "CT-08",
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 15.9,
+   "cost_usd": 0.001726,
+   "explanations": {
+    "CT-01": "Section 4 states \"This Agreement is governed by the laws of the State of New York, and the courts of New York County have exclusive jurisdiction,\" which conflicts with the required Ontario governing law.",
+    "CT-02": "Automatic renewal is present, but the contract requires notice of non-renewal \"at least 120 days before the end of the term\", which exceeds the 60-day maximum allowed by the rule.",
+    "CT-03": "Section 6 says Customer may terminate \"only for Vendor's uncured material breach\" and any other early termination \"requires payment of all fees for the remainder of the term,\" so there is no 30-day convenience termination and a full-remainder penalty applies (rule requires 30 days' notice with no penalty beyond fees for work delivered).",
+    "CT-04": "The vendor's liability is capped at \"the fees paid by Customer in the 3 months before the claim,\" which is shorter than the required 12-month lookback (rule needs fees paid or payable in the 12 months before the claim).",
+    "CT-05": "Section 8 lets Vendor \"assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer,\" which directly contradicts the rule requiring Larkfield's written consent to assignment or continuation after a change of control.",
+    "CT-06": "Section 9 requires only \"commercial general liability insurance of CAD 500,000 per occurrence,\" which is below the CAD 2,000,000 per occurrence minimum the rule requires.",
+    "CT-07": "Section 10 states \"Customer has no right to audit or inspect Vendor's books, records or premises,\" directly contrary to the rule that Larkfield may audit relevant records once a year on reasonable notice.",
+    "CT-08": "Section 11 states \"Vendor owns all deliverables and all intellectual property in them\" and gives Customer only \"a limited, non-transferable licence to use deliverables during the term,\" so paid-for deliverables are not assigned to Larkfield as the rule requires.",
+    "DP-01": "Section 12 requires notice of a security breach affecting Customer data \"within 30 days after the end of its investigation,\" which is far longer than the 24-hour notice after discovery that the rule requires.",
+    "PR-01": "Section 13 says \"Customer will pay all invoices within 15 days of the invoice date,\" which is shorter than the net 45 days minimum the rule requires for undisputed invoices."
+   }
+  },
+  {
+   "contract": "19-only-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "PR-01"
+   ],
+   "flagged": [
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 15.0,
+   "cost_usd": 0.001473,
+   "explanations": {
+    "PR-01": "Section 13 says \"Customer will pay all invoices within 15 days of the invoice date,\" which is shorter than the net 45 days minimum required by PR-01."
+   }
+  },
+  {
+   "contract": "20-missing-breach-weak-insurance",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-06",
+    "DP-01"
+   ],
+   "flagged": [
+    "CT-06",
+    "DP-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 13.1,
+   "cost_usd": 0.001363,
+   "explanations": {
+    "CT-06": "Section 9 states \"Vendor maintains commercial general liability insurance of CAD 500,000 per occurrence,\" which is below the required CAD 2,000,000 per occurrence minimum.",
+    "DP-01": "No clause about this was found in the contract."
+   }
+  }
+ ]
+}

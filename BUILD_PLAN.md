@@ -213,15 +213,17 @@ cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 
 Do the batch tasks first, because results can take up to 24 hours.
 
-- [ ] `app/batch/jobs.py` and the `batch_jobs` table: submit, poll, fetch results by `custom_id`, retry failures
-- [ ] `POST /api/reviews/batch`; completed results enter the approval queue
-- [ ] Submit a 20-contract batch
-- [ ] `app/cache/answers.py` and the `answer_cache` table; cache verified answers only
-- [ ] Add `cache_control` on contract text and log `cached_tokens`
-- [ ] Measure cost and latency with each cache off and on; batch versus one-at-a-time cost
-- [ ] Tests: different role or corpus version misses the cache; partial batch failure is retried
+- [x] `app/batch/jobs.py` and the `batch_jobs` table: submit, poll, fetch results by `custom_id`, retry failures
+- [x] `POST /api/reviews/batch`; completed results enter the approval queue
+- [x] Submit a 20-contract batch (`evals/review/batch_run.py submit`; collect later with `collect`)
+- [x] `app/cache/answers.py` and the `answer_cache` table; cache verified answers only
+- [x] Add `cache_control` on the system message (not the contract text: each rule shows different excerpts, so they are not a shared prefix) and log `cached_tokens`
+- [x] Measure cost and latency with each cache off and on; batch versus one-at-a-time cost
+- [x] Tests: different role or corpus version misses the cache; partial batch failure is retried
 
 **Checkpoint:** a before-and-after table of real measurements.
+
+*Met on 2026-12-11 with the real model (`evals/cache_measure.py`, `evals/review/batch_run.py`; table in `docs/HOW_CACHING_AND_BATCH_WORK.md`): embedding cache 1 request to 0; answer cache 6 questions from $0.00333 and 20 s to $0 and 0.02 s; prompt cache 33 to 39% cheaper on a review and 20% on Ask, but no faster; a 20-contract batch cost $0.0164 against $0.0289 one at a time (43% less) and finished within 12 minutes. Single runs on small samples, so read times as rough. The batch retry path never fired in the real run.*
 
 **Be able to explain:** every part of the answer cache key, and why there is no similarity cache.
 

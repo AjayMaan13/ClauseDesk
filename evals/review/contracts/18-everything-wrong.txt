@@ -1,0 +1,42 @@
+SERVICES AGREEMENT
+
+This Agreement is between Larkfield Group ("Customer") and Everything Wrong Ltd. ("Vendor").
+
+1. Services
+Vendor will provide the services described in each statement of work, with reasonable skill and care.
+
+2. Confidentiality
+Each party will keep the other party's confidential information confidential and use it only to perform this Agreement.
+
+3. Notices
+Notices must be in writing and delivered to the contact address given on the signature page.
+
+4. Governing Law
+This Agreement is governed by the laws of the State of New York, and the courts of New York County have exclusive jurisdiction.
+
+5. Term and Renewal
+The term is one year. It renews automatically for further three-year terms unless Customer gives notice of non-renewal at least 120 days before the end of the term.
+
+6. Termination
+Customer may terminate this Agreement only for Vendor's uncured material breach. Any other early termination requires payment of all fees for the remainder of the term.
+
+7. Limitation of Liability
+Vendor's total liability under this Agreement is limited to the fees paid by Customer in the 3 months before the claim.
+
+8. Assignment
+Vendor may assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer.
+
+9. Insurance
+Vendor maintains commercial general liability insurance of CAD 500,000 per occurrence.
+
+10. Audit Rights
+Customer has no right to audit or inspect Vendor's books, records or premises.
+
+11. Ownership of Deliverables
+Vendor owns all deliverables and all intellectual property in them. Customer receives a limited, non-transferable licence to use deliverables during the term.
+
+12. Security Incidents
+Vendor will notify Customer of a security breach affecting Customer data within 30 days after the end of its investigation.
+
+13. Fees and Payment
+Customer will pay all invoices within 15 days of the invoice date.

@@ -35,7 +35,8 @@ def test_database(monkeypatch):
     setup_checkpointer()  # the tables that hold paused reviews
     with connect() as conn:
         conn.execute(
-            "TRUNCATE documents, chunks, embedding_cache, audit_events RESTART IDENTITY CASCADE"
+            "TRUNCATE documents, chunks, embedding_cache, audit_events, answer_cache, batch_jobs"
+            " RESTART IDENTITY CASCADE"
         )  # reviews, findings and approvals go with documents
         conn.execute("TRUNCATE checkpoints, checkpoint_blobs, checkpoint_writes")
 

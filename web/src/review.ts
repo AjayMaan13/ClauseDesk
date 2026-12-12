@@ -39,17 +39,22 @@ const ACTIONS: Record<string, string> = {
   review_approve: 'approved the draft',
   review_edit: 'edited and approved the draft',
   review_reject: 'rejected the review',
+  batch_submitted: 'sent a bulk review to the batch service',
+  batch_finished: 'bulk review finished',
+  batch_failed: 'bulk review failed',
 }
 
 /** One readable line for an audit row. */
 export function describeAudit(event: AuditEvent): string {
   const what = ACTIONS[event.action] ?? event.action
-  const id = event.detail.review_id ?? event.detail.document_id
+  const id = event.detail.review_id ?? event.detail.document_id ?? event.detail.batch_id
   const target = event.detail.review_id
     ? ` (review ${id})`
     : event.detail.document_id
       ? ` (document ${id})`
-      : ''
+      : event.detail.batch_id
+        ? ` (batch ${id})`
+        : ''
   return `${what}${target}`
 }
 

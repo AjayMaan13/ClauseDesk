@@ -1,0 +1,42 @@
+SERVICES AGREEMENT
+
+This Agreement is between Larkfield Group ("Customer") and Auto Renewal And Assignment Ltd. ("Vendor").
+
+1. Services
+Vendor will provide the services described in each statement of work, with reasonable skill and care.
+
+2. Confidentiality
+Each party will keep the other party's confidential information confidential and use it only to perform this Agreement.
+
+3. Notices
+Notices must be in writing and delivered to the contact address given on the signature page.
+
+4. Governing Law
+This Agreement is governed by the laws of the Province of Ontario and the federal laws of Canada applicable there.
+
+5. Term and Renewal
+The term is one year. It renews automatically for further three-year terms unless Customer gives notice of non-renewal at least 120 days before the end of the term.
+
+6. Termination
+Customer may terminate this Agreement for any reason on 30 days' written notice, and owes only the fees for work already delivered.
+
+7. Limitation of Liability
+Vendor's total liability under this Agreement is limited to the fees paid or payable by Customer in the 12 months before the claim.
+
+8. Assignment
+Vendor may assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer.
+
+9. Insurance
+Vendor maintains commercial general liability insurance of at least CAD 2,000,000 per occurrence and provides a certificate of insurance on request.
+
+10. Audit Rights
+Customer may audit Vendor's records relating to this Agreement once per year, on reasonable notice.
+
+11. Ownership of Deliverables
+All deliverables paid for by Customer are assigned to Customer on payment. Vendor keeps its pre-existing tools and grants Customer a licence to use any built into a deliverable.
+
+12. Security Incidents
+Vendor will notify Customer of any security breach affecting Customer data within 24 hours of discovering it.
+
+13. Fees and Payment
+Customer will pay undisputed invoices within 60 days of receipt.

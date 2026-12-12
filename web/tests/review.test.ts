@@ -51,6 +51,7 @@ test('audit rows are readable', () => {
   })
   assert.equal(describeAudit(event('review_approve', { review_id: 7 })), 'approved the draft (review 7)')
   assert.equal(describeAudit(event('document_uploaded', { document_id: 3 })), 'uploaded a contract (document 3)')
+  assert.equal(describeAudit(event('batch_finished', { batch_id: 2 })), 'bulk review finished (batch 2)')
   assert.equal(describeAudit(event('something_new', {})), 'something_new')
 })
 
