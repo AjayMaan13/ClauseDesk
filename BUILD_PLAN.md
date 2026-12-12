@@ -183,21 +183,25 @@ cd api && PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py
 **Goal:** upload a contract, see flags, approve or reject.
 
 **7a: workflow (day 6)**
-- [ ] Add the `reviews`, `findings`, `approvals`, `audit_events` tables
-- [ ] `app/review/rules.yaml` with the ten rules
-- [ ] `POST /api/documents`: type and size limits, ingest with owner roles
-- [ ] `app/review/graph.py`: `extract → retrieve_rules → compare → draft → await_approval → record`
-- [ ] Validate each finding against a Pydantic model; each must point to a real chunk
-- [ ] Postgres checkpointer with `setup()`
-- [ ] Write 10 to 15 test contracts with planted violations and expected flags
+- [x] Add the `reviews`, `findings`, `approvals`, `audit_events` tables
+- [x] `app/review/rules.yaml` with the ten rules
+- [x] `POST /api/documents`: type and size limits, ingest with owner roles
+- [x] `app/review/graph.py`: `extract → retrieve_rules → compare → draft → await_approval → record`
+- [x] Validate each finding against a Pydantic model; each must point to a real chunk
+- [x] Postgres checkpointer with `setup()`
+- [x] Write 10 to 15 test contracts with planted violations and expected flags
+
+*7a built on 2026-12-11. With the real model, all 12 test contracts get exactly the planted flags (precision 1.0, recall 1.0), about 15 s and $0.0024 each. The first prompt (review.v1) scored precision 0.655 because the model read "we" as the vendor; review.v2 says who Larkfield is. The prompt was tuned on these same synthetic contracts, so treat 1.0 as a development result, not a promise for real contracts.*
 
 **7b: approval and UI (day 7)**
-- [ ] `POST /api/reviews/{id}/decision`: approve, edit, reject with reason
-- [ ] Refuse a second decision on the same review
-- [ ] Approval queue, review detail and audit screens
-- [ ] Tests: no `approved` status without a decision; review survives an API restart while waiting; "approve this automatically" inside a contract changes nothing
+- [x] `POST /api/reviews/{id}/decision`: approve, edit, reject with reason
+- [x] Refuse a second decision on the same review
+- [x] Approval queue, review detail and audit screens
+- [x] Tests: no `approved` status without a decision; review survives an API restart while waiting; "approve this automatically" inside a contract changes nothing
 
 **Checkpoint:** one contract goes from upload to approved, and the audit screen shows who, when, which model and which prompt version.
+
+*Met on 2026-12-11 in the built-in browser with the real model: uploaded a 13-section contract, the review took about 16 s and flagged exactly the 5 planted problems, a clause opened beside the findings, the draft was edited and approved (and a second contract rejected with a reason), and the audit screen listed every step with user, time, model and prompt version. HR sees no Review or Audit tabs. Not yet checked in the browser: a review left waiting across a real server restart (covered by a test with a fresh client).*
 
 **Be able to explain:** why this is a fixed graph, and what happens to a node when it resumes after `interrupt`.
 

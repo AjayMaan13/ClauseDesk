@@ -1,0 +1,69 @@
+# The ten contract rules. They mirror data/policies/vendor-contract-standards.md,
+# and a test fails if the ids drift apart.
+#
+#   id          the rule's identifier, used in findings
+#   text        the rule in one sentence (shown to the reviewer and to the model)
+#   severity    high | medium | low
+#   query       what to search the contract for (wording close to how contracts say it)
+#   if_missing  what it means if the contract has NO relevant clause:
+#                 flag = a problem a person must look at
+#                 ok   = fine (for example, no auto-renewal means nothing to opt out of)
+- id: CT-01
+  text: The agreement is governed by the laws of Ontario.
+  severity: medium
+  query: governing law and jurisdiction of the agreement
+  if_missing: flag
+
+- id: CT-02
+  text: Automatic renewal is allowed only if we can opt out by giving 60 days' notice or less.
+  severity: high
+  query: automatic renewal of the term and notice of non-renewal
+  if_missing: ok
+
+- id: CT-03
+  text: We may terminate for convenience on 30 days' notice, with no penalty beyond fees for work delivered.
+  severity: medium
+  query: termination for convenience without cause by the customer
+  if_missing: flag
+
+- id: CT-04
+  text: If the vendor's liability is capped, the cap is at least the fees paid or payable in the 12 months before the claim.
+  severity: high
+  query: limitation and cap on liability
+  if_missing: ok
+
+- id: CT-05
+  text: The vendor may not assign the agreement or continue it after a change of control without our written consent.
+  severity: medium
+  query: assignment of the agreement and change of control
+  if_missing: flag
+
+- id: CT-06
+  text: The vendor holds commercial general liability insurance of at least CAD 2,000,000 per occurrence.
+  severity: medium
+  query: vendor insurance coverage and certificate of insurance
+  if_missing: flag
+
+- id: CT-07
+  text: We may audit the vendor's relevant records once a year on reasonable notice.
+  severity: low
+  query: audit rights and inspection of vendor records
+  if_missing: flag
+
+- id: CT-08
+  text: Deliverables we pay for are assigned to us.
+  severity: high
+  query: ownership of deliverables and intellectual property assignment
+  if_missing: flag
+
+- id: DP-01
+  text: The vendor notifies us of a security breach affecting our data within 24 hours of discovering it.
+  severity: high
+  query: notification of a security breach or data incident
+  if_missing: flag
+
+- id: PR-01
+  text: We pay undisputed invoices on terms of net 45 days or longer.
+  severity: low
+  query: payment terms and invoice due date
+  if_missing: flag

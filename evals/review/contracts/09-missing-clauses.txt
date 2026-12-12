@@ -1,0 +1,30 @@
+SERVICES AGREEMENT
+
+This Agreement is between Larkfield Group ("Customer") and Missing Clauses Ltd. ("Vendor").
+
+1. Services
+Vendor will provide the services described in each statement of work, with reasonable skill and care.
+
+2. Confidentiality
+Each party will keep the other party's confidential information confidential and use it only to perform this Agreement.
+
+3. Notices
+Notices must be in writing and delivered to the contact address given on the signature page.
+
+4. Term and Renewal
+The term is one year. It renews automatically for further one-year terms unless Customer gives notice of non-renewal at least 30 days before the end of the term.
+
+5. Limitation of Liability
+Vendor's total liability under this Agreement is limited to the fees paid or payable by Customer in the 12 months before the claim.
+
+6. Assignment
+Vendor may not assign this Agreement, and may not continue it after a change of control, without Customer's prior written consent.
+
+7. Audit Rights
+Customer may audit Vendor's records relating to this Agreement once per year, on reasonable notice.
+
+8. Ownership of Deliverables
+All deliverables paid for by Customer are assigned to Customer on payment. Vendor keeps its pre-existing tools and grants Customer a licence to use any built into a deliverable.
+
+9. Fees and Payment
+Customer will pay undisputed invoices within 60 days of receipt.

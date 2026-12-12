@@ -6,6 +6,7 @@ matter). PDFs cannot hold that, so it goes in a side file: leave.pdf.yaml.
 """
 
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 from typing import Literal
 
@@ -105,3 +106,32 @@ def parse_file(path: Path, source_path: str) -> ParsedDocument:
         raise IngestError(f"{path.name}: no text found")
 
     return ParsedDocument(source_path, metadata, pages, markdown=suffix == ".md")
+
+
+MAX_UPLOAD_PAGES = 300
+
+
+def parse_upload(filename: str, data: bytes, source_path: str, metadata: Metadata) -> ParsedDocument:
+    """Read an uploaded contract. Unlike parse_file, the metadata is supplied by
+    the server (who may read it is NOT the uploader's choice), and nothing is read
+    from the file but its text."""
+    suffix = Path(filename).suffix.lower()
+    if suffix not in SUPPORTED:
+        raise IngestError("unsupported file type (use .pdf, .txt or .md)")
+
+    try:
+        if suffix == ".pdf":
+            reader = PdfReader(BytesIO(data))
+            if len(reader.pages) > MAX_UPLOAD_PAGES:
+                raise IngestError(f"more than {MAX_UPLOAD_PAGES} pages")
+            pages = [Page(n, page.extract_text() or "") for n, page in enumerate(reader.pages, 1)]
+        else:
+            pages = [Page(None, data.decode("utf-8-sig").replace("\r\n", "\n"))]
+    except IngestError:
+        raise
+    except Exception as error:  # an upload is untrusted: any failure to read it means "reject"
+        raise IngestError(f"cannot read the file: {type(error).__name__}") from error
+
+    if not any(page.text.strip() for page in pages):
+        raise IngestError("no text found in the file")
+    return ParsedDocument(source_path, metadata, pages, markdown=False)

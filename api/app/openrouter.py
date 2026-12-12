@@ -199,7 +199,7 @@ class ChatReply:
 class OpenRouterChat(OpenRouterClient):
     model = CHAT_MODEL
 
-    def _chat_body(self, messages: list[dict], tools: list[dict], tool_choice: str) -> dict:
+    def _chat_body(self, messages: list[dict], tools: list[dict], tool_choice: str | dict) -> dict:
         return {
             "model": self.model,
             "messages": messages,
@@ -208,7 +208,9 @@ class OpenRouterChat(OpenRouterClient):
             "max_tokens": 1000,
         }
 
-    def chat(self, messages: list[dict], tools: list[dict], tool_choice: str = "auto") -> ChatReply:
+    def chat(
+        self, messages: list[dict], tools: list[dict], tool_choice: str | dict = "auto"
+    ) -> ChatReply:
         """Send the conversation, wait for the whole reply. (The app uses stream() instead.)"""
         data = self._post("/chat/completions", self._chat_body(messages, tools, tool_choice))
         try:

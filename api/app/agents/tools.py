@@ -60,7 +60,7 @@ class ThresholdArgs(BaseModel):
     amount_cad: float = Field(gt=0, allow_inf_nan=False)
 
 
-def _tool(name: str, description: str, args: type[BaseModel]) -> dict:
+def tool_definition(name: str, description: str, args: type[BaseModel]) -> dict:
     """Describe a tool to the model in the format the API expects."""
     return {
         "type": "function",
@@ -73,14 +73,14 @@ def _tool(name: str, description: str, args: type[BaseModel]) -> dict:
 
 
 DEFINITIONS = [  # sent to the model on every call
-    _tool(
+    tool_definition(
         "search_documents",
         "Search company documents. source is 'policies' for company rules or"
         " 'contracts' for the text of particular agreements.",
         SearchArgs,
     ),
-    _tool("get_section", "Read the whole section around a search result.", SectionArgs),
-    _tool(
+    tool_definition("get_section", "Read the whole section around a search result.", SectionArgs),
+    tool_definition(
         "check_approval_threshold",
         "Who must approve a purchase of this total value in CAD, and what else is required.",
         ThresholdArgs,
