@@ -492,3 +492,16 @@ def test_the_new_endpoints_check_login_and_role(api, started):
         assert getattr(client, method)(url, headers=login("harper"), **kwargs).status_code == 403
     missing = client.post("/api/reviews/9999/decision", json={"decision": "approve"}, headers=login("lee"))
     assert missing.status_code == 404
+
+
+def test_reviews_interrupted_by_a_restart_are_marked_failed_but_waiting_ones_are_not(conn, embedder, review):
+    waiting = review("04-low-liability-cap")  # paused for a person: must be left alone
+    data = (CONTRACT_DIR / "01-clean.txt").read_bytes()
+    document_id = ingest_upload(conn, "c.txt", data, embedder)
+    interrupted = service.start_review(conn, document_id, "legal", "lee", FakeChat())  # never run: as if killed
+
+    assert store.fail_interrupted(conn) == 1
+    assert store.get_review(conn, interrupted, "legal")["status"] == "failed"
+    assert "restarted" in store.get_review(conn, interrupted, "legal")["error"]
+    assert store.get_review(conn, waiting, "legal")["status"] == "awaiting_approval"
+    assert store.fail_interrupted(conn) == 0  # nothing left to do

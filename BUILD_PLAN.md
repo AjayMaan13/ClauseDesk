@@ -233,15 +233,16 @@ Do the batch tasks first, because results can take up to 24 hours.
 
 **Goal:** someone else can judge the project in five minutes.
 
-- [ ] `evals/attacks.jsonl`: 20 attacks and 10 harmless look-alikes
-- [ ] Extend `run.py`: groundedness, citation validity, tool choice, flag precision and recall, block rates, latency, cost
+- [x] `evals/attacks.jsonl`: 20 attacks and 10 harmless look-alikes
+- [x] Extend the evals: groundedness, cited-section check, tool choice, flag precision and recall, block rates, latency, cost (`evals/answers.py` and `evals/attacks.py`, beside the existing `run.py` and `review/run.py`)
 - [ ] Hand-check 20 judge verdicts and report the agreement
-- [ ] Record fixtures; `.github/workflows/ci.yml` runs tests and the eval gate with a `pgvector` service and no API key
-- [ ] Deploy to Azure (README §10); set the key as a secret; add a login limit or spend cap so a public demo cannot drain credit
-- [ ] `docs/runbook.md`: how to tell it is broken and what to do
-- [ ] One incident drill (for example a wrong OpenRouter key): what happened, impact, fix
-- [ ] `docs/decisions/`: the five decisions in README §11
-- [ ] Rewrite the README opening: what it does, screenshot, results table, limits; remove "not built yet" only for what works
+- [x] `.github/workflows/ci.yml` runs tests and the eval gate with a `pgvector` service and no API key (no recorded fixtures: the gate reads committed real-model result files instead; see README §9)
+- [x] A login limit and a daily spend cap, so a public demo cannot drain credit; one image holding the API and the web app; `/health/model`
+- [ ] Deploy to Azure (README §10) and set the key as a secret. **Needs the owner's Azure account**; the image, the runbook's first-deploy steps and the health checks are ready
+- [x] `docs/runbook.md`: how to tell it is broken and what to do
+- [x] One incident drill (for example a wrong OpenRouter key): what happened, impact, fix
+- [x] `docs/decisions/`: the five decisions in README §11
+- [x] Rewrite the README opening: status, generated results table, limits (no screenshot: needs a manual capture)
 - [ ] Record a two-minute demo
 
 **Checkpoint:** CI is green, the live URL works in a private window, and every number in the README comes from a committed result file.

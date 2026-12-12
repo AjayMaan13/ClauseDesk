@@ -280,3 +280,9 @@ def test_the_batch_endpoints_check_login_role_and_input(conn, embedder, api):
     assert client.get("/api/batches/1", headers=login("harper")).status_code == 403
     assert client.get("/api/batches/999", headers=login("lee")).status_code == 404
     assert client.post("/api/batches/999/refresh", headers=login("lee")).status_code == 404
+
+
+def test_a_restart_does_not_fail_reviews_that_are_waiting_for_a_batch(conn, embedder, batched):
+    job_id, review_ids, batch, chat = batched("04-low-liability-cap")
+    assert store.fail_interrupted(conn) == 0
+    assert store.get_review(conn, review_ids[0], "legal")["status"] == "processing"

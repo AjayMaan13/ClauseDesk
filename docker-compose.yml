@@ -12,7 +12,9 @@ services:
       interval: 3s
       retries: 20
   api:
-    build: ./api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
     env_file: .env
     environment:
       DATABASE_URL: postgresql://clausedesk:clausedesk-local@db:5432/clausedesk

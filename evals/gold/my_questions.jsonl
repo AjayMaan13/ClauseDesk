@@ -36,3 +36,20 @@
 # Check your lines for typos, free and with no API key (from api/):
 #   PYTHONPATH=. uv run --env-file ../.env python ../evals/run.py --methods keyword
 # ---------------------------------- yours below ------------------------------
+# Written by Claude Sonnet 5.5 at the owner's request (not by the owner), from the policy text and
+# CUAD's expert labels, BEFORE looking at any search result. Not tuned on; reported as group "mine".
+{"id": "m01", "role": "procurement", "question": "I want a SaaS tool at 18k a year, but we can't cancel for two years. Who has to approve it and what else do I need?", "relevant": [{"doc": "purchasing-approval-policy", "section": "Approval thresholds"}, {"doc": "purchasing-approval-policy", "section": "Software and cloud services"}]}
+{"id": "m02", "role": "procurement", "question": "Can I just put a $1,200 annual software license on my corporate card?", "relevant": [{"doc": "corporate-card-policy", "section": "Permitted use"}]}
+{"id": "m03", "role": "hr", "question": "What happens if I'm late matching my card receipts two months in a row?", "relevant": [{"doc": "corporate-card-policy", "section": "Monthly reconciliation"}]}
+{"id": "m04", "role": "procurement", "question": "How long do I have to keep my expense receipts and card statements?", "relevant": [{"doc": "records-retention-schedule", "section": "Expense and card records"}]}
+{"id": "m05", "role": "hr", "question": "How long can we keep the application of a candidate we didn't hire?", "relevant": [{"doc": "records-retention-schedule", "section": "Employee files"}]}
+{"id": "m06", "role": "legal", "question": "We have a litigation hold on a contract folder. Do the automatic deletion rules still apply to it?", "relevant": [{"doc": "records-retention-schedule", "section": "Legal holds"}]}
+{"id": "m07", "role": "procurement", "question": "I'm booking a 4-hour flight. Can I fly premium economy?", "relevant": [{"doc": "travel-and-expense-policy", "section": "Booking travel"}]}
+{"id": "m08", "role": "hr", "question": "Can a manager sign off a 3,000 dollar expense claim by themselves?", "relevant": [{"doc": "travel-and-expense-policy", "section": "Approving expense claims"}]}
+{"id": "m09", "role": "hr", "question": "A contractor's last day is Friday. When do they lose system access and how soon must the laptop come back?", "relevant": [{"doc": "contractor-engagement-policy", "section": "Access and offboarding"}]}
+{"id": "m10", "role": "procurement", "question": "If I place three orders of 4,000 each with the same supplier over two months for the same project, do they count as separate purchases?", "relevant": [{"doc": "purchasing-approval-policy", "section": "Splitting purchases"}, {"doc": "purchasing-approval-policy", "section": "Approval thresholds"}]}
+{"id": "m11", "role": "legal", "question": "A vendor will only sign if we allow 48 hours to report a security breach. Is that acceptable?", "relevant": [{"doc": "vendor-contract-standards", "section": "Breach notification (DP-01)"}, {"doc": "negotiation-playbook", "section": "Breach notification fallback (DP-01)"}]}
+{"id": "m12", "role": "legal", "question": "Can either party to the Sibannac strategic alliance agreement walk away without a reason, and how much warning is needed?", "relevant": [{"contract": "SIBANNAC,INC_12_04_2017-EX-2.1-Strategic Alliance Agreement", "category": "Termination For Convenience"}]}
+{"id": "m13", "role": "procurement", "question": "How much written notice does the Pelican Delivers development agreement need to end it for any reason?", "relevant": [{"contract": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2", "category": "Termination For Convenience"}]}
+{"id": "m14", "role": "hr", "question": "How many sick days can I use to look after my sick child?", "kind": "unanswerable"}
+{"id": "m15", "role": "legal", "question": "What is the top of the salary band for a Manager?", "kind": "forbidden", "forbidden": "compensation-guidelines"}

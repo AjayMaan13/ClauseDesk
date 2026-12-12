@@ -36,6 +36,7 @@ from app.agents.ask_graph import AskResult, ask_events
 from app.cache.embeddings import CachedEmbedder
 from app.config import settings
 from app.db import connect
+from app.limits import record_spend
 from app.openrouter import (
     OpenRouterBatch,
     OpenRouterChat,
@@ -107,7 +108,7 @@ def _finish(conn, role: str, result: AskResult, started: float) -> Iterator[str]
     )
 
 
-def event_stream(question: str, role: str, models: Models) -> Iterator[str]:
+def event_stream(question: str, role: str, models: Models, user: str = "unknown") -> Iterator[str]:
     """All SSE messages for one question. The role comes from the login token."""
     started = time.perf_counter()
     try:
@@ -118,6 +119,8 @@ def event_stream(question: str, role: str, models: Models) -> Iterator[str]:
                 conn, question, role, models.chat, embedder, models.reranker
             ):
                 if name == "result":
+                    spent = sum(e["cost"] or 0 for e in data.trace if e["type"] == "model")
+                    record_spend(conn, user, "ask", spent)  # counts toward the daily budget
                     yield from _finish(conn, role, data, started)
                 else:
                     yield _frame(name, data)

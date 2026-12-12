@@ -6,6 +6,7 @@ together, a `with conn.transaction()` block makes them all-or-nothing.
 
 import json
 
+from app.limits import record_spend
 from app.review.schemas import Decision
 
 
@@ -62,6 +63,7 @@ def save_results(conn, review_id: int, findings: list[dict], draft: str, totals:
             " RETURNING created_by, model, prompt_version",
             (draft, review_id),
         ).fetchone()
+        record_spend(conn, user, "review", totals["cost"])  # counts toward the daily budget
         audit(
             conn,
             user,
@@ -112,6 +114,24 @@ def mark_failed(conn, review_id: int, error: str) -> None:
             (error[:500], review_id),
         ).fetchone()[0]
         audit(conn, user, "review_failed", {"review_id": review_id})
+
+
+def fail_interrupted(conn) -> int:
+    """Mark reviews that were running when the server stopped as failed. Returns how many.
+
+    A review runs in a background task inside the server process, so a restart kills
+    it and nothing would ever finish it. Reviews that belong to a batch are skipped:
+    they are waiting for OpenRouter, not for this process. Run this once at startup.
+    This assumes ONE server process; with several, a restart of one would fail a
+    review the other is still running.
+    """
+    rows = conn.execute(
+        "SELECT id FROM reviews WHERE status = 'processing' AND id NOT IN"
+        " (SELECT unnest(review_ids) FROM batch_jobs WHERE status IN ('preparing', 'submitted', 'finishing'))"
+    ).fetchall()
+    for (review_id,) in rows:
+        mark_failed(conn, review_id, "the server restarted while this review was running; upload it again")
+    return len(rows)
 
 
 def get_review(conn, review_id: int, role: str) -> dict | None:

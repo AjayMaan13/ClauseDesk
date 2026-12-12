@@ -127,3 +127,15 @@ CREATE TABLE IF NOT EXISTS batch_requests (
   retried      boolean NOT NULL DEFAULT false,  -- asked again, one request, after it failed
   UNIQUE (batch_job_id, custom_id)
 );
+
+-- Spend limit (Phase 9) -------------------------------------------------------
+
+-- Every model call that costs money adds a line, so a public demo can be capped.
+CREATE TABLE IF NOT EXISTS usage_log (
+  id       bigserial PRIMARY KEY,
+  at       timestamptz NOT NULL DEFAULT now(),
+  user_id  text NOT NULL,
+  kind     text NOT NULL,          -- 'ask' or 'review'
+  cost_usd numeric NOT NULL
+);
+CREATE INDEX IF NOT EXISTS usage_log_at ON usage_log (at);

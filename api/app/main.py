@@ -1,16 +1,22 @@
 import logging
+import os
+import pathlib
+import time
 from contextlib import asynccontextmanager
 
 import psycopg
 from typing import Annotated, Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Path, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Path, Request, UploadFile
 from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import iterate_in_threadpool
 
 from app import auth
+from app.config import settings
 from app.batch import jobs
+from app.limits import login_limiter, over_budget
 from app.cache.embeddings import CachedEmbedder
 from app.db import apply_schema, connect
 from app.ingest.parse import IngestError
@@ -29,6 +35,10 @@ logger = logging.getLogger("uvicorn.error")
 async def lifespan(app: FastAPI):
     apply_schema()
     setup_checkpointer()  # the tables that hold paused reviews
+    with connect() as conn:
+        conn.autocommit = True
+        if failed := store.fail_interrupted(conn):
+            logger.warning("marked %s interrupted review(s) as failed", failed)
     yield
 
 
@@ -50,6 +60,32 @@ def health():
     return {"ok": True}
 
 
+MODEL_CHECK_SECONDS = 60
+_model_check: dict = {"at": 0.0, "ok": False}
+
+
+@app.get("/health/model")
+def health_model(models: Models = Depends(get_models)):
+    """Healthy only if the model service accepts our key: one tiny embedding request.
+
+    /health cannot tell: a wrong key or an empty OpenRouter balance leaves the
+    database fine while every question fails. The answer is remembered for a
+    minute, so a monitor (or a stranger) calling this often cannot run up cost.
+    """
+    now = time.monotonic()
+    if now - _model_check["at"] > MODEL_CHECK_SECONDS:
+        try:
+            models.embedder.embed(["health check"])
+            _model_check["ok"] = True
+        except Exception:
+            logger.exception("health check: model service unavailable")
+            _model_check["ok"] = False
+        _model_check["at"] = now
+    if not _model_check["ok"]:
+        return JSONResponse({"ok": False}, status_code=503)
+    return {"ok": True}
+
+
 # --- login and citations -----------------------------------------------------
 
 
@@ -58,10 +94,32 @@ class Login(BaseModel):
     password: str = Field(max_length=256)
 
 
+def client_address(request: Request) -> str:
+    """Who is asking, for the login limit. Only believe X-Forwarded-For behind our own proxy."""
+    if settings.trust_proxy and (forwarded := request.headers.get("x-forwarded-for")):
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
 @app.post("/api/login")
-def login(body: Login):
-    token, user = auth.login(body.username, body.password)
+def login(body: Login, request: Request):
+    client = client_address(request)
+    if login_limiter.blocked(client):
+        raise HTTPException(429, "too many wrong passwords; try again in a few minutes")
+    try:
+        token, user = auth.login(body.username, body.password)
+    except HTTPException as error:
+        if error.status_code == 401:  # a wrong guess counts; "not configured" does not
+            login_limiter.record_failure(client)
+        raise
     return {"token": token, "role": user.role}
+
+
+def require_budget() -> None:
+    """Refuse new model work once the daily spend limit is used up (see limits.py)."""
+    with connect() as conn:
+        if over_budget(conn):
+            raise HTTPException(429, "the daily demo budget is used up; try again tomorrow")
 
 
 @app.get("/api/chunks/{chunk_id}")
@@ -100,7 +158,8 @@ async def ask(
 
     The role comes from the login token, never from the request body.
     """
-    events = event_stream(body.question, user.role, models)
+    require_budget()
+    events = event_stream(body.question, user.role, models, user.name)
 
     async def stream():
         try:
@@ -167,6 +226,7 @@ def start_review(
 ):
     """Start a review. It takes a while, so this returns at once; poll GET /api/reviews/{id}."""
     require_reviewer(user)
+    require_budget()
     with connect() as conn:
         conn.autocommit = True
         review_id = service.start_review(conn, body.document_id, user.role, user.name, models.chat)
@@ -214,6 +274,7 @@ def start_batch(
     up to 24 hours; finished reviews then wait in the approval queue like any other.
     Only public or synthetic contracts are accepted."""
     require_reviewer(user)
+    require_budget()
     with connect() as conn:
         conn.autocommit = True
         try:
@@ -312,3 +373,11 @@ def audit_trail(user: auth.User = Depends(auth.current_user)):
     require_reviewer(user)
     with connect() as conn:
         return store.list_audit(conn)
+
+
+# --- the web app ----------------------------------------------------------------
+# In the Docker image the built web app sits next to the API, so one container serves
+# both. This is the LAST route on purpose: every /api path above is matched first.
+WEB_DIST = pathlib.Path(os.environ.get("WEB_DIST", ""))
+if os.environ.get("WEB_DIST") and WEB_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
