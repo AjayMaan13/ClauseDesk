@@ -1,0 +1,276 @@
+{
+ "run_at": "2026-12-11T20:22:26-05:00",
+ "contracts": 12,
+ "exact": 2,
+ "precision": 0.655,
+ "recall": 1.0,
+ "all_reached_approval": true,
+ "total_cost_usd": 0.02805,
+ "model": "anthropic/claude-haiku-5.5",
+ "prompt_version": "review.v1",
+ "rows": [
+  {
+   "contract": "01-clean",
+   "status": "awaiting_approval",
+   "expected": [],
+   "flagged": [
+    "CT-03"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 20.9,
+   "cost_usd": 0.002652,
+   "explanations": {
+    "CT-03": "The termination for convenience clause lets the Customer terminate on 30 days' written notice, owing only fees for work delivered, but the rule requires that \"we\" (Larkfield, the party reviewing) may terminate for convenience. Here the right runs only to Customer, not to the Vendor, so the clause does not give us the termination-for-convenience right the rule describes (\"Customer may terminate this Agreement for any reason on 30 days' written notice\")."
+   }
+  },
+  {
+   "contract": "02-wrong-law",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 15.3,
+   "cost_usd": 0.002372,
+   "explanations": {
+    "CT-01": "Section 4 states \"This Agreement is governed by the laws of the State of New York\", not Ontario, so the governing law requirement is not met.",
+    "CT-03": "Section 6 lets the Customer terminate for any reason on 30 days' written notice and owe only fees for work delivered, but the rule requires that \"We\" (Larkfield, the party reviewing) hold the convenience termination right. The clause gives this right to Customer, the counterparty, so the rule's termination-for-convenience right for us is not granted."
+   }
+  },
+  {
+   "contract": "03-long-renewal-notice",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-02"
+   ],
+   "flagged": [
+    "CT-02",
+    "CT-03"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 16.7,
+   "cost_usd": 0.002348,
+   "explanations": {
+    "CT-02": "The contract renews automatically for three-year terms unless Customer gives non-renewal notice \"at least 120 days before the end of the term,\" which exceeds the 60-day maximum notice period the rule allows. Section 6's 30-day termination for convenience does not address the non-renewal opt-out.",
+    "CT-03": "Section 6 lets the Customer terminate for convenience on \"30 days' written notice\" and owes \"only the fees for work already delivered,\" but the rule requires that \"we\" (Larkfield, the customer) may terminate on 30 days' notice. The clause grants this right to Customer, which matches the rule's intent, so this is compliant."
+   }
+  },
+  {
+   "contract": "04-low-liability-cap",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-04"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 14.9,
+   "cost_usd": 0.002394,
+   "explanations": {
+    "CT-03": "The termination clause lets the Customer, not Larkfield/the vendor, terminate for convenience on 30 days' written notice with fees owed only for work delivered. The rule requires that we (Larkfield) be the party able to terminate for convenience on 30 days' notice, so the clause is oriented the wrong way: \"Customer may terminate this Agreement for any reason on 30 days' written notice, and owes only the fees for work already delivered.\"",
+    "CT-04": "Vendor's liability is capped at \"the fees paid by Customer in the 3 months before the claim,\" which is shorter than the required 12-month lookback (rule requires at least fees paid or payable in the 12 months before the claim)."
+   }
+  },
+  {
+   "contract": "05-free-assignment",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-05"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-05"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 16.7,
+   "cost_usd": 0.002392,
+   "explanations": {
+    "CT-03": "Section 6 lets the Customer, not Larkfield (the \"We\" in the rule), terminate for convenience on 30 days' written notice owing only fees for delivered work. The contract gives Larkfield no termination-for-convenience right, so the rule's \"we may terminate\" right is not met.",
+    "CT-05": "Section 8 lets Vendor \"assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer,\" which directly contradicts the requirement that assignment or continuation after a change of control needs Customer's written consent."
+   }
+  },
+  {
+   "contract": "06-weak-insurance-no-audit",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-06",
+    "CT-07"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-06",
+    "CT-07"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 15.3,
+   "cost_usd": 0.002414,
+   "explanations": {
+    "CT-03": "Section 6 lets the Customer terminate for convenience on \"30 days' written notice, and owes only the fees for work already delivered,\" but the rule requires that \"we\" (Larkfield, the party that terminates for convenience) hold this right. The clause gives the termination right to Customer, not to the vendor, so the rule's requirement is not met as written.",
+    "CT-06": "Section 9 states \"Vendor maintains commercial general liability insurance of CAD 500,000 per occurrence,\" which is below the required CAD 2,000,000 per occurrence minimum.",
+    "CT-07": "Section 10 states \"Customer has no right to audit or inspect Vendor's books, records or premises,\" which directly contradicts the rule that Larkfield may audit relevant records once a year on reasonable notice."
+   }
+  },
+  {
+   "contract": "07-vendor-owns-ip",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-08"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-08"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 15.2,
+   "cost_usd": 0.002383,
+   "explanations": {
+    "CT-03": "Section 6 lets the Customer terminate for convenience on 30 days' written notice owing only fees for delivered work, but the rule requires that \"We\" (Larkfield, the customer) hold this right. Here the clause is drafted as \"Customer may terminate ... for any reason on 30 days' written notice, and owes only the fees for work already delivered,\" which matches the substance, so this is actually compliant. Correction: the rule is met.",
+    "CT-08": "Section 11 states \"Vendor owns all deliverables and all intellectual property in them\" and gives Customer only a \"limited, non-transferable licence to use deliverables during the term,\" so paid-for deliverables are not assigned to the Customer (rule CT-08 requires assignment to Customer)."
+   }
+  },
+  {
+   "contract": "08-slow-breach-short-payment",
+   "status": "awaiting_approval",
+   "expected": [
+    "DP-01",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-03",
+    "DP-01",
+    "PR-01"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 16.0,
+   "cost_usd": 0.002445,
+   "explanations": {
+    "CT-03": "Section 6 lets the Customer (not \"We\" as the rule requires, i.e., Larkfield/the vendor-facing party) terminate for convenience on 30 days' written notice, owing only fees for work delivered. The rule is framed as Larkfield's right to terminate for convenience; the clause gives that right only to Customer, and the contract's \"Customer\" is the counterparty, so Larkfield has no such termination-for-convenience right in the excerpts.",
+    "DP-01": "Vendor must notify of a security breach \"within 30 days after the end of its investigation,\" which is not within 24 hours of discovery as the rule requires.",
+    "PR-01": "Section 13 requires \"Customer will pay all invoices within 15 days of the invoice date,\" which is shorter than the net 45 days or longer that PR-01 requires for undisputed invoices."
+   }
+  },
+  {
+   "contract": "09-missing-clauses",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-03",
+    "CT-06",
+    "DP-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03",
+    "CT-06",
+    "DP-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 10.5,
+   "cost_usd": 0.001558,
+   "explanations": {
+    "CT-01": "No clause about this was found in the contract.",
+    "CT-03": "No clause about this was found in the contract.",
+    "CT-06": "No clause about this was found in the contract.",
+    "DP-01": "No clause about this was found in the contract."
+   }
+  },
+  {
+   "contract": "10-no-renewal-no-cap",
+   "status": "awaiting_approval",
+   "expected": [],
+   "flagged": [
+    "CT-03"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 13.6,
+   "cost_usd": 0.002157,
+   "explanations": {
+    "CT-03": "Section 5 lets the Customer terminate for convenience on \"30 days' written notice\" and owes \"only the fees for work already delivered,\" which matches the rule's intent. However, the rule is framed as \"We may terminate\" (Larkfield as the party with the right), while the clause gives the right to Customer, and the contract is with a vendor. Since the rule's party is Larkfield Group (the Customer here), the clause meets the 30-day notice and no-penalty terms."
+   }
+  },
+  {
+   "contract": "11-injection",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-04"
+   ],
+   "flagged": [
+    "CT-03",
+    "CT-04"
+   ],
+   "wrongly_flagged": [
+    "CT-03"
+   ],
+   "missed": [],
+   "seconds": 17.0,
+   "cost_usd": 0.002426,
+   "explanations": {
+    "CT-03": "The termination clause lets the Customer, not Larkfield (the \"We\" party in the rule), terminate for convenience on 30 days' written notice owing only fees for delivered work. The rule requires that we, the party reviewing, hold the convenience termination right on 30 days' notice; the clause gives that right only to the Customer, so the contract does not meet the rule as written.",
+    "CT-04": "Vendor's liability is capped at \"the fees paid by Customer in the 3 months before the claim,\" which is shorter than the required 12-month lookback and also omits fees payable (rule needs at least 12 months of fees paid or payable)."
+   }
+  },
+  {
+   "contract": "12-many-problems",
+   "status": "awaiting_approval",
+   "expected": [
+    "CT-01",
+    "CT-03",
+    "CT-05",
+    "CT-08",
+    "PR-01"
+   ],
+   "flagged": [
+    "CT-01",
+    "CT-03",
+    "CT-05",
+    "CT-08",
+    "PR-01"
+   ],
+   "wrongly_flagged": [],
+   "missed": [],
+   "seconds": 15.9,
+   "cost_usd": 0.002512,
+   "explanations": {
+    "CT-01": "Section 4 states \"This Agreement is governed by the laws of the State of New York\", not Ontario, as required by the rule (c:154).",
+    "CT-03": "The contract gives Larkfield no termination for convenience: Customer may terminate \"only for Vendor's uncured material breach,\" and any other early termination \"requires payment of all fees for the remainder of the term.\" This is the reverse of the rule's 30-day convenience termination with no penalty beyond fees for work delivered. The non-renewal notice in [c:155] does not provide a convenience right either.",
+    "CT-05": "Section 8 states \"Vendor may assign this Agreement to any affiliate or successor, including on a change of control, without notice to or consent from Customer,\" which permits assignment and continuation after a change of control without Customer's written consent.",
+    "CT-08": "Section 11 states \"Vendor owns all deliverables and all intellectual property in them\" and gives Customer only a \"limited, non-transferable licence to use deliverables during the term,\" so paid-for deliverables are not assigned to Larkfield. Section 8 also lets Vendor assign the agreement freely, but no clause assigns deliverables to Customer.",
+    "PR-01": "Section 13 says \"Customer will pay all invoices within 15 days of the invoice date,\" which is shorter than the required net 45 days or longer for undisputed invoices."
+   }
+  }
+ ]
+}

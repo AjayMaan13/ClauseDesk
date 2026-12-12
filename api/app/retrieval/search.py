@@ -30,8 +30,10 @@ def search(
     reranker,
     top_n: int = 5,
     source: str | None = None,
+    document_id: int | None = None,
 ) -> SearchResult:
+    """Pass document_id to search inside one document only (used by contract review)."""
     (query_vector,) = embedder.embed([question])
-    candidates = hybrid(conn, question, query_vector, role, source=source)
+    candidates = hybrid(conn, question, query_vector, role, source=source, document_id=document_id)
     best, reranked = rerank(reranker, question, candidates, top_n)
     return SearchResult(best, reranked)

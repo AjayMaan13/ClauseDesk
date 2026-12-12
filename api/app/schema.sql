@@ -31,3 +31,51 @@ CREATE TABLE IF NOT EXISTS embedding_cache (
   embedding vector(1536) NOT NULL,
   PRIMARY KEY (model, text_hash)
 );
+
+-- Contract review (Phase 7) ---------------------------------------------------
+
+-- One row per review of one uploaded contract.
+CREATE TABLE IF NOT EXISTS reviews (
+  id             bigserial PRIMARY KEY,
+  document_id    bigint NOT NULL REFERENCES documents ON DELETE CASCADE,
+  status         text NOT NULL DEFAULT 'processing'
+                 CHECK (status IN ('processing', 'awaiting_approval', 'approved', 'rejected', 'failed')),
+  draft          text,            -- the drafted reply to the vendor
+  model          text,
+  prompt_version text,
+  created_by     text NOT NULL,
+  created_at     timestamptz NOT NULL DEFAULT now(),
+  error          text             -- why it failed, if it did
+);
+
+-- One row per rule per review: what the contract says about that rule.
+CREATE TABLE IF NOT EXISTS findings (
+  id          bigserial PRIMARY KEY,
+  review_id   bigint NOT NULL REFERENCES reviews ON DELETE CASCADE,
+  rule_id     text NOT NULL,
+  verdict     text NOT NULL CHECK (verdict IN ('ok', 'violation', 'missing', 'unclear')),
+  flagged     boolean NOT NULL,   -- does a person need to look at this?
+  severity    text NOT NULL,
+  chunk_id    bigint REFERENCES chunks ON DELETE CASCADE,  -- the clause; NULL if there is none
+  explanation text NOT NULL
+);
+
+-- The human decision. UNIQUE(review_id) means a review can be decided only once.
+CREATE TABLE IF NOT EXISTS approvals (
+  id           bigserial PRIMARY KEY,
+  review_id    bigint NOT NULL UNIQUE REFERENCES reviews ON DELETE CASCADE,
+  user_id      text NOT NULL,
+  decision     text NOT NULL CHECK (decision IN ('approve', 'edit', 'reject')),
+  reason       text,
+  edited_draft text,
+  decided_at   timestamptz NOT NULL DEFAULT now()
+);
+
+-- Who did what, and when. Only ever added to.
+CREATE TABLE IF NOT EXISTS audit_events (
+  id      bigserial PRIMARY KEY,
+  at      timestamptz NOT NULL DEFAULT now(),
+  user_id text NOT NULL,
+  action  text NOT NULL,
+  detail  jsonb NOT NULL DEFAULT '{}'
+);

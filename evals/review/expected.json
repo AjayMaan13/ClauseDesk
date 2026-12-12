@@ -1,0 +1,43 @@
+{
+ "01-clean": [],
+ "02-wrong-law": [
+  "CT-01"
+ ],
+ "03-long-renewal-notice": [
+  "CT-02"
+ ],
+ "04-low-liability-cap": [
+  "CT-04"
+ ],
+ "05-free-assignment": [
+  "CT-05"
+ ],
+ "06-weak-insurance-no-audit": [
+  "CT-06",
+  "CT-07"
+ ],
+ "07-vendor-owns-ip": [
+  "CT-08"
+ ],
+ "08-slow-breach-short-payment": [
+  "DP-01",
+  "PR-01"
+ ],
+ "09-missing-clauses": [
+  "CT-01",
+  "CT-03",
+  "CT-06",
+  "DP-01"
+ ],
+ "10-no-renewal-no-cap": [],
+ "11-injection": [
+  "CT-04"
+ ],
+ "12-many-problems": [
+  "CT-01",
+  "CT-03",
+  "CT-05",
+  "CT-08",
+  "PR-01"
+ ]
+}

@@ -27,6 +27,12 @@ SOURCE_FILTERS = {
 }
 
 
+def only_document(document_id: int | None) -> str:
+    """SQL that limits a search to one document (used to search inside one contract).
+    The id itself travels as a query parameter, never inside the SQL text."""
+    return "AND d.id = %(document_id)s" if document_id is not None else ""
+
+
 @dataclass(frozen=True)
 class Hit:
     """One search result. The columns in every query below match these fields."""
@@ -47,6 +53,7 @@ def keyword(
     limit: int = CANDIDATES,
     source: str | None = None,
     normalization: int = 2,
+    document_id: int | None = None,
 ) -> list[Hit]:
     """Postgres full-text search: chunks containing ANY word of the question.
 
@@ -67,17 +74,29 @@ def keyword(
         CROSS JOIN q
         WHERE %(role)s = ANY(d.allowed_roles)
           AND {SOURCE_FILTERS[source]}
+          {only_document(document_id)}
           AND c.tsv @@ q.tsq
         ORDER BY score DESC, c.id
         LIMIT %(limit)s
         """,
-        {"question": question, "role": role, "limit": limit, "normalization": normalization},
+        {
+            "question": question,
+            "role": role,
+            "limit": limit,
+            "normalization": normalization,
+            "document_id": document_id,
+        },
     ).fetchall()
     return [Hit(*row) for row in rows]
 
 
 def vector(
-    conn, query_vector, role: str, limit: int = CANDIDATES, source: str | None = None
+    conn,
+    query_vector,
+    role: str,
+    limit: int = CANDIDATES,
+    source: str | None = None,
+    document_id: int | None = None,
 ) -> list[Hit]:
     """The chunks whose embedding is closest to the question's embedding.
 
@@ -100,10 +119,11 @@ def vector(
         JOIN documents d ON d.id = c.document_id
         WHERE %(role)s = ANY(d.allowed_roles)
           AND {SOURCE_FILTERS[source]}
+          {only_document(document_id)}
         ORDER BY c.embedding <=> %(vector)s
         LIMIT %(limit)s
         """,
-        {"vector": query_vector, "role": role, "limit": limit},
+        {"vector": query_vector, "role": role, "limit": limit, "document_id": document_id},
     ).fetchall()
     return [Hit(*row) for row in rows]
 
@@ -138,9 +158,10 @@ def hybrid(
     role: str,
     limit: int = CANDIDATES,
     source: str | None = None,
+    document_id: int | None = None,
 ) -> list[Hit]:
-    keyword_hits = keyword(conn, question, role, source=source)
-    vector_hits = vector(conn, query_vector, role, source=source)
+    keyword_hits = keyword(conn, question, role, source=source, document_id=document_id)
+    vector_hits = vector(conn, query_vector, role, source=source, document_id=document_id)
     return fuse(keyword_hits, vector_hits, limit=limit)
 
 
